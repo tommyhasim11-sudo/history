@@ -1,0 +1,877 @@
+    <!DOCTYPE html>
+    <html lang="id">
+
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>LinkStudio — Buat Halaman Link</title>
+        <style>
+            :root {
+                --bg: #f4f6fb;
+                --surface: #fff;
+                --ink: #172033;
+                --muted: #68748a;
+                --line: #e6e9f0;
+                --primary: #6254e8;
+                --primary2: #4939c7;
+                --radius: 18px
+            }
+
+            * {
+                box-sizing: border-box
+            }
+
+            body {
+                margin: 0;
+                background: var(--bg);
+                color: var(--ink);
+                font: 14px/1.5 system-ui, -apple-system, Segoe UI, sans-serif
+            }
+
+            button,
+            input,
+            textarea,
+            select {
+                font: inherit
+            }
+
+            button {
+                cursor: pointer
+            }
+
+            button:disabled {
+                opacity: .4;
+                cursor: default
+            }
+
+            button:focus-visible,
+            input:focus-visible,
+            textarea:focus-visible,
+            select:focus-visible,
+            a:focus-visible {
+                outline: 3px solid #a9a1ff;
+                outline-offset: 2px
+            }
+
+            .top {
+                position: sticky;
+                top: 0;
+                z-index: 5;
+                background: #ffffffed;
+                backdrop-filter: blur(12px);
+                border-bottom: 1px solid var(--line);
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 14px 4vw;
+                gap: 12px
+            }
+
+            .brand {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                font-size: 20px;
+                font-weight: 850;
+                letter-spacing: -.7px
+            }
+
+            .logo {
+                display: grid;
+                place-items: center;
+                width: 36px;
+                height: 36px;
+                color: white;
+                background: var(--primary);
+                border-radius: 12px;
+                font-size: 21px
+            }
+
+            .top-actions,
+            .actions {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                flex-wrap: wrap
+            }
+
+            .btn {
+                border: 1px solid var(--line);
+                background: white;
+                color: var(--ink);
+                padding: 10px 14px;
+                border-radius: 11px;
+                font-weight: 650;
+                white-space: nowrap
+            }
+
+            .btn:hover {
+                background: #f1efff
+            }
+
+            .btn.primary {
+                background: var(--primary);
+                border-color: var(--primary);
+                color: white
+            }
+
+            .btn.primary:hover {
+                background: var(--primary2)
+            }
+
+            .btn.small {
+                padding: 7px 10px;
+                font-size: 12px
+            }
+
+            .btn.danger {
+                color: #b52a43
+            }
+
+            .status {
+                font-size: 12px;
+                color: var(--muted);
+                display: flex;
+                align-items: center;
+                gap: 6px
+            }
+
+            .dot {
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                background: #20a775
+            }
+
+            .status.dirty .dot {
+                background: #e9a234
+            }
+
+            .status.error .dot {
+                background: #ce3c54
+            }
+
+            .layout {
+                max-width: 1220px;
+                margin: 0 auto;
+                padding: 30px 24px 50px;
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) 400px;
+                gap: 28px;
+                align-items: start
+            }
+
+            .intro {
+                margin: 0 0 20px
+            }
+
+            .eyebrow {
+                text-transform: uppercase;
+                letter-spacing: 1.8px;
+                font-size: 10px;
+                font-weight: 800;
+                color: var(--primary)
+            }
+
+            h1 {
+                margin: 4px 0 5px;
+                font-size: 29px;
+                letter-spacing: -1px;
+                line-height: 1.2
+            }
+
+            h2 {
+                font-size: 17px;
+                margin: 0;
+                letter-spacing: -.3px
+            }
+
+            p {
+                margin: 0
+            }
+
+            .muted {
+                color: var(--muted);
+                font-size: 13px
+            }
+
+            .panel {
+                border: 1px solid var(--line);
+                border-radius: var(--radius);
+                background: var(--surface);
+                padding: 20px;
+                margin-bottom: 15px;
+                box-shadow: 0 3px 14px #25304b06
+            }
+
+            .panel-head {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 12px;
+                margin-bottom: 15px
+            }
+
+            .section-icon {
+                display: inline-grid;
+                place-items: center;
+                width: 27px;
+                height: 27px;
+                background: #f0edff;
+                color: var(--primary);
+                border-radius: 9px;
+                margin-right: 8px;
+                font-size: 14px
+            }
+
+            .fields {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 12px
+            }
+
+            .field {
+                display: grid;
+                gap: 5px;
+                min-width: 0
+            }
+
+            .field.full {
+                grid-column: 1/-1
+            }
+
+            .field>span,
+            label.field {
+                font-size: 12px;
+                font-weight: 700;
+                color: #46536a
+            }
+
+            input:not([type=color]):not([type=checkbox]),
+            textarea,
+            select {
+                width: 100%;
+                border: 1px solid #dfe3ed;
+                border-radius: 10px;
+                padding: 10px 12px;
+                background: #fcfcfe;
+                color: var(--ink);
+                min-width: 0
+            }
+
+            textarea {
+                resize: vertical;
+                min-height: 65px
+            }
+
+            .avatar-row {
+                display: flex;
+                gap: 13px;
+                align-items: center;
+                margin-bottom: 15px
+            }
+
+            .avatar-mini {
+                width: 61px;
+                height: 61px;
+                border-radius: 50%;
+                background: #ece9ff;
+                color: var(--primary);
+                display: grid;
+                place-items: center;
+                overflow: hidden;
+                font-size: 24px;
+                font-weight: 800;
+                flex: none
+            }
+
+            .avatar-mini img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover
+            }
+
+            .link-card {
+                border: 1px solid var(--line);
+                border-radius: 14px;
+                padding: 13px;
+                margin-bottom: 10px;
+                background: #fafbfe
+            }
+
+            .link-top {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 8px;
+                margin-bottom: 10px
+            }
+
+            .link-label {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                font-weight: 700;
+                font-size: 12px;
+                color: var(--muted)
+            }
+
+            .link-tools {
+                display: flex;
+                align-items: center;
+                gap: 5px
+            }
+
+            .icon-btn {
+                width: 30px;
+                height: 30px;
+                border: 1px solid var(--line);
+                border-radius: 8px;
+                background: #fff;
+                color: var(--muted);
+                display: grid;
+                place-items: center;
+                font-weight: 700
+            }
+
+            .icon-btn:hover {
+                color: var(--primary);
+                border-color: #b9b0ff
+            }
+
+            .icon-btn.delete:hover {
+                color: #b52a43;
+                border-color: #e9a4af
+            }
+
+            .toggle {
+                display: flex;
+                align-items: center;
+                gap: 5px;
+                font-size: 11px;
+                color: var(--muted)
+            }
+
+            .toggle input {
+                accent-color: var(--primary);
+                width: 16px;
+                height: 16px
+            }
+
+            .link-fields {
+                display: grid;
+                grid-template-columns: 58px minmax(0, 1fr);
+                gap: 8px
+            }
+
+            .link-fields .url {
+                grid-column: 1/-1
+            }
+
+            .link-fields input.emoji {
+                text-align: center;
+                padding: 10px 3px
+            }
+
+            .empty {
+                border: 1px dashed #d9d9e7;
+                padding: 24px;
+                text-align: center;
+                border-radius: 12px;
+                color: var(--muted)
+            }
+
+            .add {
+                width: 100%;
+                border: 1px dashed #b1a8ff;
+                background: #f9f7ff;
+                color: var(--primary);
+                padding: 11px;
+                border-radius: 11px;
+                font-weight: 750
+            }
+
+            .add:hover {
+                background: #f0edff
+            }
+
+            .themes {
+                display: grid;
+                grid-template-columns: repeat(5, 1fr);
+                gap: 8px;
+                margin: 0 0 15px
+            }
+
+            .theme {
+                border: 2px solid transparent;
+                border-radius: 12px;
+                background: #f6f7fb;
+                padding: 5px;
+                display: grid;
+                gap: 5px;
+                justify-items: center;
+                color: var(--muted);
+                font-size: 10px
+            }
+
+            .theme.selected {
+                border-color: var(--primary);
+                color: var(--primary);
+                font-weight: 700
+            }
+
+            .swatch {
+                width: 100%;
+                height: 48px;
+                border-radius: 8px;
+                display: grid;
+                place-items: center
+            }
+
+            .swatch:after {
+                content: '';
+                width: 65%;
+                height: 8px;
+                background: var(--swatchbutton);
+                border-radius: 7px;
+                box-shadow: 0 13px 0 var(--swatchbutton), 0 -13px 0 var(--swatchbutton)
+            }
+
+            .colors {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 8px;
+                margin-bottom: 12px
+            }
+
+            .color-field {
+                display: grid;
+                gap: 5px;
+                font-size: 11px;
+                font-weight: 650;
+                color: var(--muted)
+            }
+
+            input[type=color] {
+                width: 100%;
+                height: 38px;
+                padding: 3px;
+                background: #fff;
+                border: 1px solid var(--line);
+                border-radius: 9px
+            }
+
+            .preview-side {
+                position: sticky;
+                top: 87px
+            }
+
+            .preview-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin: 1px 0 12px
+            }
+
+            .live {
+                font-size: 11px;
+                color: #15805e;
+                font-weight: 700;
+                display: flex;
+                align-items: center;
+                gap: 5px
+            }
+
+            .phone {
+                margin: 0 auto;
+                width: min(100%, 350px);
+                border: 8px solid #222633;
+                border-radius: 42px;
+                background: #222633;
+                padding: 0;
+                box-shadow: 0 16px 36px #26304822;
+                overflow: hidden;
+                position: relative
+            }
+
+            .phone-screen {
+                height: 625px;
+                overflow: auto;
+                border-radius: 33px;
+                scrollbar-width: thin;
+                position: relative
+            }
+
+            .phone-notch {
+                position: absolute;
+                z-index: 1;
+                top: 8px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 75px;
+                height: 17px;
+                border-radius: 20px;
+                background: #222633;
+                pointer-events: none
+            }
+
+            .preview-note {
+                text-align: center;
+                font-size: 12px;
+                color: var(--muted);
+                margin: 13px 0
+            }
+
+            .preview-actions {
+                display: flex;
+                justify-content: center;
+                gap: 8px
+            }
+
+            .public-page {
+                min-height: 100%;
+                padding: 49px 18px 28px;
+                text-align: center;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                background: var(--page-bg);
+                color: var(--page-text);
+                font-family: system-ui, -apple-system, Segoe UI, sans-serif
+            }
+
+            .public-avatar {
+                width: 90px;
+                height: 90px;
+                display: grid;
+                place-items: center;
+                margin: 0 auto 14px;
+                border-radius: 50%;
+                overflow: hidden;
+                background: #ffffff30;
+                border: 2px solid #ffffff45;
+                font-size: 34px;
+                font-weight: 800;
+                box-shadow: 0 4px 15px #00000012
+            }
+
+            .public-avatar img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover
+            }
+
+            .public-title {
+                font-size: 23px;
+                font-weight: 800;
+                letter-spacing: -.5px;
+                line-height: 1.2;
+                margin: 0 0 8px;
+                overflow-wrap: anywhere
+            }
+
+            .public-bio {
+                font-size: 13px;
+                opacity: .86;
+                white-space: pre-wrap;
+                overflow-wrap: anywhere;
+                max-width: 100%;
+                margin: 0 0 24px
+            }
+
+            .public-links {
+                display: grid;
+                gap: 11px;
+                width: 100%;
+                max-width: 510px
+            }
+
+            .public-link {
+                position: relative;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+                min-height: 53px;
+                padding: 12px 36px;
+                text-decoration: none;
+                border-radius: var(--page-radius);
+                background: var(--page-button);
+                color: var(--page-button-text);
+                font-weight: 700;
+                font-size: 14px;
+                overflow-wrap: anywhere;
+                box-shadow: 0 3px 10px #00000012;
+                transition: transform .15s, filter .15s
+            }
+
+            .public-link:hover {
+                transform: translateY(-2px);
+                filter: brightness(.97)
+            }
+
+            .public-link:focus-visible {
+                outline: 3px solid currentColor
+            }
+
+            .public-link .public-icon {
+                position: absolute;
+                left: 13px;
+                font-size: 17px
+            }
+
+            .public-link .arrow {
+                position: absolute;
+                right: 13px;
+                opacity: .6;
+                font-size: 16px
+            }
+
+            .public-footer {
+                margin-top: auto;
+                padding-top: 34px;
+                font-size: 10px;
+                opacity: .65;
+                overflow-wrap: anywhere;
+                max-width: 100%
+            }
+
+            .workspace {
+                display: flex;
+                gap: 7px;
+                flex-wrap: wrap;
+                margin-bottom: 15px
+            }
+
+            .workspace select {
+                flex: 1;
+                min-width: 130px
+            }
+
+            .bottom-note {
+                font-size: 12px;
+                color: var(--muted);
+                line-height: 1.65
+            }
+
+            .toast {
+                position: fixed;
+                bottom: 22px;
+                left: 50%;
+                transform: translateX(-50%);
+                z-index: 10;
+                background: #222633;
+                color: #fff;
+                border-radius: 12px;
+                padding: 12px 18px;
+                max-width: 90vw;
+                box-shadow: 0 8px 25px #0003;
+                font-size: 13px
+            }
+
+            .hidden {
+                display: none !important
+            }
+
+            @media(max-width:900px) {
+                .layout {
+                    grid-template-columns: minmax(0, 1fr) 320px;
+                    gap: 16px;
+                    padding: 22px 15px
+                }
+
+                .phone-screen {
+                    height: 570px
+                }
+
+                .top {
+                    padding: 12px 15px
+                }
+
+                .top .status {
+                    display: none
+                }
+            }
+
+            @media(max-width:700px) {
+                .layout {
+                    display: flex;
+                    flex-direction: column;
+                    padding: 18px 12px
+                }
+
+                .editor,
+                .preview-side {
+                    width: 100%
+                }
+
+                .preview-side {
+                    position: static
+                }
+
+                .top {
+                    flex-wrap: wrap
+                }
+
+                .brand {
+                    font-size: 18px
+                }
+
+                .top-actions {
+                    gap: 5px
+                }
+
+                .top-actions .btn {
+                    font-size: 12px;
+                    padding: 8px 9px
+                }
+
+                .panel {
+                    padding: 15px
+                }
+
+                .phone-screen {
+                    height: 580px
+                }
+
+                .intro h1 {
+                    font-size: 25px
+                }
+
+                .colors {
+                    grid-template-columns: repeat(2, 1fr)
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+        <header class="top">
+            <div class="brand"><span class="logo">↗</span>LinkStudio</div>
+            <div class="top-actions"><span class="status" id="status"><span class="dot"></span><span
+                        id="statusText">Siap</span></span><button class="btn" id="save">Simpan</button><button
+                    class="btn primary" id="export">↓ Ekspor HTML</button></div>
+        </header>
+        <main class="layout">
+            <section class="editor">
+                <div class="intro">
+                    <div class="eyebrow">Link in bio builder</div>
+                    <h1>Buat halaman link Anda.</h1>
+                    <p class="muted">Satu halaman, semua tautan. Atur tampilan dan simpan kapan saja.</p>
+                </div>
+                <div class="workspace"><select id="pages" aria-label="Pilih halaman"></select><button class="btn small"
+                        id="newPage">＋ Halaman</button><button class="btn small" id="duplicate">Duplikat</button><button
+                        class="btn small danger" id="deletePage">Hapus</button></div>
+                <section class="panel">
+                    <div class="panel-head">
+                        <h2><span class="section-icon">◉</span>Profil halaman</h2>
+                    </div>
+                    <div class="avatar-row">
+                        <div id="avatarMini" class="avatar-mini"></div>
+                        <div>
+                            <div class="actions"><button class="btn small" id="upload">Unggah logo</button><button
+                                    class="btn small" id="removeAvatar">Hapus logo</button></div>
+                            <p class="muted" style="margin-top:5px">PNG, JPG, WebP · otomatis diperkecil</p>
+                        </div><input id="avatarFile" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+                    </div>
+                    <div class="fields"><label class="field full"><span>Nama halaman / brand</span><input id="name"
+                                maxlength="100" placeholder="Nama brand Anda"></label><label
+                            class="field full"><span>Deskripsi singkat</span><textarea id="bio" maxlength="500"
+                                placeholder="Ceritakan tentang halaman Anda"></textarea></label><label
+                            class="field"><span>Nama file publik</span><input id="slug" maxlength="80"
+                                placeholder="nama-halaman"></label><label class="field"><span>Footer (opsional)</span><input
+                                id="footer" maxlength="100" placeholder="© Nama brand"></label></div>
+                </section>
+                <section class="panel">
+                    <div class="panel-head">
+                        <h2><span class="section-icon">↗</span>Daftar tautan</h2><span class="muted" id="count"></span>
+                    </div>
+                    <div id="links"></div><button id="addLink" class="add">＋ Tambahkan link baru</button>
+                </section>
+                <section class="panel">
+                    <div class="panel-head">
+                        <h2><span class="section-icon">✦</span>Desain & warna</h2>
+                    </div>
+                    <div class="themes" id="themes"></div>
+                    <div class="colors"><label class="color-field">Latar belakang<input type="color" id="bg"></label><label
+                            class="color-field">Teks profil<input type="color" id="text"></label><label
+                            class="color-field">Warna tombol<input type="color" id="button"></label><label
+                            class="color-field">Teks tombol<input type="color" id="buttonText"></label></div>
+                    <div class="fields"><label class="field"><span>Bentuk tombol</span><select id="radius">
+                                <option value="8">Kotak lembut</option>
+                                <option value="16">Rounded</option>
+                                <option value="30">Pill / bulat</option>
+                            </select></label><label class="field"><span>Efek latar</span><select id="gradient">
+                                <option value="false">Polos</option>
+                                <option value="true">Gradasi lembut</option>
+                            </select></label></div>
+                </section>
+                <section class="panel">
+                    <div class="panel-head">
+                        <h2><span class="section-icon">▣</span>Backup & penyimpanan</h2>
+                    </div>
+                    <div class="actions"><button class="btn" id="backup">Unduh backup JSON</button><button class="btn"
+                            id="import">Impor backup</button><input type="file" id="importFile"
+                            accept=".json,application/json" hidden></div>
+                    <p class="bottom-note" style="margin-top:12px">Pengaturan disimpan di browser ini. Ekspor HTML untuk
+                        mendapatkan halaman publik tanpa editor. Unggah file tersebut ke hosting agar bisa dibuka orang
+                        lain. Backup JSON berguna untuk memindahkan atau memulihkan semua halaman.</p>
+                </section>
+            </section>
+            <aside class="preview-side">
+                <div class="preview-header">
+                    <h2>Preview halaman</h2><span class="live"><span class="dot"></span> LIVE PREVIEW</span>
+                </div>
+                <div class="phone">
+                    <div class="phone-notch"></div>
+                    <div class="phone-screen" id="preview"></div>
+                </div>
+                <p class="preview-note">Tampilan akan menyesuaikan layar pengunjung.</p>
+                <div class="preview-actions"><button class="btn" id="openPreview">↗ Buka preview penuh</button></div>
+            </aside>
+        </main>
+        <div id="toast" class="toast hidden" role="status"></div>
+        <script>
+            (() => {
+                'use strict';
+                const $ = id => document.getElementById(id), KEY = 'linkstudio.workspace.v1';
+                const themes = [{ id: 'lavender', label: 'Lavender', bg: '#e9e6ff', text: '#29234d', button: '#ffffff', buttonText: '#352c69', gradient: true }, { id: 'midnight', label: 'Midnight', bg: '#12182a', text: '#ffffff', button: '#27324c', buttonText: '#ffffff', gradient: true }, { id: 'cream', label: 'Cream', bg: '#f5e9d8', text: '#493a2b', button: '#ffffff', buttonText: '#493a2b', gradient: false }, { id: 'mint', label: 'Mint', bg: '#d5f2e5', text: '#194e40', button: '#ffffff', buttonText: '#194e40', gradient: true }, { id: 'gold', label: 'Gold', bg: '#201b16', text: '#ffdf9e', button: '#e6b862', buttonText: '#231a0e', gradient: true }];
+                const uid = () => globalThis.crypto?.randomUUID?.() || Date.now().toString(36) + Math.random().toString(36).slice(2);
+                const str = (x, n = 500) => typeof x === 'string' ? x.slice(0, n) : '';
+                const color = (x, f) => typeof x === 'string' && /^#[0-9a-f]{6}$/i.test(x) ? x : f;
+                const safeUrl = v => { try { let s = String(v || '').trim(); if (!s) return ''; if (!/^[a-z][a-z0-9+.-]*:/i.test(s)) s = 'https://' + s; const u = new URL(s); return ['http:', 'https:', 'mailto:', 'tel:'].includes(u.protocol) ? u.href : '' } catch { return '' } };
+                const slugify = s => String(s || '').trim().toLowerCase().replace(/[^a-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80) || 'halaman-link';
+                const validImage = x => typeof x === 'string' && x.length < 1500000 && /^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(x) ? x : '';
+                const link = (title = '', url = '', icon = '🔗') => ({ id: uid(), title, url, icon, enabled: true });
+                function fresh(sample = false) { return { id: uid(), name: sample ? 'Nama Brand Anda' : 'Halaman Baru', bio: sample ? 'Selamat datang! Temukan semua tautan resmi kami di sini.' : '', slug: sample ? 'halaman-link' : 'halaman-baru', footer: '', avatar: '', theme: 'lavender', bg: themes[0].bg, text: themes[0].text, button: themes[0].button, buttonText: themes[0].buttonText, gradient: true, radius: 16, links: sample ? [link('Website Resmi', '', '🌐'), link('Hubungi Kami', '', '💬'), link('Instagram', '', '📷')] : [] } }
+                function normalize(p) { let d = fresh(); return { ...d, id: uid(), name: str(p?.name, 100) || 'Halaman Baru', bio: str(p?.bio), slug: slugify(p?.slug || p?.name), footer: str(p?.footer, 100), avatar: validImage(p?.avatar), theme: themes.some(t => t.id === p?.theme) ? p.theme : 'custom', bg: color(p?.bg, d.bg), text: color(p?.text, d.text), button: color(p?.button, d.button), buttonText: color(p?.buttonText, d.buttonText), gradient: p?.gradient === true, radius: [8, 16, 30].includes(Number(p?.radius)) ? Number(p.radius) : 16, links: Array.isArray(p?.links) ? p.links.slice(0, 200).map(l => ({ id: uid(), title: str(l?.title, 150), url: str(l?.url, 2000), icon: str(l?.icon, 16), enabled: l?.enabled !== false })) : [] } }
+                let workspace = { active: '', pages: [fresh(true)] }; workspace.active = workspace.pages[0].id;
+                let loadFailed = false;
+                try { let raw = localStorage.getItem(KEY); if (raw) { let data = JSON.parse(raw); if (!Array.isArray(data.pages) || !data.pages.length) throw Error('invalid'); let index = data.pages.findIndex(p => p.id === data.active); workspace.pages = data.pages.map(normalize); workspace.active = workspace.pages[Math.max(0, index)].id } } catch { loadFailed = true }
+                let current = () => workspace.pages.find(p => p.id === workspace.active) || workspace.pages[0], timer, toastTimer;
+                function toast(s) { $('toast').textContent = s; $('toast').classList.remove('hidden'); clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').classList.add('hidden'), 3500) }
+                function setStatus(s, cls = '') { $('status').className = 'status ' + cls; $('statusText').textContent = s }
+                function save(announce = false) { clearTimeout(timer); try { localStorage.setItem(KEY, JSON.stringify(workspace)); setStatus('Tersimpan di browser'); if (announce) toast('Semua halaman berhasil disimpan.'); return true } catch { setStatus('Gagal menyimpan', 'error'); toast('Penyimpanan browser tidak tersedia atau penuh. Unduh backup JSON.'); return false } }
+                function changed() { setStatus('Menyimpan…', 'dirty'); clearTimeout(timer); timer = setTimeout(() => save(), 450); renderPreview() }
+                function el(tag, cls, txt) { let x = document.createElement(tag); if (cls) x.className = cls; if (txt !== undefined) x.textContent = txt; return x }
+                function avatar(node, p) { node.replaceChildren(); if (p.avatar) { let im = el('img'); im.src = p.avatar; im.alt = 'Logo ' + p.name; node.append(im) } else node.textContent = (p.name.trim()[0] || 'L').toUpperCase() }
+                function background(p) { return p.gradient ? `linear-gradient(155deg, ${p.bg}, color-mix(in srgb, ${p.bg} 83%, ${p.text}))` : p.bg }
+                function pageNode(p, preview = false) { let root = el('div', 'public-page'); root.style.setProperty('--page-bg', background(p)); root.style.setProperty('--page-text', p.text); root.style.setProperty('--page-button', p.button); root.style.setProperty('--page-button-text', p.buttonText); root.style.setProperty('--page-radius', p.radius + 'px'); let av = el('div', 'public-avatar'); avatar(av, p); root.append(av, el('h1', 'public-title', p.name || 'Nama halaman'), el('div', 'public-bio', p.bio)); let links = el('div', 'public-links'); for (const l of p.links) { if (!l.enabled || !l.title.trim()) continue; let url = safeUrl(l.url); if (!url && !preview) continue; let a = el(url ? 'a' : 'div', 'public-link'); if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer' } else { a.style.opacity = '.55'; a.title = 'Masukkan URL yang valid' } if (l.icon) a.append(el('span', 'public-icon', l.icon)); a.append(el('span', '', l.title), el('span', 'arrow', '↗')); links.append(a) } root.append(links); if (p.footer) root.append(el('div', 'public-footer', p.footer)); return root }
+                function renderPreview() { $('preview').replaceChildren(pageNode(current(), true)); avatar($('avatarMini'), current()); $('count').textContent = `${current().links.filter(l => l.enabled && l.title.trim() && safeUrl(l.url)).length} aktif / ${current().links.length} link` }
+                function renderPages() { $('pages').replaceChildren(); workspace.pages.forEach(p => { let o = el('option', '', p.name || 'Tanpa nama'); o.value = p.id; $('pages').append(o) }); $('pages').value = current().id; $('deletePage').disabled = workspace.pages.length === 1 }
+                function renderThemes() { $('themes').replaceChildren(); for (const t of themes) { let b = el('button', 'theme' + (current().theme === t.id ? ' selected' : '')); b.type = 'button'; b.setAttribute('aria-pressed', current().theme === t.id); let s = el('span', 'swatch'); s.style.background = t.bg; s.style.setProperty('--swatchbutton', t.button); b.append(s, el('span', '', t.label)); b.onclick = () => { Object.assign(current(), { theme: t.id, bg: t.bg, text: t.text, button: t.button, buttonText: t.buttonText, gradient: t.gradient }); renderFields(); changed() }; $('themes').append(b) } }
+                function renderFields() { let p = current(); for (const k of ['name', 'bio', 'slug', 'footer', 'bg', 'text', 'button', 'buttonText', 'radius', 'gradient']) $(k).value = String(p[k]); renderThemes() }
+                function renderLinks() { let root = $('links'); root.replaceChildren(); let p = current(); if (!p.links.length) root.append(el('div', 'empty', 'Belum ada link. Tambahkan link pertama Anda.')); p.links.forEach((l, i) => { let card = el('div', 'link-card'), top = el('div', 'link-top'), tools = el('div', 'link-tools'), toggle = el('label', 'toggle'), check = el('input'); check.type = 'checkbox'; check.checked = l.enabled; check.setAttribute('aria-label', 'Aktifkan link ' + (i + 1)); check.onchange = () => { l.enabled = check.checked; changed() }; toggle.append(check, document.createTextNode('Aktif')); tools.append(toggle); for (const [symbol, label, delta] of [['↑', 'Pindah ke atas', -1], ['↓', 'Pindah ke bawah', 1]]) { let b = el('button', 'icon-btn', symbol); b.title = label; b.setAttribute('aria-label', label); b.disabled = i + delta < 0 || i + delta >= p.links.length; b.onclick = () => { [p.links[i], p.links[i + delta]] = [p.links[i + delta], p.links[i]]; renderLinks(); changed() }; tools.append(b) } let del = el('button', 'icon-btn delete', '×'); del.title = 'Hapus link'; del.setAttribute('aria-label', 'Hapus link ' + (i + 1)); del.onclick = () => { p.links.splice(i, 1); renderLinks(); changed() }; tools.append(del); top.append(el('div', 'link-label', 'LINK ' + String(i + 1).padStart(2, '0')), tools); let fields = el('div', 'link-fields'); for (const [k, placeholder, cls, max] of [['icon', '🔗', 'emoji', 16], ['title', 'Judul tombol', '', 150], ['url', 'https://alamat-website.com', 'url', 2000]]) { let inp = el('input', cls); inp.value = l[k]; inp.placeholder = placeholder; inp.maxLength = max; inp.setAttribute('aria-label', k === 'icon' ? 'Ikon' : k === 'title' ? 'Judul link' : 'Alamat URL'); if (k === 'url') inp.inputMode = 'url'; inp.oninput = () => { l[k] = inp.value; changed() }; fields.append(inp) } card.append(top, fields); root.append(card) }) }
+                function renderAll() { renderPages(); renderFields(); renderLinks(); renderPreview() }
+                for (const k of ['name', 'bio', 'slug', 'footer', 'bg', 'text', 'button', 'buttonText', 'radius', 'gradient']) $(k).addEventListener('input', () => { let v = $(k).value; current()[k] = k === 'radius' ? Number(v) : k === 'gradient' ? v === 'true' : v; if (['bg', 'text', 'button', 'buttonText', 'gradient'].includes(k)) { current().theme = 'custom'; renderThemes() } if (k === 'name') renderPages(); changed() });
+                $('slug').addEventListener('blur', () => { current().slug = slugify(current().slug); $('slug').value = current().slug; changed() }); $('pages').onchange = () => { workspace.active = $('pages').value; renderAll(); save() }; $('newPage').onclick = () => { let p = fresh(); workspace.pages.push(p); workspace.active = p.id; renderAll(); save(); $('name').focus() }; $('duplicate').onclick = () => { let p = normalize(current()); p.name = (p.name + ' (Salinan)').slice(0, 100); p.slug = slugify(p.slug + '-salinan'); workspace.pages.push(p); workspace.active = p.id; renderAll(); save(); toast('Halaman diduplikat.') }; $('deletePage').onclick = () => { if (workspace.pages.length < 2 || !confirm('Hapus halaman ini dari penyimpanan browser?')) return; workspace.pages = workspace.pages.filter(p => p.id !== workspace.active); workspace.active = workspace.pages[0].id; renderAll(); save() }; $('addLink').onclick = () => { if (current().links.length >= 200) { toast('Maksimal 200 link per halaman.'); return } current().links.push(link()); renderLinks(); changed(); $('links').lastElementChild?.querySelector('input[placeholder="Judul tombol"]')?.focus() }; $('save').onclick = () => save(true);
+                $('upload').onclick = () => $('avatarFile').click(); $('removeAvatar').onclick = () => { current().avatar = ''; changed() }; $('avatarFile').onchange = async e => { let f = e.target.files[0]; e.target.value = ''; if (!f) return; let target = current(); if (!['image/png', 'image/jpeg', 'image/webp'].includes(f.type) || f.size > 20 * 1024 * 1024) { toast('Gunakan PNG, JPG, atau WebP maksimal 20 MB.'); return } let u = URL.createObjectURL(f); try { let im = new Image(); im.src = u; await im.decode(); let c = document.createElement('canvas'); c.width = c.height = 320; let s = Math.min(im.width, im.height); c.getContext('2d').drawImage(im, (im.width - s) / 2, (im.height - s) / 2, s, s, 0, 0, 320, 320); target.avatar = c.toDataURL('image/png'); changed(); toast('Logo berhasil ditambahkan.') } catch { toast('Gambar tidak dapat dibaca.') } finally { URL.revokeObjectURL(u) } };
+                const publicCSS = `*{box-sizing:border-box}html,body{margin:0;min-height:100%;}body{font:14px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}.public-page{min-height:100vh;padding:55px 22px 32px;text-align:center;display:flex;flex-direction:column;align-items:center;background:var(--page-bg);color:var(--page-text)}.public-avatar{width:100px;height:100px;display:grid;place-items:center;margin:0 auto 16px;border-radius:50%;overflow:hidden;background:#ffffff30;border:2px solid #ffffff45;font-size:38px;font-weight:800;box-shadow:0 4px 15px #00000012}.public-avatar img{width:100%;height:100%;object-fit:cover}.public-title{font-size:27px;font-weight:800;letter-spacing:-.5px;line-height:1.2;margin:0 0 8px;max-width:540px;overflow-wrap:anywhere}.public-bio{font-size:14px;opacity:.86;white-space:pre-wrap;overflow-wrap:anywhere;max-width:510px;margin:0 0 27px}.public-links{display:grid;gap:12px;width:100%;max-width:510px}.public-link{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:57px;padding:14px 42px;text-decoration:none;border-radius:var(--page-radius);background:var(--page-button);color:var(--page-button-text);font-weight:700;font-size:15px;overflow-wrap:anywhere;box-shadow:0 3px 10px #00000012;transition:transform .15s,filter .15s}.public-link:hover{transform:translateY(-2px);filter:brightness(.97)}.public-link:focus-visible{outline:3px solid currentColor}.public-icon{position:absolute;left:15px;font-size:19px}.arrow{position:absolute;right:15px;opacity:.6;font-size:16px}.public-footer{margin-top:auto;padding-top:38px;font-size:11px;opacity:.65;overflow-wrap:anywhere;max-width:100%}`;
+                function exportHtml() { let p = current(), title = el('title', '', p.name || 'Halaman Link'); return '<!DOCTYPE html>\n<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' + title.outerHTML + '<style>' + publicCSS + '</style></head><body>' + pageNode(p).outerHTML + '</body></html>' }
+                function download(data, name, type) { let u = URL.createObjectURL(new Blob([data], { type })); let a = el('a'); a.href = u; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 3000) }
+                $('export').onclick = () => { let bad = current().links.filter(l => l.enabled && (!l.title.trim() || !safeUrl(l.url))).length; if (bad && !confirm(`${bad} link aktif belum memiliki judul/URL yang valid dan tidak akan ikut dalam halaman publik. Lanjutkan ekspor?`)) return; save(); download(exportHtml(), slugify(current().slug) + '.html', 'text/html;charset=utf-8'); toast('Halaman publik diekspor.') }; $('openPreview').onclick = () => { let u = URL.createObjectURL(new Blob([exportHtml()], { type: 'text/html' })); window.open(u, '_blank', 'noopener,noreferrer'); setTimeout(() => URL.revokeObjectURL(u), 60000) }; $('backup').onclick = () => download(JSON.stringify({ format: 'linkstudio-v1', ...workspace }, null, 2), 'linkstudio-backup.json', 'application/json'); $('import').onclick = () => $('importFile').click(); $('importFile').onchange = async e => { let f = e.target.files[0]; e.target.value = ''; if (!f) return; try { if (f.size > 25 * 1024 * 1024) throw Error(); let d = JSON.parse(await f.text()); if (!Array.isArray(d.pages) || !d.pages.length || d.pages.length > 200) throw Error(); if (!confirm('Tambahkan halaman dari backup ke daftar saat ini? Halaman lama tidak akan dihapus.')) return; let incoming = d.pages.map(normalize); workspace.pages.push(...incoming); workspace.active = incoming[0].id; renderAll(); save(); toast(`${incoming.length} halaman diimpor.`) } catch { toast('Backup tidak valid atau terlalu besar.') } }; window.addEventListener('pagehide', () => { if (timer) { clearTimeout(timer); try { localStorage.setItem(KEY, JSON.stringify(workspace)) } catch { } } }); renderAll(); if (loadFailed) { setStatus('Data lama tidak dapat dibaca', 'error'); toast('Data lama tidak dapat dibaca. Impor backup jika tersedia.') } else { setStatus('Siap disimpan') }
+            })();
+        </script>
+    </body>
+
+    </html>
