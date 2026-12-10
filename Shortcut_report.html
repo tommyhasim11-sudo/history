@@ -1,0 +1,1537 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>Shortcut All Report | Report Studio</title>
+    <style>
+        :root {
+            --bg: #080d18;
+            --panel: #111b2b;
+            --line: #23334b;
+            --text: #e9effa;
+            --muted: #91a4c0;
+            --blue: #64a7ff;
+            --green: #4de1a5;
+            --amber: #f6c36c;
+            --red: #ff8595
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: radial-gradient(ellipse at 80% 0%, #152849 0%, transparent 38%), var(--bg);
+            color: var(--text);
+            font: 14px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit
+        }
+
+        button {
+            cursor: pointer
+        }
+
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible {
+            outline: 2px solid #74b6ff;
+            outline-offset: 2px
+        }
+
+        header {
+            border-bottom: 1px solid var(--line);
+            background: #0b1321dc
+        }
+
+        .top {
+            max-width: 1500px;
+            margin: auto;
+            padding: 17px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 13px
+        }
+
+        .logo {
+            width: 43px;
+            height: 43px;
+            border-radius: 13px;
+            background: linear-gradient(145deg, #539aff, #3454ca);
+            display: grid;
+            place-items: center;
+            box-shadow: 0 6px 24px #3267da44
+        }
+
+        .logo svg {
+            width: 24px;
+            height: 24px
+        }
+
+        .brand strong {
+            font-size: 17px;
+            letter-spacing: .04em
+        }
+
+        .brand small {
+            display: block;
+            color: var(--muted);
+            font-size: 11px;
+            letter-spacing: .12em;
+            text-transform: uppercase
+        }
+
+        .version {
+            font-size: 11px;
+            letter-spacing: .1em;
+            color: #b3c4dd;
+            border: 1px solid #30425e;
+            border-radius: 30px;
+            padding: 6px 12px;
+            white-space: nowrap
+        }
+
+        main {
+            max-width: 1500px;
+            margin: auto;
+            padding: 32px 30px 24px
+        }
+
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 15px;
+            margin-bottom: 24px
+        }
+
+        .eyebrow {
+            color: var(--blue);
+            font-size: 11px;
+            font-weight: 750;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            margin-bottom: 8px
+        }
+
+        h1 {
+            font-size: clamp(26px, 4vw, 39px);
+            letter-spacing: -.045em;
+            margin: 0;
+            line-height: 1.12
+        }
+
+        p {
+            margin: 7px 0 0;
+            color: var(--muted)
+        }
+
+        .offline {
+            font-size: 12px;
+            color: var(--green);
+            white-space: nowrap
+        }
+
+        .offline:before {
+            content: '';
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--green);
+            margin-right: 8px;
+            box-shadow: 0 0 12px #4de1a577
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 20px
+        }
+
+        .metric {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(145deg, #172438, #101a29);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 15px 18px
+        }
+
+        .metric:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--accent)
+        }
+
+        .metric small {
+            color: var(--muted);
+            font-weight: 600;
+            font-size: 11px;
+            letter-spacing: .08em;
+            text-transform: uppercase
+        }
+
+        .metric strong {
+            display: block;
+            font-size: 29px;
+            font-variant-numeric: tabular-nums;
+            color: var(--accent);
+            line-height: 1.2;
+            margin: 6px 0 0
+        }
+
+        .panel {
+            background: linear-gradient(145deg, #131e30, #101927);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            min-width: 0;
+            overflow: hidden;
+            box-shadow: 0 8px 24px #0002
+        }
+
+        .panelhead {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 16px 19px;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .step {
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            width: 31px;
+            height: 31px;
+            border-radius: 9px;
+            background: #213b62;
+            color: #a9ceff;
+            font-size: 12px;
+            font-weight: 800
+        }
+
+        .panelhead h2 {
+            font-size: 15px;
+            margin: 0;
+            letter-spacing: .01em
+        }
+
+        .panelhead small {
+            display: block;
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 2px
+        }
+
+        .body {
+            padding: 18px 19px
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px
+        }
+
+        .workspace {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 16px;
+            margin: 16px 0;
+            align-items: start
+        }
+
+        label {
+            display: block;
+            color: #b0c0d6;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .05em;
+            text-transform: uppercase;
+            margin-bottom: 7px
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            border: 1px solid #2b3d57;
+            background: #0a1322;
+            color: var(--text);
+            border-radius: 8px;
+            padding: 10px 12px;
+            min-width: 0
+        }
+
+        textarea {
+            resize: vertical;
+            display: block;
+            min-height: 280px;
+            font: 12px/1.65 ui-monospace, Consolas, monospace;
+            white-space: pre-wrap
+        }
+
+        textarea::placeholder {
+            color: #6e819d
+        }
+
+        #out {
+            min-height: 350px
+        }
+
+        .buttons {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 13px
+        }
+
+        button {
+            border: 1px solid transparent;
+            border-radius: 9px;
+            padding: 10px 15px;
+            font-weight: 700;
+            color: white;
+            transition: filter .15s, transform .15s
+        }
+
+        button:hover {
+            filter: brightness(1.14);
+            transform: translateY(-1px)
+        }
+
+        button:active {
+            transform: translateY(0)
+        }
+
+        .primary {
+            background: linear-gradient(120deg, #3279ef, #465fdd);
+            box-shadow: 0 4px 14px #326be82b
+        }
+
+        .alt {
+            background: #1c2a40;
+            border-color: #31435e;
+            color: #c1cde0
+        }
+
+        .copy {
+            background: #11734f;
+            border-color: #26996d
+        }
+
+        .statline,
+        .helper {
+            margin-top: 10px;
+            font-size: 11px;
+            color: var(--muted);
+            line-height: 1.7
+        }
+
+        .tablepanel {
+            margin-top: 16px
+        }
+
+        .tabletop {
+            justify-content: space-between;
+            flex-wrap: wrap
+        }
+
+        .headleft {
+            display: flex;
+            align-items: center;
+            gap: 11px
+        }
+
+        .selection {
+            text-align: right
+        }
+
+        .selection strong {
+            font-size: 17px;
+            color: var(--green);
+            font-variant-numeric: tabular-nums;
+            display: block
+        }
+
+        .selection small {
+            margin: 0
+        }
+
+        .scroll {
+            overflow: auto
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            white-space: nowrap;
+            font-size: 12px
+        }
+
+        th {
+            text-transform: uppercase;
+            font-size: 10px;
+            letter-spacing: .07em;
+            color: var(--muted);
+            background: #0d1727;
+            text-align: left;
+            padding: 12px
+        }
+
+        td {
+            padding: 10px 12px;
+            border-top: 1px solid #223149
+        }
+
+        tbody tr:hover {
+            background: #1a2a40
+        }
+
+        td input,
+        td select {
+            padding: 7px 9px;
+            min-width: 105px;
+            font-size: 12px
+        }
+
+        td input[type=date] {
+            width: 132px
+        }
+
+        td .link {
+            width: 220px
+        }
+
+        td .id {
+            width: 320px
+        }
+
+        td .money {
+            width: 120px;
+            text-align: right
+        }
+
+        td input[type=checkbox] {
+            width: 16px;
+            min-width: 16px;
+            accent-color: #64a7ff
+        }
+
+        .empty {
+            text-align: center;
+            padding: 36px 16px;
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        .empty strong {
+            display: block;
+            color: #c4d3e8;
+            font-size: 14px;
+            margin-bottom: 4px
+        }
+
+        .tablefoot {
+            padding: 13px 19px;
+            border-top: 1px solid var(--line);
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap
+        }
+
+        .tablefoot small {
+            color: var(--muted)
+        }
+
+        #notice {
+            font-size: 12px;
+            color: var(--green);
+            display: block;
+            margin-top: 10px;
+            min-height: 18px
+        }
+
+        #notice.warn {
+            color: var(--amber)
+        }
+
+        footer {
+            color: #71839e;
+            text-align: center;
+            font-size: 11px;
+            padding: 24px 0 2px;
+            letter-spacing: .04em
+        }
+
+        [hidden] {
+            display: none !important
+        }
+
+        .providerhint {
+            margin-top: 7px;
+            color: var(--blue);
+            font-size: 11px
+        }
+
+        .span2 {
+            grid-column: span 2
+        }
+
+        @media(max-width:900px) {
+            .workspace {
+                grid-template-columns: 1fr
+            }
+
+            .grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+
+            .metrics {
+                grid-template-columns: repeat(3, minmax(0, 1fr))
+            }
+        }
+
+        @media(max-width:550px) {
+            main {
+                padding: 20px 12px
+            }
+
+            .top {
+                padding: 12px
+            }
+
+            .metrics {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 8px
+            }
+
+            .metric {
+                padding: 12px 14px
+            }
+
+            .hero {
+                align-items: flex-start;
+                flex-direction: column
+            }
+
+            .grid {
+                grid-template-columns: 1fr
+            }
+
+            .span2 {
+                grid-column: auto
+            }
+
+            .panelhead,
+            .body {
+                padding: 13px
+            }
+
+            .version {
+                font-size: 10px
+            }
+
+            .selection {
+                text-align: left
+            }
+
+            #out {
+                min-height: 280px
+            }
+        }
+
+        .reportnav {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            margin: 0 0 20px
+        }
+
+        .navitem {
+            display: flex;
+            align-items: center;
+            text-align: left;
+            gap: 12px;
+            background: #111c2d;
+            border: 1px solid var(--line);
+            padding: 16px;
+            border-radius: 13px;
+            min-width: 0;
+            color: var(--text)
+        }
+
+        .navitem[aria-pressed=true] {
+            background: linear-gradient(125deg, #1e3658, #15253f);
+            border-color: #548fdf;
+            box-shadow: inset 0 0 0 1px #548fdf44
+        }
+
+        .navicon {
+            display: grid;
+            place-items: center;
+            flex: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: #213b62;
+            color: #9bc6ff
+        }
+
+        .navicon svg {
+            width: 20px;
+            height: 20px
+        }
+
+        .navitem strong {
+            display: block;
+            font-size: 14px
+        }
+
+        .navitem small {
+            display: block;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 400;
+            margin-top: 3px
+        }
+
+        .navitem[data-menu=PHISH] .navicon {
+            background: #492d3b;
+            color: #ff9bad
+        }
+
+        .phishgrid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px
+        }
+
+        .phishfull {
+            grid-column: 1/-1
+        }
+
+        .phishgrid textarea {
+            min-height: 100px
+        }
+
+        .phishgrid .shortarea {
+            min-height: 78px
+        }
+
+        #phOut {
+            min-height: 460px
+        }
+
+        #phNotice {
+            display: block;
+            min-height: 20px;
+            margin-top: 10px;
+            color: var(--green);
+            font-size: 12px
+        }
+
+        #phNotice.warn {
+            color: var(--amber)
+        }
+
+        .phstatus {
+            color: var(--muted);
+            font-size: 11px
+        }
+
+        .phimport {
+            margin-bottom: 16px
+        }
+
+        .phimport textarea {
+            min-height: 130px
+        }
+
+        .phimport summary {
+            cursor: pointer;
+            padding: 14px 19px;
+            font-weight: 700;
+            color: #b7cff2
+        }
+
+        .phimport[open] summary {
+            border-bottom: 1px solid var(--line)
+        }
+
+        .phishgrid label {
+            margin-top: 0
+        }
+
+        .phishgrid .buttons {
+            margin-top: 8px
+        }
+
+        @media(max-width:650px) {
+            .reportnav {
+                grid-template-columns: 1fr;
+                gap: 8px
+            }
+
+            .navitem {
+                padding: 11px 14px
+            }
+
+            .navicon {
+                width: 32px;
+                height: 32px
+            }
+
+            .phishgrid {
+                grid-template-columns: 1fr
+            }
+
+            #phOut {
+                min-height: 340px
+            }
+        }
+
+        .navitem[data-menu=DEPO] .navicon {
+            background: #183f36;
+            color: #77e7b9
+        }
+
+        .depo-metrics {
+            grid-template-columns: repeat(3, minmax(0, 1fr))
+        }
+
+        #depOut {
+            min-height: 390px
+        }
+
+        #depNotice {
+            display: block;
+            min-height: 20px;
+            margin-top: 10px;
+            color: var(--green);
+            font-size: 12px
+        }
+
+        #depNotice.warn {
+            color: var(--amber)
+        }
+
+        #depRows textarea {
+            min-height: 72px;
+            width: 290px;
+            padding: 7px 9px;
+            font-size: 12px
+        }
+
+        #depRows .dep-order {
+            width: 280px
+        }
+
+        #depRows .dep-rrn {
+            width: 155px
+        }
+
+        #depRows .dep-nominal {
+            width: 125px;
+            text-align: right
+        }
+
+        #depRows td {
+            vertical-align: top
+        }
+
+        #depRows button {
+            padding: 7px 10px
+        }
+
+        .depo-metrics .metric strong {
+            font-size: clamp(18px, 2.5vw, 29px)
+        }
+
+        @media(max-width:550px) {
+            .depo-metrics {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .depo-metrics .metric:last-child {
+                grid-column: 1/-1
+            }
+        }
+
+        .reportnav {
+            grid-template-columns: repeat(4, minmax(0, 1fr))
+        }
+
+        .navitem[data-menu=ISSUE] .navicon {
+            background: #49371d;
+            color: #f6c36c
+        }
+
+        #issueDesc {
+            min-height: 150px
+        }
+
+        #issueProof {
+            min-height: 100px
+        }
+
+        #issueOut {
+            min-height: 385px
+        }
+
+        #issueNotice {
+            display: block;
+            min-height: 20px;
+            margin-top: 10px;
+            color: var(--green);
+            font-size: 12px
+        }
+
+        #issueNotice.warn {
+            color: var(--amber)
+        }
+
+        @media(max-width:1100px) {
+            .reportnav {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+        }
+
+        @media(max-width:550px) {
+            .reportnav {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .reportnav {
+            grid-template-columns: repeat(5, minmax(0, 1fr))
+        }
+
+        .navitem[data-menu=IDN] .navicon {
+            background: #382b59;
+            color: #c5a6ff
+        }
+
+        #idnDesc {
+            min-height: 175px
+        }
+
+        #idnProof {
+            min-height: 100px
+        }
+
+        #idnOut {
+            min-height: 420px
+        }
+
+        #idnNotice {
+            display: block;
+            min-height: 20px;
+            margin-top: 10px;
+            color: var(--green);
+            font-size: 12px
+        }
+
+        #idnNotice.warn {
+            color: var(--amber)
+        }
+
+        @media(max-width:1150px) {
+            .reportnav {
+                grid-template-columns: repeat(3, minmax(0, 1fr))
+            }
+        }
+
+        @media(max-width:650px) {
+            .reportnav {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+        }
+
+        @media(max-width:360px) {
+            .reportnav {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="top">
+            <div class="brand">
+                <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M7 3h7l5 5v13H5V3z" />
+                        <path d="M14 3v6h5M8 13h8M8 17h5" />
+                    </svg></div>
+                <div><strong>REPORT STUDIO</strong><small>LINETOGEL / ALL REPORT</small></div>
+            </div><span class="version">V5.8 • ALL REPORT</span>
+        </div>
+    </header>
+    <main>
+        <div class="hero">
+            <div>
+                <div class="eyebrow">Reporting workspace</div>
+                <h1>Shortcut All Report</h1>
+                <p>Pilih jenis laporan dan susun laporan dengan cepat, rapi, dan praktis.</p>
+            </div><span class="offline">Berjalan lokal · Offline</span>
+        </div>
+        <nav class="reportnav" aria-label="Menu laporan">
+            <button class="navitem" type="button" data-menu="WD" aria-pressed="true"><span class="navicon"><svg
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <rect x="3" y="5" width="18" height="14" rx="3" />
+                        <path d="M3 10h18M7 15h4" />
+                    </svg></span><span><strong>WD P2MIH &amp; XPAY</strong><small>Laporan transaksi withdraw · 2
+                        provider</small></span></button>
+            <button class="navitem" type="button" data-menu="PHISH" aria-pressed="false"><span class="navicon"><svg
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M12 3l8 3v6c0 4-3 7-8 9-5-2-8-5-8-9V6zM12 7v6m0 3v1" />
+                    </svg></span><span><strong>Link Phishing</strong><small>Laporan dugaan situs
+                        phishing</small></span></button>
+            <button class="navitem" type="button" data-menu="DEPO" aria-pressed="false"><span class="navicon"><svg
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                        <rect x="3" y="3" width="7" height="7" rx="1" />
+                        <rect x="14" y="3" width="7" height="7" rx="1" />
+                        <rect x="3" y="14" width="7" height="7" rx="1" />
+                        <path d="M14 14h3v3h4v4m-7 0v-3m7-4v1" />
+                    </svg></span><span><strong>Depo QRIS P2MIH</strong><small>Laporan cek bukti deposit
+                        QRIS</small></span></button>
+            <button class="navitem" type="button" data-menu="ISSUE" aria-pressed="false"><span class="navicon"><svg
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linejoin="round">
+                        <path d="M12 3 2 20h20L12 3zM12 9v5m0 2v1" />
+                    </svg></span><span><strong>Gangguan WD QRIS</strong><small>P2MIH &amp; XPAY · Laporan
+                        kendala</small></span></button>
+            <button class="navitem" type="button" data-menu="IDN" aria-pressed="false"><span class="navicon"><svg
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <rect x="3" y="3" width="18" height="14" rx="2" />
+                        <path d="M8 21h8m-4-4v4M12 6v5m0 2v1" />
+                    </svg></span><span><strong>Gangguan Sistem IDN</strong><small>Result, permainan, livedraw &amp;
+                        akses</small></span></button>
+        </nav>
+        <div id="wdWorkspace">
+            <div class="metrics">
+                <div class="metric" style="--accent:#82b7ff"><small>Total transaksi</small><strong
+                        id="totalCount">0</strong></div>
+                <div class="metric" style="--accent:var(--amber)"><small>Pending</small><strong
+                        id="pendingCount">0</strong></div>
+                <div class="metric" style="--accent:var(--red)"><small>Failed / Gagal</small><strong
+                        id="failedCount">0</strong></div>
+                <div class="metric" style="--accent:var(--green)"><small>Sukses</small><strong
+                        id="successCount">0</strong></div>
+                <div class="metric" style="--accent:#b2bdd0"><small>Tanpa status</small><strong
+                        id="unknownCount">0</strong></div>
+            </div>
+            <section class="panel">
+                <div class="panelhead"><span class="step">01</span>
+                    <div>
+                        <h2>Konfigurasi laporan</h2><small>Pilih provider dan format laporan</small>
+                    </div>
+                </div>
+                <div class="body grid">
+                    <div><label for="provider">Provider</label><select id="provider">
+                            <option>P2MIH</option>
+                            <option>XPAY</option>
+                        </select>
+                        <div id="providerhint" class="providerhint"></div>
+                    </div>
+                    <div><label for="info">Info</label><input id="info" value="Linetogel"></div>
+                    <div><label for="toko">Toko</label><input id="toko"></div>
+                    <div><label for="status">Filter status transaksi</label><select id="status">
+                            <option value="ALL">SEMUA STATUS</option>
+                            <option value="PENDING">PENDING</option>
+                            <option value="GAGAL">FAILED / GAGAL</option>
+                            <option value="SUKSES">SUKSES</option>
+                            <option value="UNKNOWN">TANPA STATUS</option>
+                        </select></div>
+                    <div><label for="date">Tanggal default (WIB)</label><input id="date" type="date"></div>
+                    <div><label for="style">Format perihal</label><select id="style">
+                            <option value="STATUS">Dengan status</option>
+                            <option value="PLAIN">Tanpa status</option>
+                        </select></div>
+                    <div class="span2"><label for="tags">Tag PIC</label><input id="tags"></div>
+                    <div><label for="desc">Keterangan laporan</label><select id="desc">
+                            <option value="YES">Tampilkan</option>
+                            <option value="NO">Sembunyikan</option>
+                        </select></div>
+                </div>
+            </section>
+            <div class="workspace">
+                <section class="panel">
+                    <div class="panelhead"><span class="step">02</span>
+                        <div>
+                            <h2>Input transaksi</h2><small>Excel, Google Sheets, Markdown atau format laporan</small>
+                        </div>
+                    </div>
+                    <div class="body"><label for="raw">Data mentah</label><textarea id="raw"
+                            placeholder="Tempel seluruh data transaksi di sini..."></textarea>
+                        <div class="buttons"><button class="primary" id="parse">↓ Ambil Data</button><button class="alt"
+                                id="sample">Contoh format</button><button class="alt" id="reset">↺ Reset</button></div>
+                        <div class="statline" id="stats">Belum ada data.</div>
+                        <div class="helper">Data tabel: Order ID | Nominal | Biaya (opsional) | Status | User ID |
+                            Lampiran. Untuk data tanpa status, gunakan format laporan berlabel atau urutan Order ID |
+                            Nominal | User ID | Lampiran.</div>
+                    </div>
+                </section>
+                <section class="panel">
+                    <div class="panelhead"><span class="step">04</span>
+                        <div>
+                            <h2>Hasil laporan</h2><small>Format siap dikirim ke grup atau PIC</small>
+                        </div>
+                    </div>
+                    <div class="body"><label for="out">Preview laporan</label><textarea id="out"
+                            placeholder="Hasil laporan akan muncul di sini setelah Generate Laporan..."></textarea>
+                        <div class="buttons"><button id="copy" class="copy">▣ Copy Laporan</button><button id="download"
+                                class="alt">Unduh TXT</button></div><span id="notice" role="status"
+                            aria-live="polite"></span>
+                    </div>
+                </section>
+            </div>
+            <section class="panel tablepanel">
+                <div class="panelhead tabletop">
+                    <div class="headleft"><span class="step">03</span>
+                        <div>
+                            <h2>Data transaksi terpilih</h2><small>Periksa, edit, atau pilih transaksi sebelum membuat
+                                laporan</small>
+                        </div>
+                    </div>
+                    <div class="selection"><strong id="selectedAmount">Rp 0</strong><small id="selectedCount">0
+                            transaksi</small></div>
+                </div>
+                <div id="empty" class="empty"><strong>Belum ada transaksi terpilih</strong>Paste data dan klik Ambil
+                    Data, atau ubah filter status.</div>
+                <div class="scroll" id="tableWrap" hidden>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox" id="checkAll" aria-label="Pilih semua transaksi yang tampil">
+                                </th>
+                                <th>No.</th>
+                                <th>Tanggal</th>
+                                <th>User ID</th>
+                                <th>Order ID</th>
+                                <th>Nominal</th>
+                                <th>Status</th>
+                                <th>Lampiran</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rows"></tbody>
+                    </table>
+                </div>
+                <div class="tablefoot"><small>Centang transaksi yang akan dimasukkan ke laporan.</small>
+                    <div class="buttons" style="margin:0"><button class="alt" id="add">+ Tambah Manual</button><button
+                            class="primary" id="generate">✦ Generate Laporan</button></div>
+                </div>
+            </section>
+        </div>
+        <section id="phWorkspace" hidden aria-label="Laporan Link Phishing">
+            <details class="panel phimport">
+                <summary>↓ Import laporan phishing dari teks / tabel Markdown (opsional)</summary>
+                <div class="body"><label for="phRaw">Tempel laporan sebelumnya</label><textarea id="phRaw"
+                        placeholder="Info : Linetogel&#10;Perihal : Link phising&#10;Rank Di google : 2&#10;..."></textarea>
+                    <div class="buttons"><button type="button" class="primary" id="phImport">↓ Ambil Data</button></div>
+                </div>
+            </details>
+            <div class="workspace" style="margin-top:0">
+                <section class="panel">
+                    <div class="panelhead"><span class="step">01</span>
+                        <div>
+                            <h2>Data laporan link phishing</h2><small>Lengkapi informasi dan bukti temuan</small>
+                        </div>
+                    </div>
+                    <div class="body phishgrid">
+                        <div><label for="phInfo">Info</label><input id="phInfo" value="Linetogel"></div>
+                        <div><label for="phSubject">Perihal</label><input id="phSubject" value="Link phising"></div>
+                        <div><label for="phRank">Rank di Google</label><input id="phRank" inputmode="numeric"
+                                placeholder="Contoh: 2"></div>
+                        <div><label for="phVictim">Web korban</label><input id="phVictim" value="LINETOGEL"></div>
+                        <div><label for="phSuspect">Nama web tersangka</label><input id="phSuspect"
+                                placeholder="Nama situs yang diduga"></div>
+                        <div><label for="phProvider">Provider</label><input id="phProvider" value="IDN"
+                                list="phProviders"><datalist id="phProviders">
+                                <option value="IDN">
+                                <option value="SMB">
+                                <option value="Lainnya">
+                            </datalist></div>
+                        <div class="phishfull"><label for="phSuspectUrl">URL web tersangka</label><input
+                                id="phSuspectUrl" placeholder="https://example.com/register" spellcheck="false"></div>
+                        <div class="phishfull"><label for="phLink">Link phising</label><textarea class="shortarea"
+                                id="phLink" placeholder="Tempel URL temuan Google" spellcheck="false"></textarea>
+                            <div class="buttons"><button type="button" class="alt" id="phExtract">↳ Ambil Link
+                                    Direct</button></div>
+                            <div class="helper">Membaca parameter URL Google secara lokal, tanpa membuka situs.</div>
+                        </div>
+                        <div class="phishfull"><label for="phDirect">Link Direct</label><textarea class="shortarea"
+                                id="phDirect" placeholder="URL tujuan langsung" spellcheck="false"></textarea></div>
+                        <div class="phishfull"><label for="phAttachments">Lampiran / bukti screenshot</label><textarea
+                                id="phAttachments" placeholder="Tempel satu URL per baris..."
+                                spellcheck="false"></textarea>
+                            <div class="helper" id="phCount">0 lampiran</div>
+                        </div>
+                        <div class="phishfull"><label for="phTags">Tag PIC</label><input id="phTags"
+                                value="@Girl - TS @Mr.GvG - Ts @Rony.TS @P - Ts"></div>
+                        <div class="phishfull">
+                            <div class="buttons"><button type="button" class="primary" id="phGenerate">✦ Generate
+                                    Laporan</button><button type="button" class="alt" id="phReset">↺ Reset</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="panel">
+                    <div class="panelhead"><span class="step">02</span>
+                        <div>
+                            <h2>Hasil laporan phishing</h2><small>Format teks siap dikirim</small>
+                        </div>
+                    </div>
+                    <div class="body"><label for="phOut">Preview laporan</label><textarea id="phOut"
+                            placeholder="Hasil laporan akan muncul di sini..."></textarea>
+                        <div class="buttons"><button type="button" class="copy" id="phCopy">▣ Copy
+                                Laporan</button><button type="button" class="alt" id="phDownload">↓ Download
+                                TXT</button></div><span id="phNotice" role="status" aria-live="polite"></span>
+                        <div class="helper">Pastikan bukti dan identitas situs sudah diverifikasi sebelum mengirim
+                            laporan. URL hanya diproses sebagai teks.</div>
+                    </div>
+                </section>
+            </div>
+        </section>
+        <section id="depWorkspace" hidden aria-label="Laporan Depo QRIS P2MIH">
+            <div class="metrics depo-metrics">
+                <div class="metric" style="--accent:var(--blue)"><small>Total transaksi terpilih</small><strong
+                        id="depCount">0</strong></div>
+                <div class="metric" style="--accent:var(--green)"><small>Jumlah bukti</small><strong
+                        id="depProofCount">0</strong></div>
+                <div class="metric" style="--accent:var(--amber)"><small>Total nominal</small><strong id="depTotal">Rp
+                        0</strong></div>
+            </div>
+            <section class="panel">
+                <div class="panelhead"><span class="step">01</span>
+                    <div>
+                        <h2>Konfigurasi laporan deposit</h2><small>Identitas laporan dan tag PIC</small>
+                    </div>
+                </div>
+                <div class="body grid">
+                    <div><label for="depInfo">Info</label><input id="depInfo" value="Linetogel"></div>
+                    <div><label for="depSubject">Perihal</label><input id="depSubject" value="Cek bukti QRIS P2MIH">
+                    </div>
+                    <div><label for="depTags">Tag PIC</label><input id="depTags"
+                            value="@Girl - TS @Mr.GvG - Ts @Rony.TS @P - Ts"></div>
+                </div>
+            </section>
+            <div class="workspace">
+                <section class="panel">
+                    <div class="panelhead"><span class="step">02</span>
+                        <div>
+                            <h2>Input data deposit QRIS</h2><small>Tempel laporan, tabel Markdown atau salinan Excel /
+                                Google Sheets</small>
+                        </div>
+                    </div>
+                    <div class="body"><label for="depRaw">Data mentah</label><textarea id="depRaw"
+                            placeholder="User ID : contohuser&#10;Order ID : -&#10;RRN : 000260001551&#10;Nominal : Rp. 50,000&#10;Bukti : https://example.com/bukti"></textarea>
+                        <div class="buttons"><button class="primary" id="depParse">↓ Ambil Data</button><button
+                                class="alt" id="depSample">Contoh Format</button><button class="alt" id="depReset">↺
+                                Reset</button></div>
+                        <div class="helper">Mendukung format laporan dan tabel 7 kolom: User ID | kosong | Bukti |
+                            kosong | Order ID | RRN | Nominal. RRN disimpan sebagai teks (angka atau huruf).</div>
+                    </div>
+                </section>
+                <section class="panel">
+                    <div class="panelhead"><span class="step">04</span>
+                        <div>
+                            <h2>Hasil laporan deposit</h2><small>Format siap dikirim ke PIC</small>
+                        </div>
+                    </div>
+                    <div class="body"><label for="depOut">Preview laporan</label><textarea id="depOut"
+                            placeholder="Hasil laporan muncul setelah Generate Laporan..."></textarea>
+                        <div class="buttons"><button class="copy" id="depCopy">▣ Copy Laporan</button><button
+                                class="alt" id="depDownload">↓ Download TXT</button></div><span id="depNotice"
+                            role="status" aria-live="polite"></span>
+                    </div>
+                </section>
+            </div>
+            <section class="panel tablepanel">
+                <div class="panelhead tabletop">
+                    <div class="headleft"><span class="step">03</span>
+                        <div>
+                            <h2>Data deposit QRIS</h2><small>Lengkapi data dan pilih transaksi yang ingin
+                                dilaporkan</small>
+                        </div>
+                    </div><button class="alt" id="depAdd">+ Tambah Transaksi</button>
+                </div>
+                <div id="depEmpty" class="empty"><strong>Belum ada transaksi</strong>Tempel laporan atau tambah
+                    transaksi secara manual.</div>
+                <div class="scroll" id="depTable" hidden>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox" id="depAll" aria-label="Pilih semua transaksi"></th>
+                                <th>No.</th>
+                                <th>User ID</th>
+                                <th>Order ID</th>
+                                <th>RRN</th>
+                                <th>Nominal (Rp)</th>
+                                <th>Bukti (satu URL per baris)</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="depRows"></tbody>
+                    </table>
+                </div>
+                <div class="tablefoot"><small>Beberapa bukti pada transaksi yang sama akan disusun sebagai
+                        daftar.</small><button class="primary" id="depGenerate">✦ Generate Laporan</button></div>
+            </section>
+        </section>
+        <section id="issueWorkspace" hidden aria-label="Laporan Gangguan WD QRIS">
+            <div class="workspace" style="margin-top:0">
+                <section class="panel">
+                    <div class="panelhead"><span class="step">01</span>
+                        <div>
+                            <h2>Konfigurasi gangguan WD QRIS</h2><small>Pilih P2MIH atau XPAY, lalu lengkapi detail
+                                gangguan</small>
+                        </div>
+                    </div>
+                    <div class="body phishgrid">
+                        <div><label for="issueProvider">Provider</label><select id="issueProvider">
+                                <option>P2MIH</option>
+                                <option>XPAY</option>
+                            </select></div>
+                        <div><label for="issueInfo">Info</label><input id="issueInfo"></div>
+                        <div class="phishfull"><label for="issueSubject">Perihal</label><input id="issueSubject"></div>
+                        <div><label for="issueTarget">Tujuan withdraw</label><input id="issueTarget"
+                                list="issueTargets"><datalist id="issueTargets">
+                                <option value="E-Wallet DANA">
+                                <option value="E-Wallet OVO">
+                                <option value="E-Wallet GoPay">
+                                <option value="E-Wallet ShopeePay">
+                                <option value="E-Wallet LinkAja">
+                                <option value="Seluruh E-Wallet">
+                                <option value="Seluruh bank">
+                            </datalist></div>
+                        <div><label for="issueImpact">Dampak transaksi</label><select id="issueImpact">
+                                <option value="failed">Failed / Gagal</option>
+                                <option value="pending">Pending</option>
+                                <option value="pending dan failed">Pending &amp; Failed</option>
+                            </select></div>
+                        <div class="phishfull"><label for="issuePlace">Dashboard / lokasi kendala
+                                (opsional)</label><input id="issuePlace" placeholder="Contoh: Zona Main"></div>
+                        <div class="phishfull"><label for="issueDesc">Keterangan (dapat diedit)</label><textarea
+                                id="issueDesc"></textarea>
+                            <div class="buttons"><button class="alt" id="issueTemplate">↻ Susun Keterangan
+                                    Otomatis</button></div>
+                            <div class="helper">Perubahan tujuan, dampak atau dashboard akan menyusun ulang keterangan.
+                            </div>
+                        </div>
+                        <div class="phishfull"><label for="issueProof">Lampiran</label><textarea id="issueProof"
+                                placeholder="Tempel satu link bukti per baris..."></textarea>
+                            <div class="helper" id="issueCount">0 lampiran</div>
+                        </div>
+                        <div class="phishfull"><label for="issueTags">Tag PIC</label><input id="issueTags"></div>
+                        <div class="phishfull">
+                            <div class="buttons"><button class="primary" id="issueGenerate">✦ Generate
+                                    Laporan</button><button class="alt" id="issueReset">↺ Reset</button></div>
+                        </div>
+                    </div>
+                </section>
+                <section class="panel">
+                    <div class="panelhead"><span class="step">02</span>
+                        <div>
+                            <h2>Hasil laporan gangguan</h2><small>Format siap dikirim ke PIC</small>
+                        </div>
+                    </div>
+                    <div class="body"><label for="issueOut">Preview laporan</label><textarea id="issueOut"
+                            placeholder="Hasil laporan muncul setelah Generate Laporan..."></textarea>
+                        <div class="buttons"><button class="copy" id="issueCopy">▣ Copy Laporan</button><button
+                                class="alt" id="issueDownload">↓ Download TXT</button></div><span id="issueNotice"
+                            role="status" aria-live="polite"></span>
+                        <div class="helper">Pastikan gangguan dan bukti sudah diverifikasi sebelum mengirim laporan.
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </section>
+        <section id="idnWorkspace" hidden aria-label="Laporan gangguan sistem IDN">
+            <div class="workspace" style="margin-top:0">
+                <section class="panel">
+                    <div class="panelhead"><span class="step">01</span>
+                        <div>
+                            <h2>Gangguan Sistem IDN</h2><small>Pilih template dan sesuaikan kondisi terkini</small>
+                        </div>
+                    </div>
+                    <div class="body phishgrid">
+                        <div class="phishfull"><label for="idnType">Jenis gangguan</label><select id="idnType">
+                                <option value="delay">Keterlambatan input & pembayaran</option>
+                                <option value="bet">Pasaran bet closed</option>
+                                <option value="live">Livegame bet closed</option>
+                                <option value="draw">Livedraw berhenti / maintenance</option>
+                                <option value="nlc">Slot provider No Limit City</option>
+                                <option value="pg">Slot provider PG SOFT</option>
+                                <option value="access">Kendala akses situs AGWL2</option>
+                                <option value="pp">Pragmatic Play Live Dealer</option>
+                                <option value="sicbo">E-Lottery E-Sicbo</option>
+                                <option value="wrongResult">Salah Input Nomor Result</option>
+                                <option value="custom">Gangguan lainnya</option>
+                            </select></div>
+                        <div><label for="idnInfo">Info</label><input id="idnInfo"></div>
+                        <div><label for="idnName">Nama pasaran / permainan / situs</label><input id="idnName"></div>
+                        <div class="phishfull"><label for="idnSubject">Perihal</label><input id="idnSubject"></div>
+                        <div id="idnTimeWrap"><label for="idnTime">Jadwal seharusnya (WIB)</label><input id="idnTime"
+                                type="time"></div>
+                        <div id="idnErrorWrap"><label for="idnError">Pesan error</label><input id="idnError"></div>
+                        <div id="idnCorrectWrap" hidden><label for="idnCorrect">Nomor result seharusnya</label><input
+                                id="idnCorrect" inputmode="numeric" placeholder="Contoh: 4027"></div>
+                        <div id="idnWrongWrap" hidden><label for="idnWrong">Nomor result yang terinput</label><input
+                                id="idnWrong" inputmode="numeric" placeholder="Contoh: 4072"></div>
+                        <div class="phishfull"><label for="idnFollow">Status follow-up IDN</label><select
+                                id="idnFollow">
+                                <option value="follow">Akan di-follow up</option>
+                                <option value="sent">Sudah di-follow up</option>
+                                <option value="informed">Sudah diinformasikan oleh IDN</option>
+                                <option value="telegram">Sudah diinformasikan IDN via Telegram</option>
+                                <option value="checking">Dalam pengecekan IDN</option>
+                                <option value="resolved">Sudah normal / selesai</option>
+                                <option value="review">Mohon pengecekan</option>
+                                <option value="none">Tanpa status follow-up</option>
+                            </select></div>
+                        <div class="phishfull"><label for="idnDesc">Keterangan (dapat diedit)</label><textarea
+                                id="idnDesc"></textarea>
+                            <div class="buttons"><button type="button" class="alt" id="idnTemplate">↻ Susun Keterangan
+                                    Otomatis</button></div>
+                            <div class="helper">Perubahan nama, jadwal, nomor result, pesan error atau status akan
+                                menyusun ulang keterangan. Pastikan sesuai keadaan aktual.</div>
+                        </div>
+                        <div class="phishfull" id="idnDrawWrap"><label for="idnDraw">Link Livedraw
+                                (opsional)</label><input id="idnDraw" placeholder="https://..."></div>
+                        <div class="phishfull"><label for="idnProof">Lampiran</label><textarea id="idnProof"
+                                placeholder="Satu link bukti per baris..."></textarea>
+                            <div class="helper" id="idnCount">0 lampiran</div>
+                        </div>
+                        <div class="phishfull"><label for="idnTags">Tag PIC (opsional)</label><input id="idnTags"></div>
+                        <div class="phishfull">
+                            <div class="buttons"><button type="button" class="primary" id="idnGenerate">✦ Generate
+                                    Laporan</button><button type="button" class="alt" id="idnSample">Muat contoh
+                                    lama</button><button type="button" class="alt" id="idnReset">↺ Reset</button></div>
+                        </div>
+                    </div>
+                </section>
+                <section class="panel">
+                    <div class="panelhead"><span class="step">02</span>
+                        <div>
+                            <h2>Hasil laporan IDN</h2><small>Format laporan siap disalin</small>
+                        </div>
+                    </div>
+                    <div class="body"><label for="idnOut">Preview laporan</label><textarea id="idnOut"
+                            placeholder="Hasil laporan akan muncul di sini..."></textarea>
+                        <div class="buttons"><button type="button" class="copy" id="idnCopy">▣ Copy
+                                Laporan</button><button type="button" class="alt" id="idnDownload">↓ Download
+                                TXT</button></div><span id="idnNotice" role="status" aria-live="polite"></span>
+                        <div class="helper">Contoh lama bukan bukti kondisi terkini. Gunakan lampiran dan status yang
+                            telah diverifikasi.</div>
+                    </div>
+                </section>
+            </div>
+        </section>
+        <footer>REPORT STUDIO · ALL REPORT &nbsp; / &nbsp; Data diproses di browser Anda</footer>
+    </main>
+    <script>
+        'use strict';
+        const $ = id => document.getElementById(id);
+        const DEFAULT_PIC = '@Girl - TS @Mr.GvG - Ts @Rony.TS @P - Ts';
+        const PRESETS = {P2MIH: {toko: 'LEON PBR 1', tags: DEFAULT_PIC, status: 'PENDING', style: 'STATUS', desc: 'YES'}, XPAY: {toko: 'linetogelsm8899@xpayapi.com', tags: DEFAULT_PIC, status: 'ALL', style: 'PLAIN', desc: 'NO'}};
+        const state = {P2MIH: [], XPAY: []}, drafts = {P2MIH: '', XPAY: ''}, outputs = {P2MIH: '', XPAY: ''}, settings = {}; let active = 'P2MIH'; let data = state[active];
+        const fmt = n => Number(n || 0).toLocaleString('en-US');
+        const localDate = () => {const p = new Intl.DateTimeFormat('en-GB', {timeZone: 'Asia/Jakarta', year: 'numeric', month: '2-digit', day: '2-digit'}).formatToParts(new Date()); const get = t => p.find(x => x.type === t).value; return `${get('year')}-${get('month')}-${get('day')}`};
+        const months = ['januari', 'februari', 'maret', 'april', 'mei', 'juni', 'juli', 'agustus', 'september', 'oktober', 'november', 'desember'];
+        const clean = s => String(s || '').replace(/\\(?=[|*:/])/g, '').replace(/\*\*/g, '').replace(/&nbsp;|&#x20;|&#160;/gi, ' ').replace(/\u00a0/g, ' ').trim();
+        const idPattern = /\bLIT-[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}\b/i;
+        const statusPattern = /\b(PENDING|FAILED|FAIL|GAGAL|SUCCESS|SUKSES|BERHASIL)\b/i;
+        const amountToken = '(?:Rp\\.?\\s*)?(?:\\d{1,3}(?:[,.]\\d{3})+|\\d+)(?:[,.]\\d{2})?';
+        function norm(s) {s = clean(s).toUpperCase(); return /^(FAILED|FAIL|GAGAL)$/.test(s) ? 'GAGAL' : /^(SUCCESS|SUKSES|BERHASIL)$/.test(s) ? 'SUKSES' : s === 'PENDING' ? 'PENDING' : 'UNKNOWN'}
+        function amountOf(s) {let a = clean(s).replace(/^Rp\.?\s*/i, '').replace(/\s/g, ''); if (!/^\d+(?:[,.]\d+)*$/.test(a)) return NaN; if (/[,.]\d{2}$/.test(a)) a = a.slice(0, -3); let n = Number(a.replace(/[,.]/g, '')); return Number.isSafeInteger(n) && n >= 0 ? n : NaN}
+        function dateOf(s) {s = clean(s); let y, m, d; let a = s.match(/\b(\d{4})[-/](\d{1,2})[-/](\d{1,2})\b/); if (a) {[, y, m, d] = a} else if (a = s.match(/\b(\d{1,2})[-/](\d{1,2})[-/](\d{4})\b/)) {[, d, m, y] = a} else if (a = s.match(/\b(\d{1,2})\s+(januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember)\s+(\d{4})\b/i)) {d = a[1]; m = months.indexOf(a[2].toLowerCase()) + 1; y = a[3]} else return ''; let iso = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`; let test = new Date(iso + 'T00:00:00Z'); return !isNaN(test) && test.toISOString().slice(0, 10) === iso ? iso : ''}
+        function getLink(s) {return clean(s).match(/https?:\/\/[^\s\])>\*|]+/i)?.[0] || ''}
+        function getUser(s) {let v = clean(s).split(/https?:\/\//i)[0].replace(/\[|\]|\|/g, ' ').trim().split(/\s+/)[0] || ''; return /^(DONE|REPORT|-|—|N\/A|LAMPIRAN|USER)$/i.test(v) ? '' : v}
+        function newRow(r = {}) {return {id: '', amount: 0, status: 'UNKNOWN', date: '', user: '', link: '', checked: true, ...r}}
+        function parseRows(raw, defaultDate) {
+            let rows = [], seen = new Set(), skipped = 0, currentDate = defaultDate, pending = null;
+            function add(r) {if (!r.id || !Number.isSafeInteger(r.amount) || r.amount < 0) {skipped++; return } let key = r.id.toLowerCase(); if (seen.has(key)) {skipped++; return } seen.add(key); rows.push(newRow(r))}
+            function flush() {if (pending) {if (pending.id || pending.user) add(pending); pending = null} }
+            for (let original of raw.split(/\r?\n/)) {
+                let line = clean(original); if (!line) continue; let dm = line.match(/^Tanggal\s*:?\s*(.+)$/i); if (dm) {flush(); currentDate = dateOf(dm[1]) || currentDate; continue}
+                let field = line.match(/^(User\s*id|Order\s*id|Nominal|Lampiran|Status)\s*:\s*(.*)$/i); if (field) {let k = field[1].toLowerCase().replace(/\s/g, ''), v = field[2].trim(); if ((k === 'userid' && (pending?.id || pending?.user)) || (k === 'orderid' && pending?.id)) flush(); if (!pending) pending = {date: currentDate, user: '', id: '', amount: NaN, status: 'UNKNOWN', link: ''}; if (k === 'userid') pending.user = getUser(v); if (k === 'orderid') pending.id = v.match(idPattern)?.[0] || v; if (k === 'nominal') pending.amount = amountOf(v); if (k === 'lampiran') pending.link = getLink(v); if (k === 'status') pending.status = norm(v); continue}
+                let id = line.match(idPattern); if (!id) continue; flush(); let tail = line.slice(id.index + id[0].length).replace(/\|/g, ' ').trim(); let st = tail.match(statusPattern), m = tail.match(new RegExp('^(' + amountToken + ')(?=\\s|$)', 'i')); if (!m) {skipped++; continue} let amount = amountOf(m[1]), after = tail.slice(m[0].length).trim(), user = ''; if (st) {let before = tail.slice(m[0].length, st.index).trim(); if (before && !new RegExp('^' + amountToken + '$', 'i').test(before)) {user = getUser(before)} else {user = getUser(tail.slice(st.index + st[0].length))} } else {let fee = after.match(new RegExp('^(' + amountToken + ')\\s+', 'i')); if (fee) after = after.slice(fee[0].length); user = getUser(after)} add({id: id[0], amount, status: st ? norm(st[0]) : 'UNKNOWN', date: dateOf(line.slice(0, id.index)) || currentDate, user, link: getLink(line)})
+            }
+            flush(); return {rows, skipped}
+        }
+        function visible() {return data.filter(r => $('status').value === 'ALL' || r.status === $('status').value)}
+        function selected() {return visible().filter(r => r.checked)}
+        function notice(t = '', warn = false) {$('notice').textContent = t; $('notice').classList.toggle('warn', warn)}
+        function invalidate() {$('out').value = ''; notice()}
+        function updateCounts() {const list = visible(), sel = selected(), counts = {PENDING: 0, GAGAL: 0, SUKSES: 0, UNKNOWN: 0}; for (let r of data) counts[r.status]++; $('totalCount').textContent = data.length; $('pendingCount').textContent = counts.PENDING; $('failedCount').textContent = counts.GAGAL; $('successCount').textContent = counts.SUKSES; $('unknownCount').textContent = counts.UNKNOWN; $('selectedAmount').textContent = 'Rp ' + fmt(sel.reduce((a, r) => a + r.amount, 0)); $('selectedCount').textContent = sel.length + ' transaksi dipilih'; $('stats').textContent = `Total ${data.length} | Pending ${counts.PENDING} | Gagal ${counts.GAGAL} | Sukses ${counts.SUKSES} | Tanpa status ${counts.UNKNOWN} | Ditampilkan ${list.length}`; $('checkAll').checked = list.length > 0 && sel.length === list.length; $('checkAll').indeterminate = sel.length > 0 && sel.length < list.length}
+        function render() {const list = visible(); $('rows').replaceChildren(); $('empty').hidden = !!list.length; $('tableWrap').hidden = !list.length; list.forEach((r, i) => {const tr = document.createElement('tr'); function cell(t = '') {const td = document.createElement('td'); td.textContent = t; tr.append(td); return td} function edit(k, type = 'text', cls = '') {const td = cell(), el = document.createElement('input'); el.type = type; el.className = cls; el.value = k === 'amount' ? fmt(r.amount) : r[k]; el.setAttribute('aria-label', k); if (k === 'amount') {el.inputMode = 'numeric'; el.onchange = () => {let n = amountOf(el.value); if (!Number.isFinite(n)) {el.value = fmt(r.amount); notice('Nominal tidak valid.', true); return } r.amount = n; el.value = fmt(n); invalidate(); updateCounts()}} else el.oninput = () => {r[k] = el.value; invalidate()}; td.append(el)} const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = r.checked; cb.setAttribute('aria-label', 'Pilih transaksi ' + (i + 1)); cb.onchange = () => {r.checked = cb.checked; invalidate(); updateCounts()}; cell().append(cb); cell(i + 1); edit('date', 'date'); edit('user'); edit('id', 'text', 'id'); edit('amount', 'text', 'money'); const status = document.createElement('select'); for (const [v, t] of Object.entries({PENDING: 'PENDING', GAGAL: 'FAILED / GAGAL', SUKSES: 'SUKSES', UNKNOWN: 'TANPA STATUS'})) {let opt = new Option(t, v); status.add(opt)} status.value = r.status; status.setAttribute('aria-label', 'Status transaksi'); status.onchange = () => {r.status = status.value; invalidate(); render()}; cell().append(status); edit('link', 'text', 'link'); $('rows').append(tr)}); updateCounts()}
+        function makeReport(list, cfg) {
+            const words = {PENDING: 'Pending', GAGAL: 'Gagal', SUKSES: 'Sukses', UNKNOWN: '', ALL: ''}; const suffix = cfg.style === 'STATUS' ? (words[cfg.status] || '') : ''; let text = `Info : ${cfg.info}\nPerihal : WD ${cfg.provider}${suffix ? ' ' + suffix : ''}\nToko : ${cfg.toko}\n\n`; let groups = new Map(); for (let r of list) {let d = r.date || cfg.date || ''; if (!groups.has(d)) groups.set(d, []); groups.get(d).push(r)} for (let d of [...groups.keys()].sort()) {let label = d ? new Date(d + 'T12:00:00').toLocaleDateString('id-ID', {day: 'numeric', month: 'long', year: 'numeric'}) : '[Tanggal belum diisi]'; text += `Tanggal ${label}\n\n`; for (let r of groups.get(d)) text += `User id : ${r.user || '[Belum diisi]'}\nOrder id : ${r.id || '[Belum diisi]'}\nNominal : ${fmt(r.amount)}\nLampiran : ${r.link || '[Belum diisi]'}\n\n`}
+            if (cfg.desc === 'YES') {let desc = {PENDING: ' yang hingga saat ini masih berstatus pending', GAGAL: ' yang berstatus gagal', SUKSES: ' yang tercatat berstatus sukses'}[cfg.status] || ''; text += `Keterangan : Mohon dibantu pengecekan terhadap ${list.length} transaksi withdraw QRIS ${cfg.provider} di atas${desc} ya, ko/ci. Terima kasih.\n`; return text + cfg.tags.trim()}
+            return text.trimEnd() + (cfg.tags.trim() ? '\n' + cfg.tags.trim() : '')
+        }
+        const settingIds = ['info', 'toko', 'status', 'date', 'style', 'tags', 'desc'];
+        function switchProvider() {settings[active] = Object.fromEntries(settingIds.map(k => [k, $(k).value])); drafts[active] = $('raw').value; outputs[active] = $('out').value; active = $('provider').value; data = state[active]; const cfg = settings[active] || {...PRESETS[active], info: 'Linetogel', date: localDate()}; for (const k of settingIds) $(k).value = cfg[k]; $('raw').value = drafts[active]; $('out').value = outputs[active]; $('providerhint').textContent = active === 'XPAY' ? 'Format WD XPAY tanpa status dan keterangan.' : 'Format WD P2MIH dengan status dan keterangan.'; notice(); render()}
+        $('provider').onchange = switchProvider;
+        $('parse').onclick = () => {const result = parseRows($('raw').value, $('date').value); state[active] = data = result.rows; invalidate(); render(); notice(result.rows.length + ' transaksi berhasil dibaca.' + (result.skipped ? ' ' + result.skipped + ' baris tidak valid atau duplikat dilewati.' : ''), !!result.skipped || !result.rows.length)};
+        $('status').onchange = () => {invalidate(); render()};
+        $('generate').onclick = () => {let list = selected(); if (!list.length) {invalidate(); notice('Tidak ada transaksi yang dipilih.', true); return } const cfg = {provider: active, ...Object.fromEntries(settingIds.map(k => [k, $(k).value]))}; $('out').value = makeReport(list, cfg); notice(list.some(r => !r.user || !r.link || !r.id || !(r.date || cfg.date)) ? 'Periksa data yang belum diisi sebelum mengirim.' : 'Laporan siap disalin.', list.some(r => !r.user || !r.link || !r.id || !(r.date || cfg.date)))};
+        $('reset').onclick = () => {state[active] = data = []; $('raw').value = ''; invalidate(); render()};
+        $('checkAll').onchange = () => {for (let r of visible()) r.checked = $('checkAll').checked; invalidate(); render()};
+        $('add').onclick = () => {data.push(newRow({date: $('date').value, status: $('status').value === 'ALL' ? 'UNKNOWN' : $('status').value})); invalidate(); render()};
+        $('copy').onclick = async () => {if (!$('out').value) {notice('Buat laporan terlebih dahulu.', true); return } try {await navigator.clipboard.writeText($('out').value)} catch (e) {$('out').focus(); $('out').select(); try {if (!document.execCommand('copy')) throw Error()} catch (e) {notice('Tekan Ctrl+C untuk menyalin.', true); return } } notice('Laporan berhasil disalin.')};
+        $('download').onclick = () => {if (!$('out').value) {notice('Buat laporan terlebih dahulu.', true); return } const url = URL.createObjectURL(new Blob([$('out').value], {type: 'text/plain;charset=utf-8'})); const a = document.createElement('a'); a.href = url; a.download = `LAPORAN_${active}_${$('date').value || 'TRANSAKSI'}.txt`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000)};
+        $('sample').onclick = () => {if ($('raw').value.trim() && !confirm('Ganti isi data mentah dengan contoh?')) return; const ex = 'Tanggal 3 Desember 2026\n\nUser id : contohuser\nOrder id : LIT-00000000-0000-0000-0000-000000000001\nNominal : 900,000\nLampiran : https://example.com/lampiran'; $('raw').value = active === 'XPAY' ? ex : ex + '\nStatus : PENDING'; notice('Contoh data dimuat. Klik Ambil Data.')};
+        for (const k of ['info', 'toko', 'tags', 'style', 'desc', 'date']) $(k).addEventListener('input', invalidate);
+        for (const k of settingIds) $(k).value = ({...PRESETS.P2MIH, info: 'Linetogel', date: localDate()})[k]; $('providerhint').textContent = 'Format WD P2MIH dengan status dan keterangan.'; render();
+    </script>
+    <script>
+        (() => {
+            const el = id => document.getElementById(id), menu = [...document.querySelectorAll('[data-menu]')];
+            function show(name) {el('wdWorkspace').hidden = name !== 'WD'; el('phWorkspace').hidden = name !== 'PHISH'; el('depWorkspace').hidden = name !== 'DEPO'; el('issueWorkspace').hidden = name !== 'ISSUE'; el('idnWorkspace').hidden = name !== 'IDN'; for (const b of menu) b.setAttribute('aria-pressed', String(b.dataset.menu === name));}
+            menu.forEach(b => b.addEventListener('click', () => show(b.dataset.menu)));
+            const fields = ['phInfo', 'phSubject', 'phRank', 'phVictim', 'phSuspect', 'phSuspectUrl', 'phLink', 'phDirect', 'phProvider', 'phAttachments', 'phTags'];
+            const val = id => el(id).value.trim();
+            function note(t = '', warn = false) {el('phNotice').textContent = t; el('phNotice').classList.toggle('warn', warn)}
+            function validURL(s) {try {let u = new URL(s); return /^https?:$/.test(u.protocol) && !!u.hostname} catch {return false} }
+            function directFrom(s) {if (!validURL(s)) return ''; const u = new URL(s); if (/^(?:www\.)?google\.(?:com|[a-z]{2}|com\.[a-z]{2}|co\.[a-z]{2})$/i.test(u.hostname) && u.pathname === '/url') {const dest = u.searchParams.get('q') || u.searchParams.get('url') || ''; return validURL(dest) ? dest : ''} return s}
+            function attachments(s) {return [...new Set(s.split(/\r?\n/).map(x => x.trim()).filter(Boolean))]}
+            function report(c) {return `Info : ${c.phInfo}\nPerihal : ${c.phSubject}\n\nRank Di google : ${c.phRank}\nWeb korban : ${c.phVictim}\nWeb tersangka : ${[c.phSuspect, c.phSuspectUrl].filter(Boolean).join(' - ')}\nLink phising : ${c.phLink}\nLink Direct : ${c.phDirect}\nProvider : ${c.phProvider}\nLampiran :\n${attachments(c.phAttachments).join('\n')}`.trimEnd() + (c.phTags ? '\n' + c.phTags : '')}
+            function count() {el('phCount').textContent = attachments(val('phAttachments')).length + ' lampiran'}
+            function invalidate() {el('phOut').value = ''; note(); count()}
+            fields.forEach(id => el(id).addEventListener('input', invalidate));
+            el('phExtract').onclick = () => {let result = directFrom(val('phLink')); if (!result) {note('Link tidak valid atau tujuan Google tidak ditemukan.', true); return } el('phDirect').value = result; invalidate(); note('Link Direct berhasil dibaca tanpa membuka situs.')};
+            function generate() {const c = Object.fromEntries(fields.map(id => [id, val(id)])); if (!c.phDirect && c.phLink) {c.phDirect = directFrom(c.phLink); el('phDirect').value = c.phDirect} el('phOut').value = report(c); const missing = fields.filter(id => id !== 'phTags' && !c[id]); const bad = ['phSuspectUrl', 'phLink', 'phDirect'].some(id => c[id] && !validURL(c[id])) || attachments(c.phAttachments).some(x => !validURL(x)); note(bad ? 'Periksa format URL sebelum mengirim.' : missing.length ? 'Laporan dibuat. Periksa ' + missing.length + ' kolom kosong.' : 'Laporan siap disalin.', bad || !!missing.length)}
+            el('phGenerate').onclick = generate;
+            el('phReset').onclick = () => {for (const id of fields) el(id).value = ({phInfo: 'Linetogel', phSubject: 'Link phising', phVictim: 'LINETOGEL', phProvider: 'IDN', phTags: DEFAULT_PIC})[id] || ''; el('phRaw').value = ''; invalidate()};
+            el('phCopy').onclick = async () => {if (!val('phOut')) {note('Buat laporan terlebih dahulu.', true); return } try {await navigator.clipboard.writeText(el('phOut').value)} catch {el('phOut').focus(); el('phOut').select(); try {if (!document.execCommand('copy')) throw Error()} catch {note('Tekan Ctrl+C untuk menyalin.', true); return } } note('Laporan berhasil disalin.')};
+            el('phDownload').onclick = () => {if (!val('phOut')) {note('Buat laporan terlebih dahulu.', true); return } const url = URL.createObjectURL(new Blob([el('phOut').value], {type: 'text/plain;charset=utf-8'})); const a = document.createElement('a'); a.href = url; a.download = 'LAPORAN_LINK_PHISHING.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000)};
+            function parsePh(raw) {
+                const result = {}; let inAttachments = false, links = []; const map = {'info': 'phInfo', 'perihal': 'phSubject', 'rank di google': 'phRank', 'web korban': 'phVictim', 'web tersangka': 'phSuspect', 'link phising': 'phLink', 'link phishing': 'phLink', 'link direct': 'phDirect', 'provider': 'phProvider', 'lampiran': 'phAttachments'};
+                for (let line of raw.split(/\r?\n/)) {line = line.trim().replace(/^\|\s*/, '').replace(/\s*\|$/, '').replace(/\*\*/g, '').replace(/\\(?=[&?=:_/])/g, '').replace(/\[([^\]]*)\]\((https?:\/\/[^\s)]+)\)/g, '$2').trim(); if (!line || /^[-:|\s]+$/.test(line)) continue; let m = line.match(/^([^:]+)\s*:\s*(.*)$/); const k = m && map[m[1].trim().toLowerCase()]; if (k) {inAttachments = k === 'phAttachments'; let v = m[2].trim(); if (k === 'phAttachments') {if (v) links.push(v)} else if (k === 'phSuspect') {const a = v.match(/https?:\/\/\S+/i); result.phSuspectUrl = a ? a[0] : ''; result.phSuspect = (a ? v.slice(0, a.index) : v).replace(/\s*[-–]\s*$/, '').trim()} else result[k] = v} else if (inAttachments && /^https?:\/\//i.test(line)) links.push(line)} if (links.length) result.phAttachments = attachments(links.join('\n')).join('\n'); return result
+            }
+            el('phImport').onclick = () => {const values = parsePh(val('phRaw')); if (!Object.keys(values).length) {note('Tidak ada kolom laporan yang dikenali.', true); return } for (const [id, v] of Object.entries(values)) el(id).value = v; invalidate(); note('Data laporan berhasil dibaca. Periksa sebelum Generate.')};
+            count();
+        })();
+    </script>
+    <script>
+        (() => {
+            const el = id => document.getElementById(id), val = id => el(id).value.trim();
+            let rows = [];
+            const fmt = n => Number(n).toLocaleString('en-US');
+            const amount = s => {const t = String(s).trim().replace(/^Rp\.?\s*/i, '').replace(/\s*[,\.]?-\s*$/, '').trim(); if (!/^(?:\d+|\d{1,3}(?:[,.]\d{3})+)$/.test(t)) return null; const n = Number(t.replace(/[,.]/g, '')); return Number.isSafeInteger(n) ? n : null};
+            const clean = s => s.trim().replace(/^\|\s*/, '').replace(/\s*\|$/, '').replace(/\*\*/g, '').replace(/\\(?=[&?=:_/])/g, '').replace(/\[([^\]]*)\]\((https?:\/\/[^\s)]+)\)/g, '$2').trim();
+            const links = s => [...new Set((String(s).match(/https?:\/\/[^\s<>\[\]()*|]+/gi) || []).map(x => x.trim()))];
+            const newRow = () => ({user: '', order: '-', rrn: '', nominal: '', proof: '', checked: true});
+            function parseDepTable(line) {
+                const t = line.trim(); if (!t.includes('|') && !line.includes('\t')) return null;
+                const parts = (t.includes('|') ? t.replace(/^\|/, '').replace(/\|$/, '').split('|') : line.split('\t')).map(clean);
+                if (parts.length !== 7) return null;
+                const [user, , proof, , order, rrn, nominal] = parts; const n = amount(nominal);
+                if (!user || !rrn || n === null || !links(proof).length || !/^(?:-|[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}|LIT-[a-f0-9-]+)?$/i.test(order)) return null;
+                return {...newRow(), user, order: order || '-', rrn, nominal: fmt(n), proof: links(proof).join('\n')};
+            }
+            function parseDep(raw) {
+                let result = [], current = null, proofMode = false, info = '', subject = '', tags = '';
+                function finish() {if (current) {current.proof = links(current.proof).join('\n'); result.push(current)} current = null; proofMode = false}
+                for (let line of raw.split(/\r?\n/)) {
+                    const tableRow = parseDepTable(line); if (tableRow) {finish(); result.push(tableRow); continue} line = clean(line); if (!line || /^[-:|\s]+$/.test(line)) continue;
+                    if (/^@/.test(line)) {tags += (tags ? ' ' : '') + line; proofMode = false; continue}
+                    const m = line.match(/^(Info|Perihal|User\s*ID|Order\s*ID|RRN|Nominal|Bukti|Lampiran)\s*:\s*(.*)$/i);
+                    if (m) {let k = m[1].toLowerCase().replace(/\s/g, ''), v = m[2].trim(); proofMode = false; if (k === 'info') {info = v; continue} if (k === 'perihal') {subject = v; continue} if (k === 'userid') {finish(); current = newRow(); current.user = v; continue} if (!current) continue; if (k === 'orderid') current.order = v || '-'; else if (k === 'rrn') current.rrn = v; else if (k === 'nominal') current.nominal = amount(v) === null ? v : fmt(amount(v)); else if (k === 'bukti' || k === 'lampiran') {current.proof += '\n' + v; proofMode = true} continue}
+                    if (current && proofMode) current.proof += '\n' + line;
+                } finish(); return {rows: result, info, subject, tags}
+            }
+            function makeDep(list, cfg) {let out = `Info : ${cfg.info}\nPerihal : ${cfg.subject}\n\n`; out += list.map(r => {let p = links(r.proof), n = amount(r.nominal); return `User ID : ${r.user.trim() || '[Belum diisi]'}\nOrder ID : ${r.order.trim() || '-'}\nRRN : ${r.rrn.trim() || '[Belum diisi]'}\nNominal : ${n === null ? '[Periksa nominal]' : 'Rp. ' + fmt(n)}\nBukti :${p.length > 1 ? '\n' + p.map(x => '- ' + x).join('\n') : ' ' + (p[0] || '[Belum diisi]')}`}).join('\n\n'); return out + (cfg.tags ? '\n' + cfg.tags : '')}
+            function note(t = '', warn = false) {el('depNotice').textContent = t; el('depNotice').classList.toggle('warn', warn)}
+            function invalidate() {el('depOut').value = ''; note()}
+            function counts() {const list = rows.filter(r => r.checked); el('depCount').textContent = list.length; el('depProofCount').textContent = list.reduce((a, r) => a + links(r.proof).length, 0); el('depTotal').textContent = 'Rp ' + fmt(list.reduce((a, r) => a + (amount(r.nominal) || 0), 0)); el('depAll').checked = rows.length > 0 && list.length === rows.length; el('depAll').indeterminate = list.length > 0 && list.length < rows.length}
+            function render() {el('depRows').replaceChildren(); el('depEmpty').hidden = !!rows.length; el('depTable').hidden = !rows.length; rows.forEach((r, i) => {let tr = document.createElement('tr'); function cell() {let td = document.createElement('td'); tr.append(td); return td} let cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = r.checked; cb.setAttribute('aria-label', 'Pilih transaksi ' + (i + 1)); cb.onchange = () => {r.checked = cb.checked; invalidate(); counts()}; cell().append(cb); cell().textContent = i + 1; for (const [key, label, cls] of [['user', 'User ID', ''], ['order', 'Order ID', 'dep-order'], ['rrn', 'RRN', 'dep-rrn'], ['nominal', 'Nominal', 'dep-nominal'], ['proof', 'Bukti', '']]) {let inp = document.createElement(key === 'proof' ? 'textarea' : 'input'); inp.value = r[key]; inp.className = cls; inp.setAttribute('aria-label', label + ' transaksi ' + (i + 1)); if (key === 'nominal') inp.inputMode = 'numeric'; inp.oninput = () => {r[key] = inp.value; invalidate(); counts()}; cell().append(inp)} let btn = document.createElement('button'); btn.type = 'button'; btn.className = 'alt'; btn.textContent = 'Hapus'; btn.onclick = () => {rows.splice(i, 1); invalidate(); render()}; cell().append(btn); el('depRows').append(tr)}); counts()}
+            el('depParse').onclick = () => {const parsed = parseDep(val('depRaw')); if (!parsed.rows.length) {note('Tidak ada transaksi yang terbaca. Gunakan format User ID : atau tabel 7 kolom sesuai petunjuk.', true); return } rows = parsed.rows; if (parsed.info) el('depInfo').value = parsed.info; if (parsed.subject) el('depSubject').value = parsed.subject; invalidate(); render(); note(rows.length + ' transaksi berhasil dibaca. Periksa data sebelum membuat laporan.')};
+            el('depAdd').onclick = () => {rows.push(newRow()); invalidate(); render()}; el('depAll').onchange = () => {rows.forEach(r => r.checked = el('depAll').checked); invalidate(); render()};
+            el('depGenerate').onclick = () => {const list = rows.filter(r => r.checked); if (!list.length) {invalidate(); note('Pilih minimal satu transaksi.', true); return } el('depOut').value = makeDep(list, {info: val('depInfo'), subject: val('depSubject'), tags: val('depTags')}); let missing = list.filter(r => !r.user.trim() || !r.rrn.trim() || amount(r.nominal) === null || !links(r.proof).length).length; note(missing ? missing + ' transaksi perlu diperiksa sebelum dikirim.' : 'Laporan siap disalin.', !!missing)};
+            el('depReset').onclick = () => {rows = []; el('depRaw').value = ''; el('depInfo').value = 'Linetogel'; el('depSubject').value = 'Cek bukti QRIS P2MIH'; el('depTags').value = DEFAULT_PIC; invalidate(); render()};
+            el('depSample').onclick = () => {if (val('depRaw') && !confirm('Ganti isi data mentah dengan contoh?')) return; el('depRaw').value = 'User ID : contohuser\nOrder ID : -\nRRN : 000000000001\nNominal : Rp. 50,000\nBukti :\n- https://example.com/bukti1\n- https://example.com/bukti2'; note('Contoh dimuat. Klik Ambil Data.')};
+            el('depCopy').onclick = async () => {if (!val('depOut')) {note('Buat laporan terlebih dahulu.', true); return } try {await navigator.clipboard.writeText(el('depOut').value)} catch {el('depOut').focus(); el('depOut').select(); try {if (!document.execCommand('copy')) throw Error()} catch {note('Tekan Ctrl+C untuk menyalin.', true); return } } note('Laporan berhasil disalin.')};
+            el('depDownload').onclick = () => {if (!val('depOut')) {note('Buat laporan terlebih dahulu.', true); return } const u = URL.createObjectURL(new Blob([el('depOut').value], {type: 'text/plain;charset=utf-8'})), a = document.createElement('a'); a.href = u; a.download = 'LAPORAN_DEPO_QRIS_P2MIH.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1000)};
+            for (const id of ['depInfo', 'depSubject', 'depTags']) el(id).addEventListener('input', invalidate); render();
+        })();
+    </script>
+    <script>
+        (() => {
+            const el = id => document.getElementById(id), val = id => el(id).value.trim();
+            const presets = {P2MIH: {info: 'All Situs', place: 'Zona Main', tags: DEFAULT_PIC}, XPAY: {info: 'Allsitus', place: '', tags: DEFAULT_PIC}};
+            const fields = ['issueInfo', 'issueSubject', 'issueTarget', 'issueImpact', 'issuePlace', 'issueDesc', 'issueProof', 'issueTags', 'issueOut'];
+            let active = 'P2MIH'; const drafts = {};
+            function note(t = '', warn = false) {el('issueNotice').textContent = t; el('issueNotice').classList.toggle('warn', warn)}
+            function links() {return [...new Set(val('issueProof').split(/\r?\n/).map(x => x.trim().replace(/^[-•]\s+/, '')).filter(Boolean))]}
+            function count() {el('issueCount').textContent = links().length + ' lampiran'}
+            function invalidate() {el('issueOut').value = ''; note(); count()}
+            function template() {const target = val('issueTarget'), impact = val('issueImpact'), place = val('issuePlace'); return `Saat ini layanan QRIS ${active} sedang mengalami kendala pada proses withdraw${target ? ' dengan tujuan ' + target : ''}. Dampak dari kendala tersebut menyebabkan banyak transaksi withdraw berakhir dengan status ${impact}${place ? ' pada dashboard ' + place : ''}. Untuk perihal kendala ini mohon dibantu pengecekannya ya ko/ci.`}
+            function refreshTemplate() {el('issueDesc').value = template(); invalidate()}
+            function reset() {const p = presets[active]; el('issueInfo').value = p.info; el('issueSubject').value = 'Kendala Withdraw QRIS ' + active; el('issueTarget').value = 'E-Wallet DANA'; el('issueImpact').value = 'failed'; el('issuePlace').value = p.place; el('issueTags').value = p.tags; el('issueProof').value = ''; refreshTemplate()}
+            function generate() {el('issueOut').value = `Info : ${val('issueInfo')}\nPerihal : ${val('issueSubject')}\n\nKeterangan :\n${val('issueDesc')}\n\nLampiran :\n${links().join('\n')}\n${val('issueTags')}`; const missing = !val('issueInfo') || !val('issueSubject') || !val('issueDesc') || !links().length; note(missing ? 'Laporan dibuat. Periksa kolom atau lampiran yang kosong.' : 'Laporan siap disalin.', missing)}
+            el('issueProvider').onchange = () => {drafts[active] = Object.fromEntries(fields.map(k => [k, el(k).value])); active = el('issueProvider').value; if (drafts[active]) {for (const k of fields) el(k).value = drafts[active][k]; note(); count()} else reset()};
+            for (const id of ['issueTarget', 'issueImpact', 'issuePlace']) el(id).addEventListener('input', refreshTemplate);
+            for (const id of ['issueInfo', 'issueSubject', 'issueDesc', 'issueProof', 'issueTags']) el(id).addEventListener('input', invalidate);
+            el('issueTemplate').onclick = refreshTemplate; el('issueReset').onclick = reset; el('issueGenerate').onclick = generate;
+            el('issueCopy').onclick = async () => {if (!val('issueOut')) {note('Buat laporan terlebih dahulu.', true); return } try {await navigator.clipboard.writeText(el('issueOut').value)} catch {el('issueOut').focus(); el('issueOut').select(); try {if (!document.execCommand('copy')) throw Error()} catch {note('Tekan Ctrl+C untuk menyalin.', true); return } } note('Laporan berhasil disalin.')};
+            el('issueDownload').onclick = () => {if (!val('issueOut')) {note('Buat laporan terlebih dahulu.', true); return } const u = URL.createObjectURL(new Blob([el('issueOut').value], {type: 'text/plain;charset=utf-8'})), a = document.createElement('a'); a.href = u; a.download = 'LAPORAN_GANGGUAN_WD_QRIS_' + active + '.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1000)};
+            reset();
+        })();
+    </script>
+    <script>
+        (() => {
+            const el = id => document.getElementById(id), val = id => el(id).value.trim();
+            const presets = {"delay": {"key": "delay", "label": "Keterlambatan input & pembayaran", "info": "All Situs", "name": "TOTO MACAU PAGI", "subject": "Keterlambatan Input Dan Pembayaran {name}", "time": "00:15", "error": "", "desc": "Saat ini hasil {name} belum terinput dan belum terbayarkan, yang seharusnya sudah diproses pada pukul {time} WIB. Hingga saat ini proses input dan pembayaran masih tertunda.", "follow": "follow", "tags": "@Girl - TS @Mr.GvG - Ts @Rony.TS @P - Ts", "draw": "", "proof": "https://sleekshot.app/v/nMhJqj8j7AaK"}, "bet": {"key": "bet", "label": "Pasaran bet closed", "info": "All Situs", "name": "TOTO MACAU4D", "subject": "{name} Bet Closed", "time": "", "error": "", "desc": "Saat ini pasaran {name} mengalami bet closed pada versi mobile dan web. Pasaran tersebut seharusnya masih open bet, namun tidak dapat melakukan betting.", "follow": "follow", "tags": "@Girl - TS @Mr.GvG - Ts @Rony.TS @P - Ts", "draw": "", "proof": "https://sleekshot.app/v/LSWPv27dv8yN\nhttps://sleekshot.app/v/TJ5jfWPxSTgy"}, "live": {"key": "live", "label": "Livegame bet closed", "info": "All Situs", "name": "seluruh live games", "subject": "Gangguan livegame (Betclosed)", "time": "", "error": "", "desc": "Saat ini {name} sedang mengalami gangguan berupa bet closed.", "follow": "informed", "tags": "@Girl - TS @Mr.GvG - Ts @Rony.TS @P - Ts", "draw": "", "proof": "https://sleekshot.app/v/Wmv2MZ7kDRAR"}, "draw": {"key": "draw", "label": "Livedraw berhenti / maintenance", "info": "All Situs", "name": "TOTOMACAU5D", "subject": "Livedraw {name} berhenti", "time": "", "error": "Under Maintenance", "desc": "Saat ini livedraw pasaran {name} mengalami kendala. Livedraw seharusnya sudah berlangsung, namun muncul keterangan \"{error}\" seperti pada lampiran di bawah ini.", "follow": "follow", "tags": "@Girl - TS @Mr.GvG - Ts @Rony.TS @P - Ts", "draw": "https://kick.com/studio-live-game", "proof": "https://sleekshot.app/v/XgJHIIYwLMJg"}, "nlc": {"key": "nlc", "label": "Slot provider No Limit City", "info": "All Situs", "name": "No Limit City", "subject": "Slot Provider {name} Gangguan", "time": "", "error": "System Error", "desc": "Ditemukan keluhan member saat mengakses permainan slot provider {name}. Proses loading tidak kunjung selesai dan setelah beberapa saat muncul keterangan \"{error}\".", "follow": "follow", "tags": "@Girl - TS @Mr.GvG - Ts @Rony.TS @P - Ts", "draw": "", "proof": "https://prnt.sc/ETvs9w-9RV21"}, "pg": {"key": "pg", "label": "Slot provider PG SOFT", "info": "All Situs", "name": "PG SOFT", "subject": "Slot Provider {name}", "time": "", "error": "peluncuran gagal", "desc": "Ditemukan keluhan beberapa member saat mengakses permainan slot {name}, dengan keterangan \"{error}\" seperti pada lampiran.", "follow": "sent", "tags": "@Girl - TS @Mr.GvG - Ts @Rony.TS @P - Ts", "draw": "", "proof": "https://sleekshot.app/v/Q5GG5H9bn3aF"}, "access": {"key": "access", "label": "Kendala akses situs AGWL2", "info": "All Situs AGWL2", "name": "AGWL2", "subject": "Kendala akses situs", "time": "", "error": "500, Error (mobile); terdapat kegagalan sistem (web)", "desc": "Saat ini terjadi kendala pada akses situs {name}. Saat mengakses versi mobile dan web muncul keterangan \"{error}\".", "follow": "telegram", "tags": "@Girl - TS @Mr.GvG - Ts @Rony.TS @P - Ts", "draw": "", "proof": "https://sleekshot.app/v/abWandMOASY9\nhttps://sleekshot.app/v/7HNC0WTvYEi4"}, "pp": {"key": "pp", "label": "Pragmatic Play Live Dealer", "info": "All Situs", "name": "Pragmatic Play Live Dealer", "subject": "Permainan {name} Gangguan", "time": "", "error": "Oops, Error 401 Unauthorized Error PP REG1J78", "desc": "Saat ini terjadi kendala pada permainan {name}. Saat mengakses lobby permainan, muncul keterangan \"{error}\" seperti pada lampiran di bawah ini.", "follow": "checking", "tags": "@Girl - TS @Mr.GvG - Ts @Rony.TS @P - Ts", "draw": "", "proof": "https://prnt.sc/jDA4FMdE4VYV"}, "sicbo": {"key": "sicbo", "label": "E-Lottery E-Sicbo", "info": "All Situs", "name": "E-Sicbo", "subject": "Permainan E-Lottery {name} Gangguan", "time": "", "error": "", "desc": "Saat ini terjadi kendala pada permainan E-Lottery \"{name}\", yaitu tidak dapat melakukan betting.", "follow": "follow", "tags": "@Girl - TS @Mr.GvG - Ts @Rony.TS @P - Ts", "draw": "", "proof": "https://prnt.sc/4eWMEgstRtcg"}, "custom": {"key": "custom", "label": "Gangguan lainnya", "info": "All Situs", "name": "", "subject": "Gangguan {name}", "time": "", "error": "", "desc": "Saat ini terdapat kendala pada {name}.", "follow": "follow", "tags": "@Girl - TS @Mr.GvG - Ts @Rony.TS @P - Ts", "draw": "", "proof": ""}, "wrongResult": {"key": "wrongResult", "label": "Salah Input Nomor Result", "info": "All Situs", "name": "TOTOMACAU MALAM III", "subject": "Salah Input Nomor Result Pasaran {name}", "time": "", "error": "", "correct": "4027", "wrong": "4072", "desc": "Terjadi kesalahan input hasil result pasaran {name}, di mana angka yang seharusnya diinput adalah {correct} sesuai dengan hasil livedraw, namun angka yang terinput adalah {wrong}.", "follow": "review", "tags": "@Girl - TS @Mr.GvG - Ts @Rony.TS @P - Ts", "draw": "", "proof": "https://sleekshot.app/v/QOTEn6nAMNfo\nhttps://prnt.sc/UAeDMTFQ9VfQ"}};
+            const follow = {follow: 'Untuk perihal ini akan di-follow up ke pihak IDN ya ko/ci.', sent: 'Untuk perihal kendala ini sudah di-follow up ke pihak IDN ya ko/ci.', informed: 'Untuk perihal tersebut sudah diinformasikan oleh pihak IDN ya ko/ci.', telegram: 'Untuk perihal kendala ini sudah diinformasikan melalui Telegram oleh pihak IDN ya ko/ci.', checking: 'Untuk kendala ini sedang dalam pengecekan pihak IDN ya ko/ci.', resolved: 'Untuk perihal kendala tersebut saat ini sudah normal kembali ya ko/ci.', review: 'Untuk perihal tersebut dibantu pengecekannya ya ko/ci.', none: ''};
+            let active = 'delay'; const drafts = {}; const fields = ['idnInfo', 'idnName', 'idnSubject', 'idnTime', 'idnError', 'idnCorrect', 'idnWrong', 'idnFollow', 'idnDesc', 'idnDraw', 'idnProof', 'idnTags', 'idnOut'];
+            function note(t = '', warn = false) {el('idnNotice').textContent = t; el('idnNotice').classList.toggle('warn', warn)}
+            function links() {return [...new Set(val('idnProof').split(/\r?\n/).map(s => s.trim().replace(/^[-•]\s+/, '')).filter(Boolean))]}
+            function count() {el('idnCount').textContent = links().length + ' lampiran'}
+            function invalidate() {el('idnOut').value = ''; count(); note()}
+            function subst(s) {return s.replace(/\{(name|time|error|correct|wrong)\}/g, (_, k) => ({name: val('idnName') || '[Nama belum diisi]', time: val('idnTime') || '[Jam belum diisi]', error: val('idnError') || '[Pesan error belum diisi]', correct: val('idnCorrect') || '[Nomor seharusnya belum diisi]', wrong: val('idnWrong') || '[Nomor terinput belum diisi]'})[k])}
+            function visibility() {const p = presets[active]; el('idnTimeWrap').hidden = !p.time && active !== 'custom'; el('idnErrorWrap').hidden = !p.error && active !== 'custom'; el('idnDrawWrap').hidden = active !== 'draw' && active !== 'custom'; el('idnCorrectWrap').hidden = el('idnWrongWrap').hidden = active !== 'wrongResult'}
+            function template(updateSubject = false) {const p = presets[active]; if (updateSubject) el('idnSubject').value = subst(p.subject); el('idnDesc').value = [subst(p.desc), follow[val('idnFollow')]].filter(Boolean).join('\n'); invalidate()}
+            function reset(example = false) {const p = presets[active]; for (const [id, key] of Object.entries({idnInfo: 'info', idnName: 'name', idnTime: 'time', idnError: 'error', idnFollow: 'follow', idnTags: 'tags'})) el(id).value = p[key]; el('idnCorrect').value = example ? (p.correct || '') : ''; el('idnWrong').value = example ? (p.wrong || '') : ''; el('idnDraw').value = example ? p.draw : ''; el('idnProof').value = example ? p.proof : ''; visibility(); template(true); if (example) note('Contoh lama dimuat. Verifikasi ulang sebelum mengirim.', true)}
+            function generate() {const parts = [`Info : ${val('idnInfo')}\nPerihal : ${val('idnSubject')}`, `Keterangan :\n${val('idnDesc')}`]; if (val('idnDraw') && !el('idnDrawWrap').hidden) parts.push('Link Livedraw :\n' + val('idnDraw')); parts.push('Lampiran :\n' + links().join('\n')); const tags = val('idnTags'); if (tags) parts[parts.length - 1] += '\n' + tags; el('idnOut').value = parts.join('\n\n'); const missing = !val('idnInfo') || !val('idnName') || !val('idnSubject') || !val('idnDesc') || !links().length || (active === 'delay' && !val('idnTime')) || (active === 'wrongResult' && (!/^\d+$/.test(val('idnCorrect')) || !/^\d+$/.test(val('idnWrong')) || val('idnCorrect') === val('idnWrong'))); note(missing ? 'Laporan dibuat. Periksa detail atau lampiran yang kosong.' : 'Laporan siap disalin.', missing)}
+            el('idnType').onchange = () => {drafts[active] = Object.fromEntries(fields.map(k => [k, el(k).value])); active = el('idnType').value; if (drafts[active]) {for (const k of fields) el(k).value = drafts[active][k]; visibility(); count(); note()} else reset()};
+            el('idnName').addEventListener('input', () => template(true)); for (const k of ['idnTime', 'idnError', 'idnCorrect', 'idnWrong', 'idnFollow']) el(k).addEventListener('input', () => template()); for (const k of ['idnInfo', 'idnSubject', 'idnDesc', 'idnDraw', 'idnProof', 'idnTags']) el(k).addEventListener('input', invalidate);
+            el('idnTemplate').onclick = () => template(true); el('idnReset').onclick = () => reset(); el('idnSample').onclick = () => reset(true); el('idnGenerate').onclick = generate;
+            el('idnCopy').onclick = async () => {if (!val('idnOut')) {note('Buat laporan terlebih dahulu.', true); return } try {await navigator.clipboard.writeText(el('idnOut').value)} catch {el('idnOut').focus(); el('idnOut').select(); try {if (!document.execCommand('copy')) throw Error()} catch {note('Tekan Ctrl+C untuk menyalin.', true); return } } note('Laporan berhasil disalin.')};
+            el('idnDownload').onclick = () => {if (!val('idnOut')) {note('Buat laporan terlebih dahulu.', true); return } const u = URL.createObjectURL(new Blob([el('idnOut').value], {type: 'text/plain;charset=utf-8'})), a = document.createElement('a'); a.href = u; a.download = 'LAPORAN_GANGGUAN_IDN_' + active + '.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1000)};
+            reset();
+        })();
+    </script>
+</body>
+
+</html>
