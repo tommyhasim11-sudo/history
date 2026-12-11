@@ -948,6 +948,131 @@
             margin-top: 14px;
         }
         #wdWorkspace.case-mode > :not(#wdConfig):not(#wdSuccessCase) { display: none; }
+
+        /* Warna senja */
+        :root {
+            --bg: #100f19;
+            --line: #ffffff1c;
+            --text: #fff9f3;
+            --muted: #bdb7ca;
+            --blue: #ffbf95;
+            --peach: #ffb080;
+        }
+        body::before {
+            background: linear-gradient(#15101a99, #1c1323de 52%, #100f19f7),
+                        var(--sunset-photo) center / cover;
+        }
+        header { background: #13111ee8; }
+        .top { padding-block: 13px; }
+        .logo, .primary {
+            background: linear-gradient(115deg, #ffd092, #ff9c7c);
+            color: #311725;
+            box-shadow: inset 0 1px #fff5, 0 4px 16px #eb785415;
+        }
+        .logo svg { stroke: #431d2b; }
+        .brand small { color: var(--peach); letter-spacing: .15em; }
+        main { padding-top: 22px; }
+        .hero {
+            min-height: clamp(190px, 19vw, 275px);
+            padding: clamp(22px, 3.4vw, 48px);
+            align-items: center;
+            margin-bottom: 16px;
+            border-color: #ffdabb4a;
+            box-shadow: 0 16px 50px #0b061744;
+        }
+        .hero h1 { font-size: clamp(34px, 4.6vw, 65px); font-weight: 750; line-height: 1.03; }
+        .hero em { color: #ffdaa9; font-family: Georgia, serif; font-weight: 400; }
+        .hero p { margin-top: 13px; max-width: 40ch; }
+        .reportnav { gap: 10px; }
+        .navitem {
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 15px;
+            gap: 10px;
+            background: #201c2bf5;
+            border-radius: 16px;
+            overflow-wrap: anywhere;
+        }
+        .navitem[aria-pressed=true] {
+            background: linear-gradient(125deg, #633841, #382335);
+            border-color: #ffb681;
+            box-shadow: inset 0 1px #ffdfb73d, 0 6px 20px #190b1938;
+        }
+        .reportnav .navitem[aria-pressed=true] .navicon { background: #ffbe92; color: #462231; }
+        .navitem small, .panelhead small { font-size: 12px; }
+        .navitem strong { line-height: 1.25; }
+        .navitem:hover { border-color: var(--peach); }
+        .metrics {
+            background: #191723f5;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            gap: 0;
+            padding: 6px;
+            margin-bottom: 16px;
+        }
+        .metric { background: transparent; border: 0; padding: 10px 16px; }
+        .metric:before { inset: 15px auto auto 16px; height: 7px; width: 7px; border-radius: 50%; }
+        .metric small { padding-left: 15px; color: #d5cfe0; }
+        .metric strong { font-variant-numeric: tabular-nums; margin-top: 2px; }
+        .panel {
+            background: linear-gradient(130deg, #262230fa, #1b1927fc);
+            border-radius: 18px;
+            box-shadow: 0 10px 28px #08070e38;
+        }
+        .panelhead, #wdSuccessCase summary { background: #ffffff03; }
+        .panelhead h2 { font-size: 16px; }
+        .step { background: #ffaf7920; color: #ffc499; }
+        label { color: #d6cedc; letter-spacing: .055em; }
+        input:not([type=checkbox]), select, textarea, th {
+            background: #12111d;
+            border-color: #ffffff24;
+            color: #f8f3f1;
+        }
+        input::placeholder, textarea::placeholder { color: #9992a8; }
+        input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible {
+            outline: 2px solid var(--peach);
+            outline-offset: 2px;
+        }
+        .alt { background: #373142; border-color: #ffffff1f; color: #eee8f5; }
+        .copy { background: #9ee6c9; color: #0d342c; }
+        #wdSuccessCase { margin-top: 16px; }
+        #wdSuccessCase summary { color: #ffcfaa; border-bottom: 1px solid var(--line); }
+        .case-layout { display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px; }
+        .case-input, .case-preview, .grid > div { min-width: 0; }
+        .case-input .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .case-input .grid > :is(:first-child,:nth-child(3)) { grid-column: 1 / -1; }
+        .case-actions { align-items: center; margin: 0 0 18px; }
+        .case-preview { padding: 18px; background: #15131f; border-radius: 15px; }
+        .case-preview label { color: #ffcca7; }
+        #wdCaseText { line-height: 1.65; background: transparent; border: 0; padding: 6px 0; }
+        #wdCaseCopy { width: 100%; }
+        #wdCaseNotice, #wdToolsMsg { color: var(--green); }
+        #wdToolsBox { padding: 16px; margin-bottom: 20px; border: 1px solid #ffb38344; background: #ff965509; border-radius: 14px; }
+        @media (max-width: 1150px) and (min-width: 651px) {
+            .navitem { flex-direction: row; align-items: center; }
+        }
+        @media (max-width: 900px) {
+            .case-layout { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 650px) {
+            .hero { align-items: flex-start; flex-direction: column; min-height: 225px; }
+            .hero em { display: block; }
+            .hero p { font-size: 13px; }
+            .navitem { padding: 12px; }
+            .navitem small { display: none; }
+            .navitem strong { font-size: 13px; }
+            .top .offline { font-size: 11px; }
+            .body, .panelhead { padding: 14px; }
+            .case-input .grid { grid-template-columns: 1fr; }
+            .case-actions h3 { flex-basis: 100%; }
+            .case-preview { padding: 12px; }
+            .metric { padding-inline: 10px; }
+            .metric:before { left: 10px; }
+        }
+        @media (prefers-reduced-motion: no-preference) {
+            button { transition: border-color .18s, transform .18s, filter .18s; }
+            .navitem:hover { transform: translateY(-2px); }
+        }
     </style>
 </head>
 
@@ -960,17 +1085,17 @@
                         <path d="M7 3h7l5 5v13H5V3z" />
                         <path d="M14 3v6h5M8 13h8M8 17h5" />
                     </svg></div>
-                <div><strong>REPORT STUDIO</strong><small>LINETOGEL / ALL REPORT</small></div>
-            </div><span class="version">V5.8 • ALL REPORT</span>
+                <div><strong>REPORT STUDIO</strong><small>LINETOGEL</small></div>
+            </div><span class="offline">Mode offline</span>
         </div>
     </header>
     <main>
         <div class="hero">
             <div>
-                <div class="eyebrow">Reporting workspace</div>
-                <h1>Shortcut All Report</h1>
-                <p>Pilih jenis laporan dan susun laporan dengan cepat, rapi, dan praktis.</p>
-            </div><span class="offline">Berjalan lokal · Offline</span>
+                
+                <h1>Shortcut <em>All Report</em></h1>
+                <p>Pilih menu untuk membuat laporan atau membuka alat kerja.</p>
+            </div>
         </div>
         <nav class="reportnav" aria-label="Menu laporan">
             <button class="navitem" type="button" data-menu="WD" aria-pressed="true"><span class="navicon"><svg
@@ -1060,19 +1185,33 @@
                 </div>
             </section>
             <details class="panel" id="wdSuccessCase" hidden><summary style="padding:16px;cursor:pointer"><strong>WD P2MIH sukses namun tidak ada masuk ke rekening tujuan</strong></summary><div class="body">
-<h3>Transaksi baru</h3><div class="grid">
+<div class="case-layout"><div class="case-input"><div class="buttons case-actions">
+    <h3 style="margin:0 auto 0 0">Transaksi baru</h3>
+    <button type="button" class="primary" id="wdToolsToggle" aria-controls="wdToolsBox" aria-expanded="false">Tools ▾</button>
+    <button type="button" class="alt" id="wdToolsReset">Reset transaksi</button>
+</div>
+<section id="wdToolsBox" hidden>
+    <label for="wdToolsRaw">Tempel satu transaksi</label>
+    <textarea id="wdToolsRaw" rows="7" placeholder="Order : ...&#10;Tanggal : ...&#10;Lampiran : ...&#10;Bank : ...&#10;User ID : ...&#10;Nama Rek : ...&#10;No Rek : ...&#10;Nominal : ..."></textarea>
+    <div class="buttons">
+        <button type="button" class="primary" id="wdToolsFill">Isi otomatis</button>
+        <button type="button" class="alt" id="wdToolsToday">Tanggal hari ini (WIB)</button>
+    </div>
+    <div class="helper" role="status" id="wdToolsMsg"></div>
+</section>
+<div class="grid">
 <div><label for="caseField0">Order</label><input type="text" id="caseField0"></div>
 <div><label for="caseField1">Tanggal</label><input type="text" id="caseField1"></div>
 <div><label for="caseField2">Lampiran</label><input type="text" id="caseField2"></div>
 <div><label for="caseField3">Bank</label><input type="text" id="caseField3"></div>
-<div><label for="caseField4">User Id</label><input type="text" id="caseField4"></div>
-<div><label for="caseField5">Nama Rek</label><input type="text" id="caseField5"></div>
-<div><label for="caseField6">No Rek</label><input type="text" id="caseField6"></div>
+<div><label for="caseField4">User ID</label><input type="text" id="caseField4"></div>
+<div><label for="caseField5">Nama rekening</label><input type="text" id="caseField5"></div>
+<div><label for="caseField6">Nomor rekening</label><input type="text" id="caseField6"></div>
 <div><label for="caseField7">Nominal</label><input type="text" id="caseField7"></div>
-</div><label for="wdCaseText">Laporan siap disalin</label><textarea readonly id="wdCaseText" style="min-height:360px"></textarea>
+</div></div><div class="case-preview"><label for="wdCaseText">Pratinjau laporan</label><textarea readonly id="wdCaseText" style="min-height:360px"></textarea>
 
                     <div class="buttons"><button type="button" class="copy" id="wdCaseCopy">Salin Laporan</button></div>
-                    <span id="wdCaseNotice" role="status"></span>
+                    <span id="wdCaseNotice" role="status"></span></div></div>
                 </div>
             </details>
             <div class="workspace">
@@ -1774,6 +1913,75 @@ Nominal : ${amount}`;
         }
         $('provider').addEventListener('change', updateCaseReport);
         updateCaseReport();
+        (() => {
+            const toggle = $('wdToolsToggle');
+            const box = $('wdToolsBox');
+            const raw = $('wdToolsRaw');
+            const message = $('wdToolsMsg');
+            toggle.onclick = () => {
+                box.hidden = !box.hidden;
+                toggle.setAttribute('aria-expanded', String(!box.hidden));
+                toggle.textContent = box.hidden ? 'Tools ▾' : 'Tools ▴';
+                if (!box.hidden) raw.focus();
+            };
+            const labels = ['order', 'tanggal', 'lampiran', 'bank', 'userid', 'namarek', 'norek', 'nominal'];
+            const aliases = new Map([
+                ['orderid', 'order'], ['bukti', 'lampiran'], ['user', 'userid'],
+                ['namarekening', 'namarek'], ['nomorrekening', 'norek'], ['norekening', 'norek']
+            ]);
+            raw.oninput = () => { message.textContent = ''; };
+            $('wdToolsFill').onclick = () => {
+                const values = new Map();
+                let awaitingProof = false;
+                for (const line of raw.value.split(/\r?\n/)) {
+                    const text = line.replace(/\*\*/g, '').trim();
+                    if (!text) continue;
+                    if (awaitingProof && /^[-•]?\s*https?:\/\//i.test(text)) {
+                        values.set('lampiran', text.replace(/^[-•]\s*/, ''));
+                        awaitingProof = false;
+                        continue;
+                    }
+                    const match = text.match(/^([^:]+):\s*(.*)$/);
+                    if (!match) continue;
+                    const label = match[1].toLowerCase().replace(/[\s.]/g, '');
+                    const key = aliases.get(label) || label;
+                    if (!labels.includes(key)) continue;
+                    if (values.has(key)) {
+                        message.textContent = 'Ada kolom berulang. Tempel satu transaksi saja.';
+                        return;
+                    }
+                    const value = key === 'lampiran' ? match[2].replace(/^[-•]\s*/, '') : match[2];
+                    values.set(key, value);
+                    awaitingProof = key === 'lampiran' && !value;
+                }
+                const count = [...values.values()].filter(Boolean).length;
+                if (!count) {
+                    message.textContent = 'Gunakan label seperti Order, Bank, atau Nominal diikuti tanda titik dua.';
+                    return;
+                }
+                if (caseFields.some(field => field.value.trim()) &&
+                    !confirm('Ganti seluruh isian transaksi dengan data yang ditempel?')) return;
+                caseFields.forEach((field, i) => { field.value = values.get(labels[i]) || ''; });
+                updateCaseReport();
+                message.textContent = count + ' dari 8 kolom terisi. Periksa hasil sebelum menyalin.';
+            };
+            $('wdToolsToday').onclick = () => {
+                caseFields[1].value = new Intl.DateTimeFormat('en-GB', {
+                    timeZone: 'Asia/Jakarta', day: 'numeric', month: 'long', year: 'numeric'
+                }).format(new Date());
+                updateCaseReport();
+                message.textContent = 'Tanggal WIB sudah diisi.';
+            };
+            $('wdToolsReset').onclick = () => {
+                if ((raw.value || caseFields.some(field => field.value)) &&
+                    !confirm('Kosongkan data transaksi dan teks yang ditempel?')) return;
+                for (const field of caseFields) field.value = '';
+                raw.value = '';
+                message.textContent = '';
+                updateCaseReport();
+                (box.hidden ? caseFields[0] : raw).focus();
+            };
+        })();
         $('wdCaseCopy').onclick = async () => {
             const field = $('wdCaseText');
             const status = $('wdCaseNotice');
