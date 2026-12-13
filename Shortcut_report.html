@@ -944,6 +944,14 @@
             min-height: 140px;
         }
 
+        #autoWdAccounts:not(:empty) {
+            display: grid;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        #autoWdCopy:disabled { opacity: .5; cursor: default; }
+
         #toolsWorkspace .buttons + label {
             margin-top: 14px;
         }
@@ -1129,6 +1137,10 @@
                         <path d="M8 21h8m-4-4v4M12 6v5m0 2v1" />
                     </svg></span><span><strong>Gangguan Sistem IDN</strong><small>Result, permainan, livedraw &amp;
                         akses</small></span></button>
+            <button class="navitem" type="button" data-menu="AUTOWD" aria-pressed="false" aria-controls="autoWdWorkspace">
+                <span class="navicon" aria-hidden="true">CSV</span>
+                <span><strong>Report AutoWD</strong><small>Bank, rekening, nama, nominal</small></span>
+            </button>
             <button class="navitem" type="button" data-menu="TOOLS" aria-pressed="false" aria-controls="toolsWorkspace">
                 <span class="navicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                     <rect x="5" y="3" width="14" height="18" rx="2"/>
@@ -1587,6 +1599,33 @@
                 </section>
             </div>
         </section>
+        <section id="autoWdWorkspace" hidden aria-label="Report AutoWD">
+            <div class="workspace">
+                <section class="panel">
+                    <div class="panelhead"><h2>Report AutoWD</h2></div>
+                    <div class="body">
+                        <label for="autoWdInput">Tempel tabel transaksi</label>
+                        <textarea id="autoWdInput" spellcheck="false" aria-describedby="autoWdHelp"
+                            placeholder="Bank | No. rekening atau jam | User ID | Nama | Nominal"></textarea>
+                        <div class="helper" id="autoWdHelp">User ID boleh dilewati. Jika tabel berisi jam, isi nomor rekening setelah klik Buat CSV.</div>
+                        <div id="autoWdAccounts"></div>
+                        <div class="buttons">
+                            <button class="primary" type="button" id="autoWdFormat">Buat CSV</button>
+                            <button class="alt" type="button" id="autoWdReset">Reset</button>
+                        </div>
+                        <div class="helper" id="autoWdStatus" role="status"></div>
+                    </div>
+                </section>
+                <section class="panel">
+                    <div class="panelhead"><h2>Hasil AutoWD</h2></div>
+                    <div class="body">
+                        <label for="autoWdOutput">CSV per transaksi</label>
+                        <textarea id="autoWdOutput" readonly spellcheck="false" placeholder="BANK,NO_REK,NAMA,NOMINAL"></textarea>
+                        <div class="buttons"><button class="copy" type="button" id="autoWdCopy" disabled>Salin CSV</button></div>
+                    </div>
+                </section>
+            </div>
+        </section>
         <section id="toolsWorkspace" hidden aria-label="Alat Kerja">
             <div class="workspace">
                 <section class="panel">
@@ -1659,7 +1698,7 @@
         function notice(t = '', warn = false) {$('notice').textContent = t; $('notice').classList.toggle('warn', warn)}
         function invalidate() {$('out').value = ''; notice()}
         function updateCounts() {const list = visible(), sel = selected(), counts = {PENDING: 0, GAGAL: 0, SUKSES: 0, UNKNOWN: 0}; for (let r of data) counts[r.status]++; $('totalCount').textContent = data.length; $('pendingCount').textContent = counts.PENDING; $('failedCount').textContent = counts.GAGAL; $('successCount').textContent = counts.SUKSES; $('unknownCount').textContent = counts.UNKNOWN; $('selectedAmount').textContent = 'Rp ' + fmt(sel.reduce((a, r) => a + r.amount, 0)); $('selectedCount').textContent = sel.length + ' transaksi dipilih'; $('stats').textContent = `Total ${data.length} | Pending ${counts.PENDING} | Gagal ${counts.GAGAL} | Sukses ${counts.SUKSES} | Tanpa status ${counts.UNKNOWN} | Ditampilkan ${list.length}`; $('checkAll').checked = list.length > 0 && sel.length === list.length; $('checkAll').indeterminate = sel.length > 0 && sel.length < list.length}
-        function render() {const list = visible(); $('rows').replaceChildren(); $('empty').hidden = !!list.length; $('tableWrap').hidden = !list.length; list.forEach((r, i) => {const tr = document.createElement('tr'); function cell(t = '') {const td = document.createElement('td'); td.textContent = t; tr.append(td); return td} function edit(k, type = 'text', cls = '') {const td = cell(), el = document.createElement('input'); el.type = type; el.className = cls; el.value = k === 'amount' ? fmt(r.amount) : r[k]; el.setAttribute('aria-label', k); if (k === 'amount') {el.inputMode = 'numeric'; el.onchange = () => {let n = amountOf(el.value); if (!Number.isFinite(n)) {el.value = fmt(r.amount); notice('Nominal tidak valid.', true); return } r.amount = n; el.value = fmt(n); invalidate(); updateCounts()}} else el.oninput = () => {r[k] = el.value; invalidate()}; td.append(el)} const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = r.checked; cb.setAttribute('aria-label', 'Pilih transaksi ' + (i + 1)); cb.onchange = () => {r.checked = cb.checked; invalidate(); updateCounts()}; cell().append(cb); cell(i + 1); edit('date', 'date'); edit('user'); edit('id', 'text', 'id'); edit('amount', 'text', 'money'); const status = document.createElement('select'); for (const [v, t] of Object.entries({PENDING: 'PENDING', GAGAL: 'FAILED / GAGAL', SUKSES: 'SUKSES', UNKNOWN: 'TANPA STATUS'})) {let opt = new Option(t, v); status.add(opt)} status.value = r.status; status.setAttribute('aria-label', 'Status transaksi'); status.onchange = () => {r.status = status.value; invalidate(); render()}; cell().append(status); edit('link', 'text', 'link'); $('rows').append(tr)}); updateCounts()}
+        function render() {const list = visible(); $('rows').textContent = ''; $('empty').hidden = !!list.length; $('tableWrap').hidden = !list.length; list.forEach((r, i) => {const tr = document.createElement('tr'); function cell(t = '') {const td = document.createElement('td'); td.textContent = t; tr.append(td); return td} function edit(k, type = 'text', cls = '') {const td = cell(), el = document.createElement('input'); el.type = type; el.className = cls; el.value = k === 'amount' ? fmt(r.amount) : r[k]; el.setAttribute('aria-label', k); if (k === 'amount') {el.inputMode = 'numeric'; el.onchange = () => {let n = amountOf(el.value); if (!Number.isFinite(n)) {el.value = fmt(r.amount); notice('Nominal tidak valid.', true); return } r.amount = n; el.value = fmt(n); invalidate(); updateCounts()}} else el.oninput = () => {r[k] = el.value; invalidate()}; td.append(el)} const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = r.checked; cb.setAttribute('aria-label', 'Pilih transaksi ' + (i + 1)); cb.onchange = () => {r.checked = cb.checked; invalidate(); updateCounts()}; cell().append(cb); cell(i + 1); edit('date', 'date'); edit('user'); edit('id', 'text', 'id'); edit('amount', 'text', 'money'); const status = document.createElement('select'); for (const [v, t] of Object.entries({PENDING: 'PENDING', GAGAL: 'FAILED / GAGAL', SUKSES: 'SUKSES', UNKNOWN: 'TANPA STATUS'})) {let opt = new Option(t, v); status.add(opt)} status.value = r.status; status.setAttribute('aria-label', 'Status transaksi'); status.onchange = () => {r.status = status.value; invalidate(); render()}; cell().append(status); edit('link', 'text', 'link'); $('rows').append(tr)}); updateCounts()}
         function makeReport(list, cfg) {
             const words = {PENDING: 'Pending', GAGAL: 'Gagal', SUKSES: 'Sukses', UNKNOWN: '', ALL: ''}; const suffix = cfg.style === 'STATUS' ? (words[cfg.status] || '') : ''; let text = `Info : ${cfg.info}\nPerihal : WD ${cfg.provider}${suffix ? ' ' + suffix : ''}\nToko : ${cfg.toko}\n\n`; let groups = new Map(); for (let r of list) {let d = r.date || cfg.date || ''; if (!groups.has(d)) groups.set(d, []); groups.get(d).push(r)} for (let d of [...groups.keys()].sort()) {let label = d ? new Date(d + 'T12:00:00').toLocaleDateString('id-ID', {day: 'numeric', month: 'long', year: 'numeric'}) : '[Tanggal belum diisi]'; text += `Tanggal ${label}\n\n`; for (let r of groups.get(d)) text += `User id : ${r.user || '[Belum diisi]'}\nOrder id : ${r.id || '[Belum diisi]'}\nNominal : ${fmt(r.amount)}\nLampiran : ${r.link || '[Belum diisi]'}\n\n`}
             if (cfg.desc === 'YES') {let desc = {PENDING: ' yang hingga saat ini masih berstatus pending', GAGAL: ' yang berstatus gagal', SUKSES: ' yang tercatat berstatus sukses'}[cfg.status] || ''; text += `Keterangan : Mohon dibantu pengecekan terhadap ${list.length} transaksi withdraw QRIS ${cfg.provider} di atas${desc} ya, ko/ci. Terima kasih.\n`; return text + cfg.tags.trim()}
@@ -1683,7 +1722,7 @@
     <script>
         (() => {
             const el = id => document.getElementById(id), menu = [...document.querySelectorAll('[data-menu]')];
-            function show(name) {el('wdWorkspace').hidden = name !== 'WD'; el('phWorkspace').hidden = name !== 'PHISH'; el('depWorkspace').hidden = name !== 'DEPO'; el('issueWorkspace').hidden = name !== 'ISSUE'; el('idnWorkspace').hidden = name !== 'IDN'; el('toolsWorkspace').hidden = name !== 'TOOLS'; for (const b of menu) b.setAttribute('aria-pressed', String(b.dataset.menu === name));}
+            function show(name) {el('autoWdWorkspace').hidden = name !== 'AUTOWD'; el('wdWorkspace').hidden = name !== 'WD'; el('phWorkspace').hidden = name !== 'PHISH'; el('depWorkspace').hidden = name !== 'DEPO'; el('issueWorkspace').hidden = name !== 'ISSUE'; el('idnWorkspace').hidden = name !== 'IDN'; el('toolsWorkspace').hidden = name !== 'TOOLS'; for (const b of menu) b.setAttribute('aria-pressed', String(b.dataset.menu === name));}
             menu.forEach(b => b.addEventListener('click', () => show(b.dataset.menu)));
             const fields = ['phInfo', 'phSubject', 'phRank', 'phVictim', 'phSuspect', 'phSuspectUrl', 'phLink', 'phDirect', 'phProvider', 'phAttachments', 'phTags'];
             const val = id => el(id).value.trim();
@@ -1741,7 +1780,7 @@
             function note(t = '', warn = false) {el('depNotice').textContent = t; el('depNotice').classList.toggle('warn', warn)}
             function invalidate() {el('depOut').value = ''; note()}
             function counts() {const list = rows.filter(r => r.checked); el('depCount').textContent = list.length; el('depProofCount').textContent = list.reduce((a, r) => a + links(r.proof).length, 0); el('depTotal').textContent = 'Rp ' + fmt(list.reduce((a, r) => a + (amount(r.nominal) || 0), 0)); el('depAll').checked = rows.length > 0 && list.length === rows.length; el('depAll').indeterminate = list.length > 0 && list.length < rows.length}
-            function render() {el('depRows').replaceChildren(); el('depEmpty').hidden = !!rows.length; el('depTable').hidden = !rows.length; rows.forEach((r, i) => {let tr = document.createElement('tr'); function cell() {let td = document.createElement('td'); tr.append(td); return td} let cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = r.checked; cb.setAttribute('aria-label', 'Pilih transaksi ' + (i + 1)); cb.onchange = () => {r.checked = cb.checked; invalidate(); counts()}; cell().append(cb); cell().textContent = i + 1; for (const [key, label, cls] of [['user', 'User ID', ''], ['order', 'Order ID', 'dep-order'], ['rrn', 'RRN', 'dep-rrn'], ['nominal', 'Nominal', 'dep-nominal'], ['proof', 'Bukti', '']]) {let inp = document.createElement(key === 'proof' ? 'textarea' : 'input'); inp.value = r[key]; inp.className = cls; inp.setAttribute('aria-label', label + ' transaksi ' + (i + 1)); if (key === 'nominal') inp.inputMode = 'numeric'; inp.oninput = () => {r[key] = inp.value; invalidate(); counts()}; cell().append(inp)} let btn = document.createElement('button'); btn.type = 'button'; btn.className = 'alt'; btn.textContent = 'Hapus'; btn.onclick = () => {rows.splice(i, 1); invalidate(); render()}; cell().append(btn); el('depRows').append(tr)}); counts()}
+            function render() {el('depRows').textContent = ''; el('depEmpty').hidden = !!rows.length; el('depTable').hidden = !rows.length; rows.forEach((r, i) => {let tr = document.createElement('tr'); function cell() {let td = document.createElement('td'); tr.append(td); return td} let cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = r.checked; cb.setAttribute('aria-label', 'Pilih transaksi ' + (i + 1)); cb.onchange = () => {r.checked = cb.checked; invalidate(); counts()}; cell().append(cb); cell().textContent = i + 1; for (const [key, label, cls] of [['user', 'User ID', ''], ['order', 'Order ID', 'dep-order'], ['rrn', 'RRN', 'dep-rrn'], ['nominal', 'Nominal', 'dep-nominal'], ['proof', 'Bukti', '']]) {let inp = document.createElement(key === 'proof' ? 'textarea' : 'input'); inp.value = r[key]; inp.className = cls; inp.setAttribute('aria-label', label + ' transaksi ' + (i + 1)); if (key === 'nominal') inp.inputMode = 'numeric'; inp.oninput = () => {r[key] = inp.value; invalidate(); counts()}; cell().append(inp)} let btn = document.createElement('button'); btn.type = 'button'; btn.className = 'alt'; btn.textContent = 'Hapus'; btn.onclick = () => {rows.splice(i, 1); invalidate(); render()}; cell().append(btn); el('depRows').append(tr)}); counts()}
             el('depParse').onclick = () => {const parsed = parseDep(val('depRaw')); if (!parsed.rows.length) {note('Tidak ada transaksi yang terbaca. Gunakan format User ID : atau tabel 7 kolom sesuai petunjuk.', true); return } rows = parsed.rows; if (parsed.info) el('depInfo').value = parsed.info; if (parsed.subject) el('depSubject').value = parsed.subject; invalidate(); render(); note(rows.length + ' transaksi berhasil dibaca. Periksa data sebelum membuat laporan.')};
             el('depAdd').onclick = () => {rows.push(newRow()); invalidate(); render()}; el('depAll').onchange = () => {rows.forEach(r => r.checked = el('depAll').checked); invalidate(); render()};
             el('depGenerate').onclick = () => {const list = rows.filter(r => r.checked); if (!list.length) {invalidate(); note('Pilih minimal satu transaksi.', true); return } el('depOut').value = makeDep(list, {info: val('depInfo'), subject: val('depSubject'), tags: val('depTags')}); let missing = list.filter(r => !r.user.trim() || !r.rrn.trim() || amount(r.nominal) === null || !links(r.proof).length).length; note(missing ? missing + ' transaksi perlu diperiksa sebelum dikirim.' : 'Laporan siap disalin.', !!missing)};
@@ -1837,10 +1876,11 @@
                     : 'Masukkan daftar terlebih dahulu.';
             };
 
-            function bindTools(input, output, status, resetButton, copyButton) {
+            function bindTools(input, output, status, resetButton, copyButton, onClear) {
                 const clearResult = () => {
                     output.value = '';
                     status.textContent = '';
+                    onClear?.();
                 };
                 input.addEventListener('input', clearResult);
                 resetButton.onclick = () => {
@@ -1868,6 +1908,129 @@
                     status.textContent = 'Hasil disalin.';
                 };
             }
+
+            const autoInput = $('autoWdInput');
+            const autoOutput = $('autoWdOutput');
+            const autoStatus = $('autoWdStatus');
+            const autoAccounts = $('autoWdAccounts');
+            const autoCopy = $('autoWdCopy');
+            let autoRows = null;
+
+            function readCsvLine(line) {
+                const cells = [];
+                const source = line + ',';
+                const cellPattern = /\s*(?:"((?:[^"]|"")*)"|([^",]*))\s*,/y;
+                while (cellPattern.lastIndex < source.length) {
+                    const match = cellPattern.exec(source);
+                    if (!match) return [];
+                    cells.push(match[1] === undefined ? match[2] : match[1].replace(/""/g, '"'));
+                }
+                return cells;
+            }
+
+            function parseAutoWd(text) {
+                const rows = [];
+                for (const [index, raw] of text.split(/\r?\n/).entries()) {
+                    const line = raw.trim();
+                    if (!line) continue;
+                    const isTable = raw.includes('\t') || line.includes('|');
+                    let cells;
+                    if (raw.includes('\t')) cells = raw.split('\t');
+                    else if (line.includes('|')) cells = line.replace(/^\||\|$/g, '').split('|');
+                    else cells = readCsvLine(line);
+                    cells = cells.map(clean);
+                    if (cells.length && cells.every(cell => /^:?-+:?$/.test(cell))) continue;
+                    if (/^(?:bank(?: tujuan)?|nama bank)$/i.test(cells[0]) &&
+                        /^(?:nominal|jumlah|amount)$/i.test(cells[cells.length - 1])) continue;
+
+                    const lineNumber = index + 1;
+                    if (cells.length !== 4 && !(isTable && cells.length === 5)) {
+                        throw new Error('Periksa baris ' + lineNumber +
+                            '. Gunakan tabel 4–5 kolom atau CSV 4 kolom dengan nominal angka polos.');
+                    }
+                    const bank = cells[0].replace(/^QRIS(?:\s*[-–—]\s*|\s+|$)/i, '')
+                        .replace(/^BANK(?:\s+|$)/i, '').trim().toUpperCase();
+                    const name = cells[cells.length - 2];
+                    const amount = cells[cells.length - 1].replace(/^rp\.?\s*/i, '');
+                    if (!bank || !name) throw new Error('Lengkapi bank dan nama di baris ' + lineNumber + '.');
+                    if (!wholeRupiah.test(amount)) throw new Error('Periksa nominal di baris ' + lineNumber + '.');
+                    const accountCell = cells[1];
+                    rows.push({
+                        lineNumber, bank, name,
+                        account: /^\d+$/.test(accountCell) ? accountCell : '',
+                        time: /^\d{1,2}:\d{2}(?::\d{2})?$/.test(accountCell) ? accountCell : '',
+                        user: cells.length === 5 ? cells[2] : '',
+                        amount: BigInt(amount.replace(/[.,]/g, '')).toString()
+                    });
+                }
+                return rows;
+            }
+
+            function showAccountInputs(rows) {
+                const fragment = document.createDocumentFragment();
+                for (const row of rows) {
+                    if (row.account) continue;
+                    const field = document.createElement('input');
+                    field.id = 'autoWdAccount' + row.lineNumber;
+                    field.type = 'text';
+                    field.inputMode = 'numeric';
+                    field.autocomplete = 'off';
+                    const label = document.createElement('label');
+                    label.htmlFor = field.id;
+                    label.textContent = ['No. rekening baris ' + row.lineNumber, row.bank,
+                        row.name, row.user, row.time].filter(Boolean).join(' · ');
+                    const group = document.createElement('div');
+                    group.append(label, field);
+                    fragment.append(group);
+                }
+                autoAccounts.textContent = '';
+                autoAccounts.appendChild(fragment);
+            }
+
+            function csvField(value) {
+                return /[",]/.test(value) ? '"' + value.replace(/"/g, '""') + '"' : value;
+            }
+
+            bindTools(autoInput, autoOutput, autoStatus, $('autoWdReset'), autoCopy, () => {
+                autoRows = null;
+                autoAccounts.textContent = '';
+                autoCopy.disabled = true;
+            });
+            autoAccounts.addEventListener('input', () => {
+                autoOutput.value = '';
+                autoCopy.disabled = true;
+                autoStatus.textContent = 'Klik Buat CSV setelah nomor rekening lengkap.';
+            });
+            $('autoWdFormat').onclick = () => {
+                autoOutput.value = '';
+                autoCopy.disabled = true;
+                if (autoRows === null) {
+                    try {
+                        autoRows = parseAutoWd(autoInput.value);
+                    } catch (error) {
+                        autoStatus.textContent = error.message;
+                        return;
+                    }
+                    showAccountInputs(autoRows);
+                }
+                const lines = [];
+                for (const row of autoRows) {
+                    let account = row.account;
+                    if (!account) {
+                        const field = $('autoWdAccount' + row.lineNumber);
+                        account = field.value.trim();
+                        if (!/^\d+$/.test(account)) {
+                            autoStatus.textContent = 'Isi nomor rekening di baris ' + row.lineNumber + ' dengan angka.';
+                            field.focus();
+                            return;
+                        }
+                    }
+                    lines.push([row.bank, account, row.name, row.amount].map(csvField).join(','));
+                }
+                autoOutput.value = lines.join('\n');
+                autoCopy.disabled = !lines.length;
+                autoStatus.textContent = lines.length ? lines.length + ' transaksi siap disalin.' : 'Tempel tabel transaksi terlebih dahulu.';
+            };
 
             bindTools(amounts, total, amountStatus, $('toolsAmountReset'), $('toolsTotalCopy'));
             bindTools(list, cleaned, listStatus, $('toolsListReset'), $('toolsListCopy'));
