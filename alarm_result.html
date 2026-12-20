@@ -1617,13 +1617,11 @@ html.aurora .vista .night-timer small{color:#c9d7eb;text-shadow:0 1px 3px #03112
 
 /* Jam dinding WIB */
 :root{
- --dial-low:#f4f2ff;--dial-edge:#d7d4ed;--dial-mark:#9393b7;
- --dial-accent:#5e47bb;--dial-text:#28254a;--dial-sec:#df6c36;
+ --dial-accent:#5e47bb;--dial-text:#28254a;
  --clock-panel:#fff;--clock-halo:#e9e5ff;--clock-outer:#e0deee;--clock-zoom:#7970a5;
 }
 html.aurora{
- --dial-low:#0c172c;--dial-edge:#050d20;--dial-mark:#8099b4;
- --dial-accent:#76f7db;--dial-text:#edf6ff;--dial-sec:#ffbd78;
+ --dial-accent:#76f7db;--dial-text:#edf6ff;
  --clock-panel:#111b31;--clock-halo:#1d3c50;--clock-outer:#293a59;--clock-zoom:#9fb3d2;
 }
 .overview{grid-template-columns:minmax(0,1fr) 20% 28.5%;gap:15px}
@@ -1636,11 +1634,7 @@ html.aurora{
  width:100%;padding:16px 8px;box-shadow:0 5px 16px #101a3a09;
  cursor:zoom-in;overflow:hidden;transition:border-color .2s;
 }
-.wall-face{display:block;flex:none;overflow:visible;filter:drop-shadow(0 6px 8px #080c211f)}
-#wallClock .wall-face{width:88%;max-width:187px;height:auto}
-.wall-numerals text{font:700 17px var(--display);fill:var(--dial-text);font-variant-numeric:tabular-nums}
-.wall-numerals .wall-quarter{fill:var(--dial-accent);font-size:20px}
-.wall-zone{font:700 11px var(--display);letter-spacing:1.8px;fill:var(--dial-mark)}
+#wallClock .wall-face{width:89%;max-width:187px;height:auto}
 .wall-readout{display:flex;justify-content:center;align-items:baseline;white-space:nowrap;line-height:1.1;margin-top:13px}
 .wall-readout time{color:var(--dial-text);font:700 23px/1.1 var(--display);font-variant-numeric:tabular-nums;margin:0;letter-spacing:.4px;width:auto}
 .wall-readout>span{font-size:11px;color:var(--dial-accent);font-weight:700;letter-spacing:.7px;margin-left:6px}
@@ -1655,7 +1649,7 @@ html.aurora{
 .wall-detail{text-align:center;padding:18px 22px 28px}
 .wall-titlebar{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 .wall-titlebar h2{color:var(--dial-text);font:700 21px/1.25 var(--display);letter-spacing:-.5px}
-#clockDialog .wall-face{width:min(77vw,53vh,397px);height:auto;margin:0 auto}
+
 #clockDialog .wall-readout time{font-size:clamp(26px,5vw,36px)}
 #clockDialog .wall-readout>span{font-size:14px}
 #clockDateLarge{font-size:15px;margin-top:8px}
@@ -1731,13 +1725,59 @@ html.aurora{
 }
 @media(max-height:510px){
  .wall-detail{padding:10px 15px 15px}
- #clockDialog .wall-face{width:min(62vh,68vw)}
+ 
  #clockDialog .wall-readout{margin-top:7px}
  .wall-titlebar{margin:0}
  #clockDialog .wall-readout time{font-size:23px}
  #clockDateLarge{margin:4px 0 0;font-size:12px}
 }
 
+
+/* Layar jam tetap hitam pada kedua tema. */
+.wall-face{display:block;flex:none;overflow:visible;filter:drop-shadow(0 5px 6px #070d213d)}
+.watch-index{font:600 17.5px/1 "Segoe UI",Arial,sans-serif;letter-spacing:-.3px;font-variant-numeric:tabular-nums}
+.watch-index .major{font-size:20.5px;font-weight:700;letter-spacing:-.6px}
+#faceDigital text{font:700 115px/1 var(--display);font-variant-numeric:tabular-nums;letter-spacing:-3.5px}
+#wallClock .wall-face,#clockDialog .wall-face{user-select:none}
+#wallClock:focus-visible{outline:2px solid var(--dial-accent);outline-offset:3px}
+#clockDialog .wall-face{width:min(76vw,46vh,360px);height:auto;margin:0 auto}
+#clockDialog .wall-detail{padding-bottom:19px}
+#clockDialog #closeClock:focus{outline:0;box-shadow:0 0 0 2px var(--dial-accent)}
+#clockDialog #closeClock:focus:not(:focus-visible){box-shadow:none}
+#clockDialog .watch-faces button:focus{outline:0;box-shadow:0 0 0 2px var(--dial-accent)}
+#clockDialog .watch-faces button:focus:not(:focus-visible){box-shadow:none}
+.watch-faces{
+ margin:20px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;
+ width:100%;max-width:372px;padding:4px;border-radius:16px;border:1px solid var(--clock-outer);background:#f1f2fc;
+}
+.watch-faces button{
+ display:flex;align-items:center;justify-content:center;border-radius:12px;margin:0;
+ font:600 13px/1.25 "Segoe UI",Arial,sans-serif;padding:9px 4px;min-height:44px;
+ background:transparent;border:1px solid transparent;color:var(--muted);
+}
+.watch-faces button svg{width:20px;height:20px;flex-shrink:0;margin-right:7px}
+.watch-faces button:hover{background:#6752cc0d;color:var(--dial-text)}
+.watch-faces button[aria-pressed=true]{background:#fff;border-color:#dadaef;color:var(--dial-accent);box-shadow:0 1px 4px #18135512}
+html.aurora .watch-faces{background:#0c1528}
+html.aurora .watch-faces button:hover{color:#cffaf2;background:#1c2841}
+html.aurora .watch-faces button[aria-pressed=true]{background:#15343c;border-color:#29535e;color:var(--dial-accent)}
+@media(max-width:420px){
+ .watch-faces button{flex-direction:column;font-size:12px;padding:7px 3px}
+ .watch-faces button svg{width:19px;height:19px;margin-right:0;margin-bottom:4px}
+ .watch-faces{margin-top:15px}
+}
+@media(max-height:540px) and (min-width:540px){
+ #clockDialog{width:min(94vw,680px)}
+ #clockDialog .wall-detail{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);grid-template-rows:auto 1fr auto 1fr;column-gap:16px;padding:12px 16px 18px}
+ #clockDialog .wall-face{grid-column:1;grid-row:1 / 5;width:min(77vh,100%);align-self:center}
+ #clockDialog .wall-titlebar{grid-column:2;margin:0}
+ #clockDialog .wall-readout{align-self:end;grid-column:2;margin:6px 0 0}
+ #clockDialog .wall-readout time{font-size:30px}
+ #clockDialog #clockDateLarge{grid-column:2;font-size:13px;margin:6px 0 0}
+ .watch-faces{grid-column:2;align-self:center;margin-top:12px}
+ .watch-faces button{flex-direction:column;font-size:12px;padding:7px 3px}
+ .watch-faces button svg{margin:0 0 3px}
+}
 
 /* Kartu result dan panel detail. Satu gambar untuk keempat latar. */
 [data-sky]{
@@ -2106,48 +2146,106 @@ if (location.protocol==='https:' || location.hostname==='localhost' || location.
 </section>
 <button type="button" id="wallClock" aria-label="Perbesar jam dinding WIB" aria-haspopup="dialog" aria-controls="clockDialog" title="Perbesar jam dinding">
  <svg class="clock-zoom ri" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></svg>
- <svg class="wall-face" viewBox="0 0 240 240" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <svg class="wall-face" viewBox="0 0 240 240" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
   <defs>
-   <linearGradient id="clockMetal" x1="0" y1="0" x2=".78" y2="1">
-    <stop stop-color="#edfaff"/><stop offset=".21" stop-color="#819ebd"/><stop offset=".47" stop-color="#475e7b"/><stop offset=".68" stop-color="#26354e"/><stop offset=".89" stop-color="#657e9b"/><stop offset="1" stop-color="#cadff2"/>
+   <linearGradient id="watchSteel" x1="0" y1=".12" x2="1" y2=".72">
+    <stop stop-color="#5f6d7a"/><stop offset=".08" stop-color="#f4fbff"/>
+    <stop offset=".22" stop-color="#7b8795"/><stop offset=".43" stop-color="#4d5866"/>
+    <stop offset=".7" stop-color="#363d49"/><stop offset=".88" stop-color="#a6b2c0"/><stop offset="1" stop-color="#596374"/>
    </linearGradient>
-   <linearGradient id="clockEdge" x1="0" y1="1" x2="1" y2="0">
-    <stop stop-color="#475276"/><stop offset=".26" stop-color="#122443"/><stop offset=".66" stop-color="#38435d"/><stop offset="1" stop-color="#8296b8"/>
+   <linearGradient id="watchBevel" x1=".09" y1="0" x2=".85" y2=".93">
+    <stop stop-color="#cbd4dc"/><stop offset=".18" stop-color="#434d5a"/>
+    <stop offset=".45" stop-color="#11141a"/><stop offset=".69" stop-color="#74818d"/>
+    <stop offset=".88" stop-color="#171c22"/><stop offset="1" stop-color="#a6b2be"/>
    </linearGradient>
-   <radialGradient id="clockGlass" cx=".36" cy=".22" r=".78">
-    <stop offset="0" stop-color="#8cdcff" stop-opacity=".15"/><stop offset=".76" stop-color="#92b1ee" stop-opacity=".01"/><stop offset="1" stop-color="#0b2340" stop-opacity=".12"/>
-   </radialGradient>
+   <linearGradient id="watchKey" x2="0" y2="1">
+    <stop stop-color="#262931"/><stop offset=".08" stop-color="#acbac8"/>
+    <stop offset=".2" stop-color="#edf2f7"/><stop offset=".42" stop-color="#8d9aa9"/>
+    <stop offset=".65" stop-color="#424850"/><stop offset=".9" stop-color="#737e8c"/><stop offset="1" stop-color="#202530"/>
+   </linearGradient>
+   <pattern id="watchGrip" width="12" height="2.55" patternUnits="userSpaceOnUse">
+    <path d="M0 .6h12" stroke="#080d12" stroke-width=".8" opacity=".7"/>
+    <path d="M0 1.65h12" stroke="#f9fdff" stroke-width=".6" opacity=".55"/>
+   </pattern>
+   <linearGradient id="watchGlint" x1=".08" y1=".05" x2=".94" y2=".96">
+    <stop stop-color="#e2ebfb" stop-opacity=".73"/><stop offset=".115" stop-color="#778592" stop-opacity=".25"/>
+    <stop offset=".31" stop-color="#e6f3ff" stop-opacity=".08"/><stop offset=".71" stop-color="#e3efff" stop-opacity=".02"/>
+    <stop offset=".98" stop-color="#9bafc8" stop-opacity=".47"/>
+   </linearGradient>
+   <linearGradient id="watchMove" x1=".27" y1="0" x2=".68" y2="1">
+    <stop stop-color="#ff3057"/><stop offset="1" stop-color="#ff287f"/>
+   </linearGradient>
+   <linearGradient id="watchMinutes" x1="0" y1=".1" x2=".83" y2=".82">
+    <stop stop-color="#65ed29"/><stop offset="1" stop-color="#c2ff00"/>
+   </linearGradient>
+   <linearGradient id="watchSeconds" x1=".7" y1="0" x2=".1" y2="1">
+    <stop stop-color="#00eaff"/><stop offset="1" stop-color="#11c3f5"/>
+   </linearGradient>
+   <linearGradient id="watchInk" x1="0" y1="0" x2=".64" y2="1">
+    <stop stop-color="#bfffe7"/><stop offset=".34" stop-color="#58f5dc"/><stop offset=".74" stop-color="#41c9ff"/><stop offset="1" stop-color="#9582ff"/>
+   </linearGradient>
+   <linearGradient id="watchTop" x1="0" y1=".16" x2="1" y2=".8">
+    <stop stop-color="#b9ffdf"/><stop offset=".58" stop-color="#50f2d7"/><stop offset="1" stop-color="#13ddff"/>
+   </linearGradient>
+   <linearGradient id="watchBottom" x1="0" y1=".3" x2="1" y2=".83">
+    <stop stop-color="#70ccff"/><stop offset=".51" stop-color="#838aff"/><stop offset="1" stop-color="#cf80ff"/>
+   </linearGradient>
   </defs>
   <g id="wallPlate">
-   <circle cx="120" cy="120" r="117" fill="url(#clockMetal)"/>
-   <circle cx="120" cy="120" r="115" fill="url(#clockEdge)"/>
-   <circle cx="120" cy="120" r="110" fill="var(--dial-low)" stroke="#0a122b" stroke-width="2"/>
-   <circle cx="120" cy="120" r="108" fill="url(#clockGlass)" stroke="var(--dial-mark)" stroke-width=".8"/>
-   <circle cx="120" cy="120" r="105" fill="none" stroke="var(--dial-accent)" stroke-opacity=".18"/>
-   <g fill="none" stroke-linecap="round">
-    <path d="M130.72 17.96L130.35 21.54M141.33 19.64L140.58 23.16M151.71 22.42L150.59 25.85M161.73 26.27L160.27 29.56M180.31 36.99L178.19 39.91M188.65 43.75L186.24 46.43M196.25 51.35L193.57 53.76M203.01 59.69L200.09 61.81M213.73 78.27L210.44 79.73M217.58 88.29L214.15 89.41M220.36 98.67L216.84 99.42M222.04 109.28L218.46 109.65M222.04 130.72L218.46 130.35M220.36 141.33L216.84 140.58M217.58 151.71L214.15 150.59M213.73 161.73L210.44 160.27M203.01 180.31L200.09 178.19M196.25 188.65L193.57 186.24M188.65 196.25L186.24 193.57M180.31 203.01L178.19 200.09M161.73 213.73L160.27 210.44M151.71 217.58L150.59 214.15M141.33 220.36L140.58 216.84M130.72 222.04L130.35 218.46M109.28 222.04L109.65 218.46M98.67 220.36L99.42 216.84M88.29 217.58L89.41 214.15M78.27 213.73L79.73 210.44M59.69 203.01L61.81 200.09M51.35 196.25L53.76 193.57M43.75 188.65L46.43 186.24M36.99 180.31L39.91 178.19M26.27 161.73L29.56 160.27M22.42 151.71L25.85 150.59M19.64 141.33L23.16 140.58M17.96 130.72L21.54 130.35M17.96 109.28L21.54 109.65M19.64 98.67L23.16 99.42M22.42 88.29L25.85 89.41M26.27 78.27L29.56 79.73M36.99 59.69L39.91 61.81M43.75 51.35L46.43 53.76M51.35 43.75L53.76 46.43M59.69 36.99L61.81 39.91M78.27 26.27L79.73 29.56M88.29 22.42L89.41 25.85M98.67 19.64L99.42 23.16M109.28 17.96L109.65 21.54" stroke="var(--dial-mark)" stroke-width="1.45"/>
-    <path d="M171.3 31.15L167.6 37.55M208.85 68.7L202.45 72.4M208.85 171.3L202.45 167.6M171.3 208.85L167.6 202.45M68.7 208.85L72.4 202.45M31.15 171.3L37.55 167.6M31.15 68.7L37.55 72.4M68.7 31.15L72.4 37.55" stroke="var(--dial-text)" stroke-width="2.7"/>
-    <path d="M120 17.4L120 25.9M222.6 120L214.1 120M120 222.6L120 214.1M17.4 120L25.9 120" stroke="var(--dial-accent)" stroke-width="3.6"/>
+   <!-- Bingkai, kenop putar, dan tombol samping. -->
+   <rect x="222" y="135" width="7.5" height="53" rx="3" fill="url(#watchKey)" stroke="#151922" stroke-width=".8"/>
+   <rect x="219" y="54" width="18" height="43" rx="5" fill="url(#watchKey)" stroke="#10141c" stroke-width=".8"/>
+   <rect x="224" y="55" width="11.5" height="41" rx="3" fill="url(#watchGrip)"/>
+   <path d="M235.7 58v35" fill="none" stroke="#ff672d" stroke-width="1.8" stroke-linecap="round"/>
+   <path d="M227 55v41" stroke="#000" stroke-opacity=".5" stroke-width="3"/>
+   <path d="M72 4H168C210.48 4 227 20.52 227 63V177C227 219.48 210.48 236 168 236H72C29.52 236 13 219.48 13 177V63C13 20.52 29.52 4 72 4Z" fill="url(#watchSteel)" stroke="#070a12" stroke-width="1.25"/>
+   <path d="M72.2 6.5H167.8C208.84 6.5 224.8 22.46 224.8 63.5V176.5C224.8 217.54 208.84 233.5 167.8 233.5H72.2C31.160000000000004 233.5 15.200000000000003 217.54 15.200000000000003 176.5V63.5C15.200000000000003 22.46 31.160000000000004 6.5 72.2 6.5Z" fill="url(#watchBevel)" stroke="#dae6f4" stroke-opacity=".4" stroke-width=".8"/>
+   <path d="M72.5 9.5H167.5C206.38 9.5 221.5 24.619999999999997 221.5 63.5V176.5C221.5 215.38 206.38 230.5 167.5 230.5H72.5C33.62 230.5 18.5 215.38 18.5 176.5V63.5C18.5 24.619999999999997 33.62 9.5 72.5 9.5Z" fill="#040608" stroke="#070a0d" stroke-width="1.5"/>
+   <path d="M72.5 12H167.5C204.22 12 218.5 26.28 218.5 63V177C218.5 213.72 204.22 228 167.5 228H72.5C35.78 228 21.5 213.72 21.5 177V63C21.5 26.28 35.78 12 72.5 12Z" fill="#000" stroke="url(#watchGlint)" stroke-width="2"/>
+   <path d="M25 67C25 27 37 15 76 15h29C53 17 32 20 25 67Z" fill="#e3f0ff" opacity=".16"/>
+   <path d="M216 175Q217 223 169 225Q212 220 216 175" fill="#c3d5e4" opacity=".13"/>
+   <g id="faceRings">
+    <g fill="none" stroke-linecap="round">
+     <path d="M129.62 28.5L129.33 31.19M139.13 30.01L138.57 32.65M148.43 32.5L147.6 35.07M157.42 35.95L156.32 38.42M174.08 45.57L172.49 47.75M181.56 51.63L179.75 53.64M188.37 58.44L186.36 60.25M194.43 65.92L192.25 67.51M204.05 82.58L201.58 83.68M207.5 91.57L204.93 92.4M209.99 100.87L207.35 101.43M211.5 110.38L208.81 110.67M211.5 129.62L208.81 129.33M209.99 139.13L207.35 138.57M207.5 148.43L204.93 147.6M204.05 157.42L201.58 156.32M194.43 174.08L192.25 172.49M188.37 181.56L186.36 179.75M181.56 188.37L179.75 186.36M174.08 194.43L172.49 192.25M157.42 204.05L156.32 201.58M148.43 207.5L147.6 204.93M139.13 209.99L138.57 207.35M129.62 211.5L129.33 208.81M110.38 211.5L110.67 208.81M100.87 209.99L101.43 207.35M91.57 207.5L92.4 204.93M82.58 204.05L83.68 201.58M65.92 194.43L67.51 192.25M58.44 188.37L60.25 186.36M51.63 181.56L53.64 179.75M45.57 174.08L47.75 172.49M35.95 157.42L38.42 156.32M32.5 148.43L35.07 147.6M30.01 139.13L32.65 138.57M28.5 129.62L31.19 129.33M28.5 110.38L31.19 110.67M30.01 100.87L32.65 101.43M32.5 91.57L35.07 92.4M35.95 82.58L38.42 83.68M45.57 65.92L47.75 67.51M51.63 58.44L53.64 60.25M58.44 51.63L60.25 53.64M65.92 45.57L67.51 47.75M82.58 35.95L83.68 38.42M91.57 32.5L92.4 35.07M100.87 30.01L101.43 32.65M110.38 28.5L110.67 31.19" stroke="#82868d" stroke-width="1.45"/>
+     <path d="M120 28L120 33.2M166 40.33L163.4 44.83M199.67 74L195.17 76.6M212 120L206.8 120M199.67 166L195.17 163.4M166 199.67L163.4 195.17M120 212L120 206.8M74 199.67L76.6 195.17M40.33 166L44.83 163.4M28 120L33.2 120M40.33 74L44.83 76.6M74 40.33L76.6 44.83" stroke="#f6f8ff" stroke-width="2.65"/>
+    </g>
+    <g class="watch-index" fill="#fff" text-anchor="middle"><text x="120" y="45" dy=".35em" class="major">12</text><text x="157.5" y="55.05" dy=".35em">1</text><text x="184.95" y="82.5" dy=".35em">2</text><text x="195" y="120" dy=".35em" class="major">3</text><text x="184.95" y="157.5" dy=".35em">4</text><text x="157.5" y="184.95" dy=".35em">5</text><text x="120" y="195" dy=".35em" class="major">6</text><text x="82.5" y="184.95" dy=".35em">7</text><text x="55.05" y="157.5" dy=".35em">8</text><text x="45" y="120" dy=".35em" class="major">9</text><text x="55.05" y="82.5" dy=".35em">10</text><text x="82.5" y="55.05" dy=".35em">11</text></g>
+    <g fill="none" stroke-width="10.4" transform="rotate(-90 120 120)">
+     <circle cx="120" cy="120" r="54" stroke="#490f24"/>
+     <circle cx="120" cy="120" r="41" stroke="#273c06"/>
+     <circle cx="120" cy="120" r="28" stroke="#033844"/>
+     <g stroke-linecap="round">
+      <circle id="ringHours" cx="120" cy="120" r="54" stroke="url(#watchMove)" stroke-dasharray="0 340"/>
+      <circle id="ringMinutes" cx="120" cy="120" r="41" stroke="url(#watchMinutes)" stroke-dasharray="0 258"/>
+      <circle id="ringSeconds" cx="120" cy="120" r="28" stroke="url(#watchSeconds)" stroke-dasharray="0 176"/>
+     </g>
+    </g>
    </g>
-   <g text-anchor="middle" class="wall-numerals"><text x="120" y="40.5" dy=".35em" class="wall-quarter">12</text><text x="159.75" y="51.15" dy=".35em">1</text><text x="188.85" y="80.25" dy=".35em">2</text><text x="199.5" y="120" dy=".35em" class="wall-quarter">3</text><text x="188.85" y="159.75" dy=".35em">4</text><text x="159.75" y="188.85" dy=".35em">5</text><text x="120" y="199.5" dy=".35em" class="wall-quarter">6</text><text x="80.25" y="188.85" dy=".35em">7</text><text x="51.15" y="159.75" dy=".35em">8</text><text x="40.5" y="120" dy=".35em" class="wall-quarter">9</text><text x="51.15" y="80.25" dy=".35em">10</text><text x="80.25" y="51.15" dy=".35em">11</text></g>
-   <path fill="var(--dial-accent)" d="M120 65l7 5-7 10-7-10Z"/>
-   <path fill="var(--dial-text)" opacity=".7" d="m113 70 7-5 7 5h-7v10Z"/>
-   <text x="120" y="167" text-anchor="middle" class="wall-zone">WIB</text>
+   <g id="faceContour" display="none" stroke="url(#watchInk)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="6.25">
+    <path d="M103 35 111 27V63 M122 35C122 24 141 23 141 35C141 45 122 49 122 62H142 M158 43 170 32 161 74 M181 61C185 49 204 49 201 63C199 73 177 78 170 87L201 84 M182 106C203 91 211 120 193 120C211 120 204 149 181 135 M184 150 171 167 202 176M193 151 187 187 M168 178 151 172 148 185C172 184 169 211 147 205L142 202 M130 181C116 167 107 194 110 205C115 222 137 206 128 194C123 187 112 192 110 199 M75 179 95 172 86 210 M50 167C34 167 35 150 45 150C56 150 61 164 50 167C38 170 44 184 55 184C70 184 65 165 50 167Z M37 136C56 147 65 119 54 106C43 94 29 112 38 123C43 128 54 125 57 117 M34 73 40 66 48 90M70 80C63 57 51 48 48 61C46 70 56 87 65 88Q72 88 70 80Z M67 49 70 38 84 76M81 41 86 31 97 69"/>
+   </g>
+   <g id="faceDigital" display="none" text-anchor="middle">
+    <text id="watchHH" x="120" y="110" fill="url(#watchTop)" textLength="148" lengthAdjust="spacingAndGlyphs">00</text>
+    <text id="watchMM" x="120" y="198" fill="url(#watchBottom)" textLength="148" lengthAdjust="spacingAndGlyphs">00</text>
+   </g>
   </g>
-  <g id="wallHands">
+  <g id="wallHands" stroke-linecap="round" fill="none">
    <g id="wallHour">
-    <path d="M115 126l1.3-56 3.7-7 3.7 7 1.3 56Z" fill="var(--dial-text)" stroke="var(--dial-edge)" stroke-width="1"/>
-    <path d="M120 65v56h3.6l-1-51Z" fill="#708aab" opacity=".36"/>
+    <path d="M120 119V75" stroke="#000" stroke-width="12.8" opacity=".56"/>
+    <path d="M120 119V75" stroke="#fff" stroke-width="10"/>
    </g>
    <g id="wallMinute">
-    <path d="M116.5 129l1.2-77 2.3-6 2.3 6 1.2 77Z" fill="var(--dial-accent)" stroke="var(--dial-edge)" stroke-width=".8"/>
+    <path d="M120 119V59" stroke="#000" stroke-width="9.8" opacity=".55"/>
+    <path d="M120 119V59" stroke="#fff" stroke-width="7.2"/>
    </g>
-   <g id="wallSecond" stroke="var(--dial-sec)" fill="var(--dial-sec)">
-    <path d="M120 30v113" stroke-width="1.85" stroke-linecap="round"/>
-    <circle cx="120" cy="144" r="3.15"/>
+   <circle cx="120" cy="120" r="7" fill="#fff" stroke="#070707" stroke-opacity=".2" stroke-width=".9"/>
+   <g id="wallSecond" stroke="#ff8428">
+    <path d="M120 29v111" stroke="#100801" stroke-opacity=".2" stroke-width="3.3"/>
+    <path d="M120 29v111" stroke-width="2"/>
+    <path d="M120 132v9" stroke-width="3.2"/>
    </g>
-   <circle cx="120" cy="120" r="7.1" fill="#101c34" stroke="var(--dial-text)" stroke-width="1.6"/>
-   <circle cx="120" cy="120" r="3.2" fill="var(--dial-sec)"/>
+   <circle cx="120" cy="120" r="4.8" fill="#ff8428"/>
+   <circle cx="120" cy="120" r="2.25" fill="#111115"/>
   </g>
  </svg>
  <span class="wall-readout"><time id="wallTime">--:--:--</time><span>WIB</span></span>
@@ -2278,6 +2376,25 @@ if (location.protocol==='https:' || location.hostname==='localhost' || location.
   <svg class="wall-face" viewBox="0 0 240 240" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#wallPlate" xlink:href="#wallPlate"/><use href="#wallHands" xlink:href="#wallHands"/></svg>
   <div class="wall-readout"><time id="clockTimeLarge">--:--:--</time><span>WIB</span></div>
   <p id="clockDateLarge"></p>
+  <div class="watch-faces" role="group" aria-label="Pilih tampilan jam">
+   <button id="pickRings" type="button" aria-pressed="true">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round">
+     <circle cx="12" cy="12" r="10" transform="rotate(-90 12 12)" stroke="#ff3262" stroke-dasharray="54 63"/>
+     <circle cx="12" cy="12" r="6.8" transform="rotate(-90 12 12)" stroke="#98e416" stroke-dasharray="29 43"/>
+     <circle cx="12" cy="12" r="3.5" transform="rotate(-90 12 12)" stroke="#00cbec" stroke-dasharray="12 22"/>
+    </svg>Cincin
+   </button>
+   <button id="pickContour" type="button" aria-pressed="false">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+     <rect x="2.4" y="2.4" width="19.2" height="19.2" rx="6.2"/><path d="M6.5 9.2 9 7.4v9.2m3.2-7c0-3.4 5.4-3.2 5.4-.1 0 2.1-5.4 4.9-5.4 7h5.4"/>
+    </svg>Kontur
+   </button>
+   <button id="pickDigital" type="button" aria-pressed="false">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+     <rect x="2" y="5.5" height="13" width="6.4" rx="3.2"/><rect x="15.6" y="5.5" height="13" width="6.4" rx="3.2"/><path d="M12 10v.2m0 3.8v.2" stroke-width="2.5"/>
+    </svg>Digital
+   </button>
+  </div>
  </div>
 </dialog>
 <div class="modalbg" id="resultModal" hidden>
@@ -4071,6 +4188,31 @@ function drawCountdown(delta){
 
 
 // Jam dinding dan jam digital memakai satu pembacaan waktu Jakarta per detik.
+// Pilihan tampilan hanya berlaku di browser ini.
+const watchFaceKey='obsidian-watch-face';
+const watchStyles=['Rings','Contour','Digital'];
+let watchStyle='Rings';
+function setWatchStyle(style,remember=true){
+ watchStyle=watchStyles.includes(style)?style:'Rings';
+ for(const id of watchStyles){
+  $('face'+id).setAttribute('display',id===watchStyle?'inline':'none');
+  $('pick'+id).setAttribute('aria-pressed',String(id===watchStyle));
+ }
+ $('wallHands').setAttribute('display',watchStyle==='Digital'?'none':'inline');
+ if(remember)try{localStorage.setItem(watchFaceKey,watchStyle)}catch{}
+ updateWallClock(wibNow());
+}
+function bindWatchFaces(){
+ let selected;
+ try{selected=localStorage.getItem(watchFaceKey)}catch{}
+ setWatchStyle(selected,false);
+ for(const style of watchStyles)$('pick'+style).addEventListener('click',()=>setWatchStyle(style));
+}
+function paintWatchRing(id,radius,progress){
+ const length=2*Math.PI*radius;
+ $(id).setAttribute('stroke-dasharray',(progress*length).toFixed(3)+' '+Math.ceil(length));
+}
+
 let wallDateKey='';
 function updateWallClock(now){
  const hourAngle=(now.hour%12)*30+now.minute/2+now.second/120;
@@ -4078,6 +4220,15 @@ function updateWallClock(now){
  $('wallHour').setAttribute('transform','rotate('+hourAngle+' 120 120)');
  $('wallMinute').setAttribute('transform','rotate('+minuteAngle+' 120 120)');
  $('wallSecond').setAttribute('transform','rotate('+(now.second*6)+' 120 120)');
+ if(watchStyle==='Rings'){
+  paintWatchRing('ringHours',54,hourAngle/360);
+  paintWatchRing('ringMinutes',41,minuteAngle/360);
+  paintWatchRing('ringSeconds',28,now.second/60);
+ }else if(watchStyle==='Digital'){
+  const hh=padded(now.hour),mm=padded(now.minute);
+  if($('watchHH').textContent!==hh)$('watchHH').textContent=hh;
+  if($('watchMM').textContent!==mm)$('watchMM').textContent=mm;
+ }
  $('wallTime').textContent=now.clock;
  if($('clockDialog').open)$('clockTimeLarge').textContent=now.clock;
  if(wallDateKey!==now.date){
@@ -4094,6 +4245,7 @@ function closeWallClock(){
  else{panel.removeAttribute('open');panel.open=false;$('wallClock').focus()}
 }
 function bindWallClock(){
+ bindWatchFaces();
  const panel=$('clockDialog');
  $('wallClock').addEventListener('click',()=>{
   if(panel.open)return;
