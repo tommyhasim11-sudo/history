@@ -2091,7 +2091,8 @@ html.aurora #completedGrid.is-compact .res-sign .sign-medal{
 }
 html.aurora #marketVista[data-scene]{--veil:#061228;--edge-color:#8ef8de}
 #marketVista[data-scene] .lake{display:none}
-#marketVista[data-scene]:after{
+#marketVista[data-scene]:after,
+#marketVista[data-scene] .skyArc{
  content:"";position:absolute;right:0;top:0;width:100%;height:100%;z-index:-2;
  pointer-events:none;background-repeat:no-repeat;
  background-position:var(--sx) var(--sy);
@@ -2101,7 +2102,8 @@ html.aurora #marketVista[data-scene]{--veil:#061228;--edge-color:#8ef8de}
 }
 /* Gambar tetap proporsional dari panel sempit hingga tablet lebar. */
 @supports (aspect-ratio:2 / 1){
- #marketVista[data-scene]:after{width:auto;aspect-ratio:2/1;min-width:86%;max-width:114%}
+ #marketVista[data-scene]:after,
+ #marketVista[data-scene] .skyArc{width:auto;aspect-ratio:2/1;min-width:86%;max-width:114%}
 }
 #marketVista[data-scene]:before{
  content:"";position:absolute;left:0;top:0;right:0;bottom:0;z-index:-1;pointer-events:none;
@@ -2139,12 +2141,16 @@ html.aurora #marketVista[data-scene]:before{
 }
 /* Ruang untuk judul panjang dan titik fokus gambar. */
 @media(min-width:1021px){
- #marketVista[data-scene=TOTOMALI]:after{max-width:92%;width:92%}
+ #marketVista[data-scene=TOTOMALI]:after,
+ #marketVista[data-scene=TOTOMALI] .skyArc{max-width:92%;width:92%}
 }
 @media(max-width:480px){
  #marketVista[data-scene=dragon]:after,#marketVista[data-scene=phoenix]:after,
  #marketVista[data-scene=KINGKONG]:after,#marketVista[data-scene=KENTUCKY]:after,
- #marketVista[data-scene=TOTOMALI]:after{max-width:103%}
+ #marketVista[data-scene=TOTOMALI]:after,
+ #marketVista[data-scene=dragon] .skyArc,#marketVista[data-scene=phoenix] .skyArc,
+ #marketVista[data-scene=KINGKONG] .skyArc,#marketVista[data-scene=KENTUCKY] .skyArc,
+ #marketVista[data-scene=TOTOMALI] .skyArc{max-width:103%}
  #marketVista[data-scene=KINGKONG] #nextMarket,
  #marketVista[data-scene=KENTUCKY] #nextMarket,
  #marketVista[data-scene=TOTOMACAU] #nextMarket,
@@ -2213,6 +2219,223 @@ html.aurora #marketVista[data-scene]:before{
 #marketVista[data-scene="clover"]{--sx:50%;--sy:99.38%}
 #marketVista[data-scene="phoenix"]{--sx:99.70%;--sy:99.38%}
 
+
+/* Di belakang tiap objek utama, lengkung cahaya mengikuti garis langitnya.
+   Gambar yang sama dipakai saat tampilan 3D dimatikan. */
+#marketVista{
+ --lookX:0;--lookY:0;--slide:5px;
+ --settle:440ms cubic-bezier(.16,.8,.18,1);
+ --tile:68px;--height:58px;--num:34px;--rd:13px;--spacing:9px;
+ --chamfer:4px;--key-teal:#92ffea;
+}
+#marketVista[data-depth=on]{
+ touch-action:pan-y pinch-zoom;
+ border:1px solid #547591;
+ border-color:#7797b6 #45617c #213b57 #527798;
+ box-shadow:0 1px 0 #182d45,0 2px 0 #17293f,0 3px 0 #142539,0 4px 0 #0a172a,0 5px 0 #233952,
+  0 7px 5px #00071557,0 13px 21px -7px #00081585;
+ transform:perspective(1100px) rotateX(calc(var(--lookY) * -3.8deg)) rotateY(calc(var(--lookX) * 3.5deg));
+ transition:transform var(--settle);
+}
+#marketVista[data-tilt]{--settle:145ms ease-out}
+#marketVista[data-depth=on]:after{z-index:-3}
+#marketVista .skyArc,#marketVista .vistaGlass{display:none}
+#marketVista[data-depth=on][data-scene] .skyArc{
+ display:block;
+ -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 31%,#000a 46%,transparent 67%);
+ mask-image:linear-gradient(180deg,#000 0%,#000 31%,#000a 46%,transparent 67%);
+}
+#marketVista .orbit{
+ position:absolute;left:var(--hx);top:var(--hy);width:var(--hw);height:var(--hh);color:var(--halo);
+ transform:perspective(600px) translate3d(calc(var(--lookX) * -11px),calc(var(--lookY) * -7px),0)
+  rotateX(calc(8deg + var(--lookY) * 9deg)) rotateY(calc(-17deg + var(--lookX) * 13deg)) rotateZ(calc(-9deg + var(--lookX) * 11deg));
+ transition:transform var(--settle);
+ opacity:.93;
+}
+#marketVista .prismLight{display:none}
+#marketVista[data-depth=on] .prismLight{
+ display:block;pointer-events:none;position:absolute;right:0;top:0;width:51%;height:100%;
+ color:#ffd790;
+ transform:translate3d(calc(var(--lookX) * 15px),calc(var(--lookY) * 10px),0);
+ transition:transform var(--settle);opacity:.7;
+}
+#marketVista[data-scene=OREGON] .prismLight,#marketVista[data-scene=NEWYORK] .prismLight,
+#marketVista[data-scene=MAGNUM] .prismLight,#marketVista[data-scene=SINGAPORE] .prismLight,
+#marketVista[data-scene=BRUNEI] .prismLight{color:#abfbff}
+#marketVista[data-depth=on] .vistaGlass{
+ display:block;position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none;border-radius:inherit;
+ box-shadow:inset 0 1px 0 #d9f5ff80,inset 0 2px 2px #afdbff29,inset 0 -2px 0 #060f2480,
+ inset 2px 0 3px #84bfff27,inset -2px 0 3px #b8dbff0f,inset 0 0 16px #03071877;
+ background:linear-gradient(125deg,#83d4ff0f,transparent 28%),
+ linear-gradient(0deg,#06132872,transparent 22%);
+}
+#marketVista .vistaGlass:after{
+ content:"";position:absolute;left:0;top:0;width:100%;height:100%;border-radius:inherit;
+ background:radial-gradient(ellipse 53% 100% at 50% 50%,#b3efff15,transparent 100%);
+ opacity:0;transition:transform var(--settle),opacity .35s;
+ transform:translate(calc(45% * var(--lookX)),calc(52% * var(--lookY)));
+}
+#marketVista[data-tilt] .vistaGlass:after{opacity:1}
+#marketVista .vistaGlass:before{
+ content:"";position:absolute;top:0;left:12%;height:2px;width:38%;
+ background:linear-gradient(90deg,transparent,#e4faffb8 47%,#fff 49%,#e1f3ffe8 51%,transparent);
+ transform:translateX(calc(60% * var(--lookX)));
+ transition:transform var(--settle);
+}
+#marketVista[data-depth=on] .feature{
+ position:relative;
+ transform:translate3d(calc(var(--slide) * var(--lookX)),calc(4px * var(--lookY)),0);
+ transition:transform var(--settle);
+}
+#marketVista[data-depth=on] .kicker:before{
+ width:9px;height:9px;background:radial-gradient(circle at 35% 20%,#fff 1%,#9dfffe 17%,#51ead3 48%,#12a99b 80%,#086771);
+ box-shadow:0 0 0 4px #5cffda18,0 0 12px #54ffee85,0 1px 1px #081125;
+}
+#marketVista[data-depth=on] .kicker{color:var(--key-teal)}
+#marketVista[data-depth=on] #nextMarket{
+ font-family:var(--display);color:#fff;text-wrap:balance;
+ text-shadow:0 1px 0 #91acc9,0 2px 0 #415e82,0 3px 0 #20334d,0 5px 5px #000919d6,0 1px 15px #020a20c2;
+}
+#marketVista[data-depth=on] #nextAt{color:#e3efff;text-shadow:0 2px 5px #031430,0 1px 1px #08112b}
+#depthSwitch{
+ display:inline-flex;position:absolute;z-index:2;right:16px;bottom:15px;
+ align-items:center;justify-content:center;line-height:1;
+ padding:6px 10px;min-height:33px;border-radius:11px;
+ border:1px solid #9cb5c974;background:#07152bdd;
+ color:#c3d1de;font:700 13px/1 var(--display);letter-spacing:.25px;
+ box-shadow:0 2px 3px #00071d80,inset 0 1px #c7eeff17;
+}
+#depthSwitch[aria-pressed=true]{
+ color:#acffef;border-color:#89e4dbaf #46918fa8 #42697fb8 #6cc4c39c;
+ background:linear-gradient(145deg,#153947ee,#0b2636f5 48%,#0c1a2aee);
+ box-shadow:inset 0 1px 2px #a5fcff28,0 2px 0 #061223d9,0 4px 10px #000d249c;
+}
+#depthSwitch:after{content:"";position:absolute;left:-4px;right:-4px;top:-6px;bottom:-6px}
+#depthSwitch:hover,#depthSwitch:focus-visible{background:#1a4755;border-color:#b1fff4;color:#fff}
+#depthSwitch:focus-visible{outline:2px solid #9affef;outline-offset:3px}
+#depthSwitch:active{box-shadow:inset 0 2px 6px #050c24;transform:translateY(1px)}
+#depthSwitch svg,#switchNextMarket>*{pointer-events:none}
+#depthSwitch svg{margin-right:6px}
+#marketVista .digitWheel{display:contents}
+#marketVista .digitWheel em{display:none}
+#marketVista[data-depth=on] .timer{display:none}
+#marketVista[data-depth=on] .night-timer{
+ display:flex;gap:var(--spacing);align-items:flex-start;margin-top:24px;
+ transform:translate3d(calc(.65 * var(--slide) * var(--lookX)),calc(2.5px * var(--lookY)),0);
+ transition:transform var(--settle);
+}
+#marketVista[data-depth=on] .night-timer span{
+ position:relative;display:grid;grid-template-rows:var(--height) auto;
+ align-items:center;justify-items:center;gap:12px;
+ perspective:450px;perspective-origin:50% calc(var(--height) * .5);
+ --surface:linear-gradient(155deg,#486791 0%,#2b4268 29%,#142443 74%,#1d3455 100%);
+ --side:linear-gradient(90deg,#203858,#436187 17%,#1f3150 36%,#111e38 80%,#3b5676 96%,#101d32);
+ --highlight:#bddefa;--edge:#668ab0;--core:#6485ac;--ink-face:#fcfeff;--shade-face:#aac7e3;
+}
+#marketVista[data-depth=on] .night-timer span:last-of-type{
+ --surface:linear-gradient(148deg,#267a7e,#164e5c 32%,#0a2c41 76%,#143e4b);
+ --side:linear-gradient(90deg,#064452,#45bab2 17%,#15626c 36%,#0c3e4c 80%,#288a8e 96%,#0c303b);
+ --highlight:#9affed;--edge:#57c9bf;--core:#35a4a5;--ink-face:#9dffe7;--shade-face:#28bda9;
+}
+#marketVista[data-depth=on] .night-timer span:before{
+ content:"";position:absolute;top:1px;left:0;width:100%;height:calc(var(--height) + var(--chamfer));
+ border-radius:var(--rd);background:var(--side);
+ box-shadow:0 1px 0 #000c1d,0 4px 4px #01051591,0 9px 14px #00091e78,inset 0 -1px #090e22b0;
+}
+#marketVista[data-depth=on] .digitWheel{
+ display:grid;position:relative;grid-template:100% / 100%;place-items:center;
+ width:var(--tile);height:var(--height);
+ transform-style:preserve-3d;transform:translateZ(calc(var(--height) * -.5));
+}
+#marketVista[data-depth=on] .digitWheel b,#marketVista[data-depth=on] .digitWheel em{
+ grid-area:1/1;display:grid;place-items:center;font:700 var(--num)/1 var(--display);
+ font-variant-numeric:tabular-nums;letter-spacing:-.9px;
+ width:100%;height:100%;padding:0 1px 2px 0;
+ background:linear-gradient(170deg,#ffffff20 0%,#d9f2ff08 43%,transparent 44%),var(--surface);
+ border-radius:var(--rd);border:1px solid var(--core);border-color:var(--highlight) var(--edge) var(--core) var(--edge);
+ color:var(--ink-face);
+ text-shadow:0 1px 0 var(--shade-face),0 2px 0 #0d2744,0 4px 5px #0109209e;
+ box-shadow:inset 0 1px 2px #e0fbff57,inset 1px 0 4px #fff2,inset 0 -3px 4px #030d2678,0 1px 0 #040d20c9;
+ backface-visibility:hidden;transform:translateZ(calc(var(--height) * .5));
+}
+#marketVista[data-depth=on] .digitWheel em{
+ transform:rotateX(90deg) translateZ(calc(var(--height) * .5));pointer-events:none;user-select:none;
+}
+#marketVista[data-depth=on] .night-timer small{
+ font:700 10px/1.35 "Segoe UI",Arial,sans-serif;color:#ddeaff;letter-spacing:1.4px;
+ margin:0;text-transform:uppercase;text-shadow:0 1px 3px #03081c,0 0 9px #020820;
+}
+#marketVista[data-depth=on] .night-timer span:last-of-type small{color:#9ffff0}
+#marketVista[data-depth=on] .night-timer i{
+ color:transparent;font-size:0;display:grid;align-content:center;gap:7px;justify-items:center;
+ height:calc(var(--height) + 1px);width:5px;text-shadow:none;
+}
+#marketVista[data-depth=on] .night-timer i:before,#marketVista[data-depth=on] .night-timer i:after{
+ content:"";width:5px;height:5px;border-radius:50%;background:radial-gradient(circle at 30% 25%,white,#c3dcfd 40%,#6596cd 80%);
+ box-shadow:0 2px 1px #000b20,0 0 5px #93c7ee50;
+}
+@supports not (gap:1px){
+ #marketVista[data-depth=on] .night-timer>*+*{margin-left:var(--spacing)}
+}
+@media(max-width:720px){
+ #marketVista{--tile:56px;--height:49px;--num:28px;--rd:11px;--spacing:7px;--slide:4px}
+ #marketVista[data-depth=on] .night-timer{margin-top:19px}
+ #marketVista[data-depth=on] .night-timer span{gap:11px}
+ #marketVista[data-depth=on] .night-timer small{font-size:9px;letter-spacing:.9px}
+ #depthSwitch{bottom:12px;right:13px;font-size:12px;min-height:31px;padding:5px 9px}
+ #depthSwitch svg{margin-right:5px}
+}
+@media(max-width:480px){
+ #marketVista{--tile:48px;--height:43px;--num:25px;--rd:10px;--spacing:6px;--chamfer:3px;--slide:3px}
+ #marketVista[data-depth=on] .night-timer span{gap:9px}
+ #marketVista[data-depth=on] .night-timer i{gap:5px;width:4px}
+ #marketVista[data-depth=on] .night-timer i:before,#marketVista[data-depth=on] .night-timer i:after{width:4px;height:4px}
+ #marketVista[data-depth=on] #nextMarket{text-shadow:0 1px 0 #7895b6,0 2px 0 #274463,0 4px 6px #010d23,0 1px 10px #000b27}
+ #depthSwitch{right:11px;bottom:11px}
+ #depthSwitch svg{width:15px;height:16px}
+}
+@media(max-width:374px){
+ #marketVista{--tile:43px;--height:40px;--num:22px;--spacing:5px;--rd:9px}
+ #marketVista .kicker{letter-spacing:1.1px;font-size:9.5px}
+ #marketVista[data-depth=on] .night-timer{margin-top:16px}
+ #depthSwitch{right:10px;bottom:10px;padding:5px 7px;min-height:30px;font-size:11px}
+}
+@media(max-width:480px){
+ #marketVista[data-depth=on][data-scene=TOTOMACAU] #nextMarket{max-width:min(63%,8.8em)}
+}
+@media(prefers-reduced-motion:reduce){
+ #marketVista[data-depth=on],#marketVista[data-depth=on] .feature,#marketVista[data-depth=on] .night-timer,
+ #marketVista[data-depth=on] .prismLight,#marketVista[data-depth=on] .orbit,
+ #marketVista[data-depth=on] .vistaGlass:after,#marketVista[data-depth=on] .vistaGlass:before{transition:none}
+}
+
+#marketVista[data-scene="TOTOMALI"] .skyArc{--halo:#ffc276;--hx:56.89%;--hy:6.34%;--hw:41.76%;--hh:84.62%;clip-path:polygon(-1% -1%,-0.61% 37.55%,43.89% 46.57%,50.9% 45.53%,52.96% 38.94%,53.64% 44.14%,58.95% 39.29%,60.49% 32%,62.03% 27.5%,63.91% 17.09%,64.76% 27.5%,68.02% 31.66%,68.7% 36.86%,72.64% 35.47%,74.18% 20.21%,76.4% 19.17%,78.8% 6.69%,80.51% 18.48%,83.25% 19.52%,84.62% 34.43%,87.87% 32.35%,89.75% 22.29%,92.66% 11.2%,94.54% 22.29%,95.91% 22.99%,97.79% 33.74%,100.53% 32.35%,101% -1%)}
+#marketVista[data-scene="JAKARTA"] .skyArc{--halo:#ffbb93;--hx:64.55%;--hy:9.12%;--hw:38.34%;--hh:77.68%;clip-path:polygon(-1% -1%,-0.66% 55.59%,45.72% 54.89%,50.17% 58.71%,54.28% 58.71%,54.96% 66.68%,59.58% 66.68%,59.75% 55.24%,65.06% 48.65%,66.94% 55.24%,66.94% 70.15%,74.64% 70.15%,75.33% 58.71%,80.46% 59.75%,81.15% 56.97%,82.35% 18.83%,80.46% 17.09%,80.63% 13.28%,82% 11.89%,83.89% 2.53%,85.43% 11.89%,87.14% 12.93%,87.14% 17.09%,85.43% 18.83%,86.62% 57.32%,89.7% 60.09%,91.59% 61.83%,92.44% 48.3%,96.72% 44.84%,100.49% 45.88%,101% -1%)}
+#marketVista[data-scene="TOTOMACAU"] .skyArc{--halo:#ffc166;--hx:63.22%;--hy:7.56%;--hw:38.51%;--hh:78.03%;clip-path:polygon(-1% -1%,-0.53% 49.69%,52.69% 38.94%,54.4% 18.83%,56.63% 38.94%,55.6% 57.67%,58.51% 58.01%,61.93% 55.24%,68.44% 54.55%,68.61% 62.87%,74.43% 60.44%,75.28% 49.34%,70.83% 34.43%,72.03% 32.35%,70.66% 26.8%,72.2% 26.11%,71.17% 18.83%,72.72% 18.83%,71.86% 10.16%,76.48% 13.28%,79.39% 11.89%,81.61% 4.61%,82.81% -1.29%,83.67% 4.26%,85.72% 11.54%,92.91% 4.96%,92.91% 7.73%,94.45% 7.38%,93.42% 15.01%,95.48% 16.05%,94.79% 21.6%,95.99% 24.38%,94.79% 30.62%,96.16% 33.04%,91.37% 49%,91.54% 57.67%,98.39% 53.85%,98.39% 43.8%,100.61% 43.45%,101% -1%)}
+#marketVista[data-scene="HONGKONG"] .skyArc{--halo:#ffa270;--hx:59.63%;--hy:8.21%;--hw:39.02%;--hh:79.07%;clip-path:polygon(-1% -1%,-0.61% 34.57%,51.59% 33.87%,54.15% 22.78%,56.89% 31.79%,61% 32.14%,65.28% 34.91%,68.36% 34.91%,73.66% 29.71%,76.23% 28.67%,78.46% 25.55%,78.97% 12.03%,79.65% 25.2%,83.76% 20%,85.47% 24.51%,86.16% 8.56%,87.35% 3.01%,89.24% 3.01%,90.43% 8.91%,90.78% 32.14%,95.57% 31.1%,100.53% 26.59%,101% -1%)}
+#marketVista[data-scene="SINGAPORE"] .skyArc{--halo:#90f9ff;--hx:57.44%;--hy:5.61%;--hw:42.27%;--hh:85.66%;clip-path:polygon(-1% -1%,-0.66% 51.56%,50% 46.01%,50% 21.74%,53.25% 19.31%,59.07% 16.54%,66.09% 12.72%,86.45% 5.09%,88.85% 2.66%,92.27% 3.36%,97.58% 3.01%,98.77% 7.87%,97.58% 12.37%,96.38% 13.07%,96.89% 37%,100.49% 34.57%,101% -1%)}
+#marketVista[data-scene="SYDNEY"] .skyArc{--halo:#ffdfac;--hx:50.38%;--hy:10.81%;--hw:40.22%;--hh:81.49%;clip-path:polygon(-1% -1%,-0.53% 38.38%,40.03% 41.16%,52.18% 44.28%,50.81% 32.83%,59.54% 37%,59.88% 26.94%,65.87% 31.1%,65.53% 17.92%,69.12% 22.08%,73.91% 28.67%,78.36% 35.26%,81.27% 42.54%,86.41% 38.38%,92.4% 39.42%,92.57% 49.13%,93.77% 47.05%,100.61% 51.91%,101% -1%)}
+#marketVista[data-scene="BRUNEI"] .skyArc{--halo:#91ebff;--hx:63.22%;--hy:7.31%;--hw:39.7%;--hh:80.45%;clip-path:polygon(-1% -1%,-0.61% 42.33%,57.41% 50.66%,62.2% 46.15%,62.2% 36.09%,63.91% 32.62%,65.96% 36.44%,64.94% 41.99%,69.73% 43.72%,71.1% 37.48%,73.32% 38.17%,73.49% 25.34%,75.72% 19.79%,78.28% 16.67%,79.65% 5.23%,81.71% 16.67%,84.27% 19.45%,86.67% 27.42%,88.55% 30.89%,90.26% 35.74%,89.92% 18.41%,90.43% 11.12%,90.26% 8.35%,92.66% 1.41%,95.06% 8.7%,94.88% 16.67%,95.4% 19.45%,94.71% 32.62%,97.79% 33.66%,100.53% 36.78%,101% -1%)}
+#marketVista[data-scene="BANGKOK"] .skyArc{--halo:#ffbf63;--hx:59.33%;--hy:6.09%;--hw:40.22%;--hh:81.49%;clip-path:polygon(-1% -1%,-0.66% 42.33%,58.73% 44.76%,60.78% 38.87%,61.81% 36.78%,63.18% 41.29%,63.86% 51.7%,66.6% 55.86%,68.48% 43.03%,70.02% 51.7%,72.42% 43.72%,75.84% 31.24%,77.21% 17.02%,77.9% 7.31%,79.61% 0.37%,80.98% 6.27%,82.17% 17.71%,83.54% 34.7%,88.16% 51%,92.44% 54.12%,93.64% 38.87%,94.5% 35.05%,95.69% 39.21%,97.75% 51.35%,100.49% 53.43%,101% -1%)}
+#marketVista[data-scene="HUAHIN"] .skyArc{--halo:#ffce8d;--hx:56.71%;--hy:13.72%;--hw:38.51%;--hh:78.03%;clip-path:polygon(-1% -1%,-0.53% 37.83%,38.66% 53.43%,58.34% 49.27%,60.91% 43.72%,64.33% 41.64%,67.75% 29.85%,71.35% 31.93%,74.43% 16.67%,67.07% 7.31%,60.74% 14.24%,58% 11.82%,53.03% 15.63%,56.97% -1.36%,74.94% -1.36%,81.44% 19.1%,76.48% 13.55%,78.36% 21.18%,81.44% 25.34%,85.38% 17.71%,87.6% 22.22%,89.66% 19.79%,81.1% -1.36%,100.61% -1.36%,101% -1%)}
+#marketVista[data-scene="NEWYORK"] .skyArc{--halo:#86ffde;--hx:61.77%;--hy:11.72%;--hw:39.19%;--hh:79.41%;clip-path:polygon(-1% -1%,-0.61% 53.16%,52.61% 51.08%,54.15% 38.94%,55.52% 56.63%,63.05% 54.89%,68.36% 56.28%,69.73% 59.4%,73.49% 62.87%,75.55% 58.01%,76.06% 47.61%,73.83% 42.75%,74.01% 36.17%,72.29% 23.68%,71.1% 20.91%,71.1% 14.32%,69.9% 12.24%,69.9% 7.73%,71.27% 5.3%,71.61% 2.18%,75.37% 1.49%,74.35% 6.69%,75.2% 9.81%,74.01% 14.67%,77.09% 29.58%,79.48% 27.84%,79.14% 25.42%,76.92% 20.91%,80% 22.64%,79.65% 15.36%,81.71% 21.25%,83.42% 15.36%,83.42% 21.6%,87.35% 18.48%,85.47% 24.03%,89.41% 23.68%,85.81% 26.46%,86.5% 36.51%,87.7% 39.63%,91.12% 47.61%,92.66% 42.75%,94.54% 43.8%,94.03% 48.65%,95.57% 56.63%,94.37% 65.99%,96.42% 64.6%,98.48% 61.83%,100.53% 63.22%,101% -1%)}
+#marketVista[data-scene="CALIFORNIA"] .skyArc{--halo:#ffe4aa;--hx:55.05%;--hy:5.13%;--hw:42.27%;--hh:85.66%;clip-path:polygon(-1% -1%,-0.66% 59.4%,37.34% 69.11%,53.77% 63.56%,62.84% 49%,69.68% 31.66%,77.21% 10.16%,78.41% 4.26%,79.95% 6.69%,86.28% 6%,89.36% 13.28%,95.87% 25.07%,100.49% 32.35%,101% -1%)}
+#marketVista[data-scene="NEVADA"] .skyArc{--halo:#ffc680;--hx:62.02%;--hy:8.25%;--hw:38.51%;--hh:78.03%;clip-path:polygon(-1% -1%,-0.53% 30.62%,53.55% 37.55%,59.2% 38.94%,60.05% 31.66%,62.1% 27.5%,65.01% 25.07%,67.58% 27.5%,69.81% 35.82%,75.11% 37.55%,81.27% 36.86%,82.13% 14.67%,81.61% 10.5%,83.33% 0.79%,85.04% 10.5%,84.35% 13.28%,85.21% 33.74%,87.6% 32.7%,90% 28.19%,100.61% 28.88%,101% -1%)}
+#marketVista[data-scene="KENTUCKY"] .skyArc{--halo:#ffdf98;--hx:55.01%;--hy:10.29%;--hw:39.7%;--hh:80.45%;clip-path:polygon(-1% -1%,-0.61% 39.42%,49.53% 40.81%,61.85% 42.2%,67.16% 42.2%,65.96% 32.49%,64.25% 24.51%,63.22% 24.16%,59.97% 27.98%,58.6% 31.1%,56.55% 30.41%,56.04% 25.9%,58.26% 19.31%,60.49% 12.03%,60.31% 5.09%,61.85% 7.17%,62.2% 4.4%,63.57% 8.91%,68.87% 12.72%,72.81% 17.92%,74.52% 22.43%,76.57% 23.47%,80.17% 29.37%,83.42% 29.02%,88.04% 26.94%,91.63% 28.67%,95.23% 33.18%,96.6% 38.73%,100.53% 39.08%,101% -1%)}
+#marketVista[data-scene="FLORIDA"] .skyArc{--halo:#ffb0ec;--hx:34.43%;--hy:10.99%;--hw:40.05%;--hh:81.15%;clip-path:polygon(-1% -1%,-0.66% 49.48%,37.68% 55.03%,42.64% 43.58%,47.26% 49.83%,50.34% 44.97%,54.62% 44.62%,55.82% 49.48%,58.04% 42.2%,59.07% 37.69%,65.74% 30.75%,67.29% 26.25%,66.26% 17.92%,57.87% 24.86%,57.7% 14.11%,63.01% 5.44%,60.1% -1.15%,100.49% -1.15%,101% -1%)}
+#marketVista[data-scene="OREGON"] .skyArc{--halo:#91fff7;--hx:51.75%;--hy:9.77%;--hw:39.19%;--hh:79.41%;clip-path:polygon(-1% -1%,-0.53% 33.18%,23.6% 41.85%,33.52% 44.97%,40.71% 42.54%,43.96% 38.73%,46.87% 38.38%,54.23% 33.53%,59.71% 26.94%,62.96% 26.94%,70.15% 17.58%,72.54% 18.27%,74.26% 17.23%,78.88% 22.78%,82.47% 29.02%,90.51% 34.22%,92.23% 24.51%,94.45% 35.61%,97.87% 10.29%,100.61% 30.41%,101% -1%)}
+#marketVista[data-scene="NORTHCAROLINA"] .skyArc,#marketVista[data-scene="CAROLINA"] .skyArc{--halo:#ffd793;--hx:62.71%;--hy:8.35%;--hw:40.39%;--hh:81.84%;clip-path:polygon(-1% -1%,-0.61% 68%,68.36% 59.67%,79.65% 62.1%,81.36% 21.87%,80.17% 15.28%,81.54% 10.43%,81.71% 5.92%,84.1% 1.07%,85.99% 5.23%,86.5% 12.86%,87.7% 14.59%,87.01% 19.45%,88.72% 61.75%,100.53% 61.75%,101% -1%)}
+#marketVista[data-scene="CHELSEA"] .skyArc{--halo:#ffd692;--hx:65.92%;--hy:6.27%;--hw:39.36%;--hh:79.76%;clip-path:polygon(-1% -1%,-0.66% 50.66%,36.82% 47.19%,45.38% 28.12%,48.63% 47.19%,55.48% 51.35%,59.58% 41.99%,64.72% 42.68%,67.63% 40.25%,71.39% 39.91%,72.08% 53.08%,81.15% 51%,81.66% 22.57%,83.54% 15.98%,86.11% -1.36%,87.65% 8.7%,88.68% 16.32%,90.9% 22.91%,91.07% 51%,96.72% 45.45%,100.49% 48.58%,101% -1%)}
+#marketVista[data-scene="TOTOCAMBODIA"] .skyArc{--halo:#ffd48d;--hx:54.23%;--hy:10.08%;--hw:40.39%;--hh:81.84%;clip-path:polygon(-1% -1%,-0.53% 21.18%,36.78% 35.74%,44.99% 20.83%,49.78% 27.77%,50.64% 39.56%,57.83% 39.21%,58.68% 24.65%,61.08% 14.94%,63.64% 29.5%,65.7% 23.26%,68.09% 30.2%,70.66% 29.5%,71.69% 16.67%,74.43% 4.53%,76.82% 11.12%,78.71% 26.38%,80.59% 31.58%,84.69% 31.93%,85.72% 21.87%,88.12% 13.2%,90.51% 20.14%,92.4% 35.4%,93.94% 33.32%,96.67% 19.1%,100.61% 18.75%,101% -1%)}
+#marketVista[data-scene="POIPET"] .skyArc{--halo:#ffc272;--hx:56.72%;--hy:8.42%;--hw:41.07%;--hh:83.23%;clip-path:polygon(-1% -1%,-0.61% 45.53%,47.82% 53.85%,50.9% 51.42%,56.38% 48.65%,58.43% 39.29%,58.95% 30.96%,63.05% 19.87%,66.3% 30.27%,68.02% 41.37%,70.41% 39.63%,71.61% 19.17%,74.18% 9.81%,77.43% 2.87%,81.88% 15.36%,83.76% 25.76%,84.27% 37.55%,87.53% 39.63%,88.21% 30.27%,91.98% 17.44%,95.74% 26.11%,97.45% 41.71%,100.53% 39.29%,101% -1%)}
+#marketVista[data-scene="MAGNUM"] .skyArc{--halo:#88dcff;--hx:58.47%;--hy:8.25%;--hw:40.22%;--hh:81.49%;clip-path:polygon(-1% -1%,-0.66% 51.08%,43.33% 58.01%,50.51% 49%,52.22% 35.82%,54.62% 52.81%,60.44% 50.04%,65.06% 50.38%,66.77% 52.46%,67.8% 26.8%,69.34% 15.01%,71.22% 1.49%,72.93% 16.4%,75.33% 30.62%,76.18% 51.77%,82.17% 51.08%,82.35% 23.33%,84.06% 10.16%,85.77% -1.29%,88.16% 9.12%,90.9% 26.46%,92.44% 52.12%,96.04% 48.65%,96.04% 45.18%,100.49% 43.8%,101% -1%)}
+#marketVista[data-scene="PCSO"] .skyArc{--halo:#ffc37e;--hx:58.68%;--hy:8.42%;--hw:40.39%;--hh:81.84%;clip-path:polygon(-1% -1%,-0.53% 60.79%,54.06% 66.34%,59.2% 60.79%,60.05% 53.85%,59.71% 46.22%,61.25% 40.33%,60.56% 33.04%,66.21% 28.88%,70.15% 22.64%,78.36% 19.87%,84.52% 15.01%,92.57% 9.46%,95.48% 7.38%,95.31% 0.1%,97.53% -0.25%,97.53% 58.71%,100.61% 56.97%,101% -1%)}
+#marketVista[data-scene="KINGKONG"] .skyArc{--halo:#ffe3ae;--hx:55.78%;--hy:0.06%;--hw:45.69%;--hh:92.59%;clip-path:polygon(-1% -1%,-0.61% 9.95%,46.11% 26.25%,50.39% 23.47%,55.52% 41.5%,62.03% 40.12%,63.22% 35.96%,63.22% 23.47%,65.28% 19.31%,68.53% 13.41%,72.47% 4.74%,75.72% -0.8%,76.57% -1.15%,100.53% -1.15%,101% -1%)}
+#marketVista[data-scene="BULLSEYE"] .skyArc{--halo:#ffd381;--hx:48.72%;--hy:-2.71%;--hw:46.72%;--hh:94.67%;clip-path:polygon(-1% -1%,-0.66% 44.28%,44.52% 42.2%,50.86% 39.77%,51.71% 31.1%,53.94% 22.08%,57.19% 14.11%,60.61% 8.56%,65.4% 3.7%,69.85% 1.28%,73.45% 0.93%,79.44% 3.36%,86.28% 10.99%,88.34% 6.83%,93.81% -1.15%,100.49% -1.15%,101% -1%)}
+#marketVista[data-scene="dragon"] .skyArc{--halo:#ffc565;--hx:53.89%;--hy:4.74%;--hw:45.52%;--hh:92.25%;clip-path:polygon(-1% -1%,-0.53% 15.49%,6.48% 23.82%,17.95% 41.5%,28.05% 46.71%,35.75% 53.64%,45.33% 53.29%,51.32% 37%,52.35% 31.1%,49.78% 29.37%,52.86% 25.55%,59.2% 23.47%,62.79% 16.88%,68.27% 11.33%,76.14% -1.15%,100.61% -1.15%,101% -1%)}
+#marketVista[data-scene="koi"] .skyArc{--halo:#ffdb90;--hx:55.78%;--hy:4.71%;--hw:42.27%;--hh:85.66%;clip-path:polygon(-1% -1%,-0.61% 49.96%,52.1% 51.35%,57.58% 60.37%,68.36% 53.78%,69.73% 41.64%,65.79% 27.77%,59.46% 19.79%,57.06% 12.16%,58.77% 6.61%,66.99% 2.8%,76.06% 5.92%,81.36% 2.8%,87.35% 3.15%,91.8% 14.94%,89.58% 18.41%,93.52% 34.01%,93.86% 45.11%,100.53% 37.48%,101% -1%)}
+#marketVista[data-scene="clover"] .skyArc{--halo:#ffed9c;--hx:53.85%;--hy:0.55%;--hw:41.24%;--hh:83.58%;clip-path:polygon(-1% -1%,-0.66% 53.78%,43.33% 55.86%,56.33% 56.55%,58.56% 44.76%,63.52% 38.17%,59.58% 35.05%,57.19% 30.89%,57.19% 27.07%,59.07% 20.83%,61.98% 18.06%,63.35% 12.16%,67.11% 7.31%,71.22% 9.04%,73.79% 15.98%,74.99% 7.65%,77.9% 3.15%,82% 2.45%,85.25% 8.35%,89.19% 11.82%,90.73% 18.06%,90.22% 22.57%,87.65% 27.42%,92.27% 30.54%,94.67% 38.52%,100.49% 38.87%,101% -1%)}
+#marketVista[data-scene="phoenix"] .skyArc{--halo:#ffad58;--hx:44.82%;--hy:3.49%;--hw:45.18%;--hh:91.55%;clip-path:polygon(-1% -1%,-0.53% 40.25%,25.99% 35.74%,36.6% 49.27%,48.76% 50.31%,40.88% 25.69%,40.03% 11.12%,43.45% 2.45%,51.32% -1.36%,54.4% 14.59%,59.88% 28.81%,63.64% 20.49%,59.37% 10.08%,65.01% 6.61%,74.08% 4.53%,81.44% -1.36%,100.61% -1.36%,101% -1%)}
 </style>
 <!-- V43: defer manifest request until after the HTML is painted; local files do not need manifest. -->
 <script>
@@ -2243,7 +2466,7 @@ if (location.protocol==='https:' || location.hostname==='localhost' || location.
       <div id="notificationRecent" class="notification-recent"><p class="notification-empty">Belum ada notifikasi.</p></div>
     </section>
 <div data-page="jadwal">
-<div class="overview"><section class="vista" id="marketVista"><svg class="lake" viewBox="0 0 740 268" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+<div class="overview"><section class="vista" id="marketVista" data-depth="on"><svg class="lake" viewBox="0 0 740 268" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
 <defs>
 <linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#454086"/><stop offset=".35" stop-color="#a374c0"/><stop offset=".61" stop-color="#ffb294"/><stop offset="1" stop-color="#6e568e"/></linearGradient>
 <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#ffbdab"/><stop offset=".38" stop-color="#b188c2"/><stop offset="1" stop-color="#574f96"/></linearGradient>
@@ -2266,6 +2489,60 @@ if (location.protocol==='https:' || location.hostname==='localhost' || location.
 <rect width="740" height="268" fill="url(#veil)"/>
 <path fill="none" stroke="#473563" stroke-width="1.7" stroke-linecap="round" d="M605 72q6 0 9 5 2-7 9-8m6-13q4 1 6 4 2-5 7-6m-59 31q4-1 7 3 2-4 6-5"/>
 </svg>
+<div class="skyArc" aria-hidden="true">
+ <svg class="orbit" viewBox="0 0 240 240" preserveAspectRatio="none" fill="none" focusable="false">
+  <defs>
+   <linearGradient id="orbitEdge" x1=".08" y1=".68" x2=".9" y2=".27">
+    <stop stop-color="currentColor" stop-opacity="0"/><stop offset=".2" stop-color="currentColor"/>
+    <stop offset=".38" stop-color="#fffbe8"/><stop offset=".55" stop-color="currentColor" stop-opacity=".62"/>
+    <stop offset=".73" stop-color="currentColor" stop-opacity=".22"/><stop offset=".98" stop-color="#fff3ce"/>
+   </linearGradient>
+   <radialGradient id="orbitGlint">
+    <stop stop-color="#fff"/><stop offset=".12" stop-color="#fffde7"/><stop offset=".25" stop-color="currentColor" stop-opacity=".72"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+   </radialGradient>
+   <radialGradient id="orbitGlow">
+    <stop offset=".61" stop-color="currentColor" stop-opacity="0"/><stop offset=".89" stop-color="currentColor" stop-opacity=".15"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+   </radialGradient>
+  </defs>
+  <circle cx="120" cy="120" r="120" fill="url(#orbitGlow)"/>
+  <circle cx="120" cy="120" r="107" stroke="currentColor" stroke-width="6" opacity=".08"/>
+  <circle cx="120" cy="120" r="108.5" stroke="currentColor" stroke-width=".6" opacity=".64"/>
+  <circle cx="120" cy="120" r="106.5" stroke="url(#orbitEdge)" stroke-width="1.35"/>
+  <circle cx="120" cy="120" r="116" stroke="currentColor" opacity=".62" stroke-width="2.3" stroke-dasharray=".9 5.174"/>
+  <circle cx="120" cy="120" r="114.5" stroke="#fff7dd" opacity=".8" stroke-width="5.5" stroke-dasharray="1 28.976"/>
+  <g transform="translate(44.7 44.7)">
+   <circle r="14" fill="url(#orbitGlint)"/>
+   <path fill="#fffbe7" d="M-12 0 -1-1 0-10 1-1 12 0 1 1 0 10 -1 1Z"/>
+  </g>
+ </svg>
+</div>
+<svg class="prismLight" aria-hidden="true" focusable="false" viewBox="0 0 280 280" preserveAspectRatio="none" fill="currentColor">
+ <defs>
+  <radialGradient id="prismRadiance">
+   <stop stop-color="#fff"/><stop offset=".14" stop-color="#fffce2"/>
+   <stop offset=".25" stop-color="currentColor" stop-opacity=".7"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+  </radialGradient>
+ </defs>
+ <g fill="url(#prismRadiance)">
+  <circle cx="74" cy="28" r="4"/><circle cx="260" cy="162" r="6"/>
+  <circle cx="84" cy="217" r="8"/><circle cx="92" cy="55" r="2.7"/>
+  <circle cx="60" cy="201" r="3.5"/><circle cx="199" cy="237" r="4"/>
+  <circle cx="235" cy="102" r="5"/>
+  <circle cx="156" cy="258" r="12" opacity=".5"/>
+  <circle cx="23" cy="119" r="5"/><circle cx="231" cy="187" r="2"/>
+ </g>
+ <path fill="#fff5cb" d="m84 210 .8 6.1 5 .8-5 .9-.8 6.2-.8-6.2-5-.9 5-.8Z"/>
+ <circle cx="133" cy="29" r="1"/><circle cx="252" cy="81" r="1.25"/><circle cx="159" cy="232" r="1.4"/>
+ <circle cx="99" cy="209" r="1"/><circle cx="36" cy="167" r="1"/>
+</svg>
+<div class="vistaGlass" aria-hidden="true"></div>
+<button type="button" id="depthSwitch" aria-pressed="true" aria-label="Efek 3D" title="Matikan efek 3D">
+ <svg width="17" height="18" viewBox="0 0 22 24" aria-hidden="true" stroke="currentColor" stroke-linejoin="round" stroke-width="1.45">
+  <path d="M11 1.5 20.25 6.8 11 12.2 1.75 6.8Z" fill="currentColor" fill-opacity=".9"/>
+  <path d="m1.75 6.8 9.25 5.4v10.3l-9.25-5.3Z" fill="currentColor" fill-opacity=".42"/>
+  <path d="M20.25 6.8 11 12.2v10.3l9.25-5.3Z" fill="currentColor" fill-opacity=".12"/>
+ </svg>3D
+</button>
 <div class="feature"><div class="kicker">Result berikutnya
  <button type="button" id="switchNextMarket" aria-controls="nextMarket nextAt" hidden>
   <span id="nextMarketIndex"></span><svg class="ri" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
@@ -2274,9 +2551,9 @@ if (location.protocol==='https:' || location.hostname==='localhost' || location.
 <h1 id="nextMarket">Memuat…</h1><div id="nextAt"></div>
 <div class="timer"><small>Hitung mundur</small><b id="countdown">--:--:--</b></div>
 <div class="night-timer" role="timer" aria-label="Waktu menuju result">
-<span><b id="untilHours">--</b><small>Jam</small></span><i aria-hidden="true">:</i>
-<span><b id="untilMinutes">--</b><small>Menit</small></span><i aria-hidden="true">:</i>
-<span><b id="untilSeconds">--</b><small>Detik</small></span></div></div>
+<span><samp class="digitWheel"><b id="untilHours">--</b><em aria-hidden="true"></em></samp><small>Jam</small></span><i aria-hidden="true">:</i>
+<span><samp class="digitWheel"><b id="untilMinutes">--</b><em aria-hidden="true"></em></samp><small>Menit</small></span><i aria-hidden="true">:</i>
+<span><samp class="digitWheel"><b id="untilSeconds">--</b><em aria-hidden="true"></em></samp><small>Detik</small></span></div></div>
 </section>
 <button type="button" id="wallClock" aria-label="Perbesar jam dinding WIB" aria-haspopup="dialog" aria-controls="clockDialog" title="Perbesar jam dinding">
  <svg class="clock-zoom ri" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></svg>
@@ -4356,13 +4633,97 @@ function prepareAppearance(){
   try{localStorage.setItem(key,dark?'aurora':'senja')}catch{}
  });
 }
+// Latar dan muka hitung mundur berbagi satu kontrol. Tidak ada sensor atau jam kedua.
+const vistaDepth=(()=>{
+ const key='obsidian-vista-3d',hero=$('marketVista'),button=$('depthSwitch');
+ const reduced=typeof window.matchMedia==='function'?window.matchMedia('(prefers-reduced-motion: reduce)'):null;
+ let active=true,frame=0,x=0,y=0;
+ const rolls=new Map();
+ const mayMove=()=>active&&!document.hidden&&!(reduced&&reduced.matches);
+ function reset(){
+  if(frame){window.cancelAnimationFrame(frame);frame=0}
+  delete hero.dataset.tilt;
+  if(hero.style.removeProperty){
+   for(const k of ['--lookX','--lookY'])hero.style.removeProperty(k);
+  }
+ }
+ function stop(){
+  reset();
+  for(const animation of rolls.values())animation.cancel();
+  rolls.clear();
+ }
+ function apply(isOn){
+  active=isOn;
+  if(!active)stop();
+  hero.dataset.depth=active?'on':'off';
+  button.setAttribute('aria-pressed',String(active));
+  button.title=active?'Matikan efek 3D':'Aktifkan efek 3D';
+ }
+ function aim(event){
+  if(!mayMove()||event.isPrimary===false||!window.requestAnimationFrame)return;
+  if(event.target===button||event.target===$('switchNextMarket'))return;
+  if(event.pointerType==='touch'&&event.type==='pointermove'&&!event.buttons)return;
+  x=event.clientX;y=event.clientY;
+  if(frame)return;
+  frame=window.requestAnimationFrame(()=>{
+   frame=0;
+   if(!mayMove())return;
+   const r=hero.getBoundingClientRect();
+   if(!r.width||!r.height)return;
+   const normal=n=>Math.max(-1,Math.min(1,n*2-1)).toFixed(3);
+   hero.dataset.tilt='on';
+   hero.style.setProperty('--lookX',normal((x-r.left)/r.width));
+   hero.style.setProperty('--lookY',normal((y-r.top)/r.height));
+  });
+ }
+ function init(){
+  try{active=localStorage.getItem(key)!=='off'}catch{}
+  apply(active);
+  button.addEventListener('click',()=>{
+   apply(!active);
+   try{localStorage.setItem(key,hero.dataset.depth)}catch{}
+  });
+  hero.addEventListener('pointermove',aim,{passive:true});
+  hero.addEventListener('pointerdown',aim,{passive:true});
+  hero.addEventListener('pointerleave',reset,{passive:true});
+  hero.addEventListener('pointercancel',reset,{passive:true});
+  hero.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')reset()},{passive:true});
+  window.addEventListener('blur',reset);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+  if(reduced){
+   if(reduced.addEventListener)reduced.addEventListener('change',stop);
+   else if(reduced.addListener)reduced.addListener(stop);
+  }
+ }
+ function setDigits(node,value,step){
+  const previous=node.textContent;
+  if(previous===value)return;
+  node.textContent=value;
+  const wheel=node.parentElement;
+  if(!wheel||typeof wheel.animate!=='function')return;
+  const running=rolls.get(wheel);
+  if(running){running.cancel();rolls.delete(wheel)}
+  if(!step||!mayMove()||!wheel.getClientRects().length)return;
+  const back=wheel.lastElementChild;
+  back.textContent=previous;
+  // Bidang lama dan baru bertemu pada satu rusuk. Porosnya di tengah balok.
+  const pivot=-wheel.offsetHeight/2;
+  const turn=angle=>'translateZ('+pivot+'px) rotateX('+angle+'deg)';
+  const spin=wheel.animate([{transform:turn(-90)},{transform:turn(0)}],
+   {duration:355,easing:'cubic-bezier(.22,.72,.23,1)'});
+  rolls.set(wheel,spin);
+  spin.onfinish=()=>{if(rolls.get(wheel)===spin)rolls.delete(wheel)};
+ }
+ return {init,setDigits};
+})();
+let lastVistaDelta=null;
 function drawCountdown(delta){
  const formatted=humanDuration(delta);
  $('countdown').textContent=formatted;
- const timeParts=formatted.split(':');
+ const timeParts=formatted.split(':'),step=lastVistaDelta!==null&&lastVistaDelta-delta===1;
+ lastVistaDelta=delta;
  ['untilHours','untilMinutes','untilSeconds'].forEach((id,i)=>{
-  const node=$(id);
-  if(node.textContent!==timeParts[i])node.textContent=timeParts[i];
+  vistaDepth.setDigits($(id),timeParts[i],step);
  });
 }
 
@@ -4440,6 +4801,7 @@ function bindWallClock(){
 
 
 function bind(){
+ vistaDepth.init();
  $('switchNextMarket').addEventListener('click',()=>{
   renderNext(wibNow());
   if(sameTimeMarkets.length>1)displayNextMarket((sceneIndex+1)%sameTimeMarkets.length);
