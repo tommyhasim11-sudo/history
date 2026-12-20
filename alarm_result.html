@@ -2712,10 +2712,21 @@ function toast(title,message='',style=''){
  [...$('toasts').querySelectorAll('.toast')].slice(3).forEach(n=>n.remove());
  setTimeout(()=>box.remove(),8500);
 }
+function formatResultMessage(item){
+ const prizes=availablePrizes(item);
+ const numbers=prizes.length===1
+  ? ['Result : '+prizes[0].value]
+  : prizes.map(p=>'PRIZE '+p.index+' : '+p.value);
+ return [
+  'Hasil Pengeluaran '+item.pasaran,
+  'Hari '+printedDate(item.date),
+  ...numbers,
+  'SHIO : '+(shioFromPrize1(item.prize1)||'-'),
+  'Selamat Kepada Pemenang, Salam JP'
+ ].join('\n');
+}
 async function copyCompletedResult(item){
- const available=availablePrizes(item);
- const nomor=available.length===1?[`Result : ${available[0].value}`]:available.map(x=>`PRIZE ${x.index} : ${x.value}`);
- const content=[item.pasaran,...nomor,`SHIO : ${shioFromPrize1(item.prize1)||'-'}`,`Tanggal: ${item.date}`].join('\n');
+ const content=formatResultMessage(item);
  try{
   if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(content)}else{
    const t=document.createElement('textarea');t.value=content;t.style.cssText='position:fixed;left:-99999px;top:0';document.body.appendChild(t);try{t.select();if(!document.execCommand('copy'))throw new Error('Gagal')}finally{t.remove()}
